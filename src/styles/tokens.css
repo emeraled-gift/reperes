@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Design tokens — "Veilleuse"
+   Light is the default. Dark follows prefers-color-scheme.
+   Any functional border must use --line-strong (>= 3:1).
+   Any body text must use --ink, --ink-soft, --prune/--accent or --braise
+   on light. --braise-raw and --ambre are decoration only on light.
+   ========================================================================== */
+
+/* @tokens light */
+:root {
+  color-scheme: light;
+
+  --bg: #fff9f0;
+  --surface: #f6f1f7;
+  --surface-raised: #fffcf6;
+
+  --ink: #1f1f1f;
+  --ink-soft: #5a4a63;
+
+  --prune: #5d0c79;
+  --prune-deep: #4a0861;
+  --on-prune: #fff9f0;
+
+  --braise: #c2182b;
+  --braise-deep: #9e1222;
+  --on-braise: #fff9f0;
+  --braise-raw: #f03c55;
+
+  --sauge: #0b5f5f;
+  --ambre: #faaf41;
+
+  --line: #d9c9e0;
+  --line-strong: #8e7a99;
+
+  --focus: #5d0c79;
+  --focus-halo: rgba(250, 175, 65, 0.38);
+
+  --accent: #5d0c79;
+  --on-accent: #fff9f0;
+
+  --elevation-1: 0 1px 2px rgba(74, 8, 97, 0.06), 0 6px 18px -10px rgba(74, 8, 97, 0.16);
+  --elevation-2: 0 2px 4px rgba(74, 8, 97, 0.07), 0 20px 44px -24px rgba(74, 8, 97, 0.3);
+
+  --window-off: #ebe1ee;
+  --window-frame: #d9c9e0;
+}
+
+/* @tokens dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg: #17101d;
+    --surface: #221a2b;
+    --surface-raised: #2a2033;
+
+    --ink: #f6f1f7;
+    --ink-soft: #bcaec6;
+
+    --prune: #ffb3bc;
+    --prune-deep: #ffd0d6;
+    --on-prune: #17101d;
+
+    --braise: #c2182b;
+    --braise-deep: #9e1222;
+    --on-braise: #fff9f0;
+    --braise-raw: #ff7a89;
+
+    --sauge: #7fd8ce;
+    --ambre: #faaf41;
+
+    --line: #3a2e46;
+    --line-strong: #8e7a99;
+
+    --focus: #ffb3bc;
+    --focus-halo: rgba(250, 175, 65, 0.26);
+
+    --accent: #ffb3bc;
+    --on-accent: #17101d;
+
+    --elevation-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px -12px rgba(0, 0, 0, 0.65);
+    --elevation-2: 0 2px 4px rgba(0, 0, 0, 0.35), 0 22px 48px -24px rgba(0, 0, 0, 0.8);
+
+    --window-off: #2a2033;
+    --window-frame: #3a2e46;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-soft: var(--ink);
+    --line: var(--line-strong);
+  }
+}

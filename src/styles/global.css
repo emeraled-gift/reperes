@@ -1,0 +1,418 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './tokens.css';
+
+/* Tailwind v4 CSS-first theme. Semantic colours point at the tokens above,
+   so dark mode changes values without duplicating utilities. */
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-prune: var(--prune);
+  --color-prune-deep: var(--prune-deep);
+  --color-braise: var(--braise);
+  --color-braise-raw: var(--braise-raw);
+  --color-sauge: var(--sauge);
+  --color-ambre: var(--ambre);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-on-prune: var(--on-prune);
+  --color-on-braise: var(--on-braise);
+  --color-focus: var(--focus);
+
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, monospace;
+
+  --radius-card: 14px;
+  --radius-field: 10px;
+  --radius-pill: 999px;
+
+  --shadow-soft: var(--elevation-1);
+  --shadow-lifted: var(--elevation-2);
+
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.3125rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.6875rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 2.0625rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.5625rem;
+  --text-3xl--line-height: 1.15;
+  --text-4xl: 3.25rem;
+  --text-4xl--line-height: 1.08;
+  --text-5xl: 4rem;
+  --text-5xl--line-height: 1.02;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.125rem, 6.4vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.022em;
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 3.6vw, 1.95rem);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+  }
+
+  h3 {
+    font-size: 1.1875rem;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--prune);
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.08em;
+  }
+
+  a:hover {
+    color: var(--prune-deep);
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--ambre);
+    color: #1f1f1f;
+  }
+
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--focus-halo);
+    transition:
+      box-shadow 200ms ease,
+      outline-color 200ms ease;
+  }
+
+  :where(button, [role='button'], a, input, select, textarea) {
+    touch-action: manipulation;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .page-shell {
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 40px);
+  }
+
+  .prose {
+    max-width: 62ch;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+
+  .prose > * + * {
+    margin-top: 0.9em;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-inline-start: 1.2em;
+  }
+
+  .prose li + li {
+    margin-top: 0.45em;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    transform: translateY(-180%);
+    background: var(--surface-raised);
+    color: var(--ink);
+    border: 2px solid var(--focus);
+    border-radius: var(--radius-field);
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .eyebrow {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--elevation-1);
+  }
+
+  .card-link {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .card-link:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-raised);
+    color: var(--ink);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.65rem 1.15rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .btn-primary {
+    background: var(--prune);
+    color: var(--on-prune);
+  }
+
+  .btn-primary:hover {
+    background: var(--prune-deep);
+    color: var(--on-prune);
+  }
+
+  .btn-urgent {
+    background: var(--braise);
+    color: var(--on-braise);
+  }
+
+  .btn-urgent:hover {
+    background: var(--braise-deep);
+    color: var(--on-braise);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  .btn-ghost:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-field);
+    background: var(--surface-raised);
+    color: var(--ink);
+  }
+
+  .unknown-value {
+    display: inline;
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    line-height: 1.35;
+    color: var(--ink);
+    border-bottom: 1px dashed var(--line-strong);
+    overflow-wrap: anywhere;
+  }
+
+  .open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--sauge);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .open-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: currentColor;
+    flex: none;
+  }
+
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .card,
+  .btn-ghost,
+  .field {
+    border-width: 2px;
+  }
+
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline-width: 3px;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .no-print,
+  .site-header,
+  .site-footer,
+  .bottom-nav,
+  .exit-button,
+  .install-hint,
+  .pwa-toast,
+  .skip-link {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+
+  .card,
+  .surface {
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+}
