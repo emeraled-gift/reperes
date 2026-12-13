@@ -686,12 +686,6 @@
         "where": "Stockage local (reperes.resources.v1)",
         "why": "Retrouver les ressources que vous avez choisies",
         "erased": "Quand vous les retirez ou effacez vos données"
-      },
-      {
-        "data": "Préférence d’installation",
-        "where": "Stockage local (reperes.install.v1)",
-        "why": "Ne pas répéter l’invitation à installer",
-        "erased": "Quand vous effacez vos données"
       }
     ],
     "notStoredTitle": "Ce qui n’est jamais enregistré",
@@ -719,7 +713,8 @@
     "contactBody": "Les coordonnées du centre seront ajoutées ici avant la mise en ligne. [[À VÉRIFIER]]",
     "backToTop": "Retour en haut",
     "emergency": "En cas de danger immédiat, composez le 911.",
-    "clearExit": "Revenir à l’accueil"
+    "clearExit": "Revenir à l’accueil",
+    "installNote": "Repères ne propose pas de l’installer : une icône sur l’écran d’accueil est visible par toute personne qui prend le téléphone. Les intervenantes peuvent l’ajouter elles-mêmes depuis le menu du navigateur, si elles le souhaitent."
   },
   "sortie": {
     "title": "Météo — Montréal",
@@ -768,13 +763,6 @@
     "updateAction": "Mettre à jour",
     "later": "Plus tard",
     "offlineReady": "Repères est prêt à fonctionner hors ligne.",
-    "installTitle": "Installer Repères sur l’écran d’accueil ?",
-    "installBody": "L’outil reste accessible hors ligne. Aucune donnée n’est envoyée.",
-    "installAction": "Installer",
-    "installDismiss": "Pas maintenant",
-    "installIos": "Dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».",
-    "installGeneric": "Dans le menu de votre navigateur, choisissez « Ajouter à l’écran d’accueil ».",
-    "installClose": "Fermer l’invitation",
     "updateClose": "Fermer l’avis de mise à jour"
   },
   "notfound": {

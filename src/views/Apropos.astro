@@ -111,6 +111,11 @@ const a = copy.apropos;
       </div>
     </section>
 
+    <p class="install-note">
+      <Icon name="info" size={19} />
+      <span>{a.installNote}</span>
+    </p>
+
     <section class="about-block" aria-labelledby="licence-title">
       <h2 id="licence-title">{a.licenseTitle}</h2>
       <div class="prose">
@@ -166,6 +171,25 @@ const a = copy.apropos;
     min-width: 0;
     padding-top: 0.5rem;
     border-top: 1px solid var(--line);
+  }
+
+  .install-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .install-note svg {
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--prune);
   }
 
   .about-block h2 {

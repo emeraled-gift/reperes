@@ -88,7 +88,7 @@ Tests de comportement (le serveur de test applique les vrais en-têtes CSP) :
 ```bash
 npm run build
 npm run serve:test                    # http://127.0.0.1:4333
-npm run test:e2e                      # 37 vérifications
+npm run test:e2e                      # 38 vérifications
 npm run check:a11y                    # 20 routes, 320 px, langue, h1, landmarks
 npm run check:overflow                # 20 routes, 320 px, débordement horizontal
 npm run test:offline                  # service worker, cache, navigation hors ligne
@@ -169,8 +169,9 @@ codé en dur est **911**.
 - Le service worker précache les routes, les polices, les PDF et les icônes.
 - Une mise à jour disponible affiche un avis explicite ; rien ne se recharge
   automatiquement.
-- L'invitation « Installer sur l'écran d'accueil » s'affiche une seule fois,
-  seulement sur mobile, et se ferme.
+- Aucune invitation à installer n'est affichée : une icône sur l'écran
+  d'accueil est visible par toute personne qui prend le téléphone. Une
+  intervenante peut ajouter l'outil manuellement depuis le menu du navigateur.
 - La page hors ligne est l'application elle-même, pas une page d'erreur.
 
 ## Accessibilité et vie privée

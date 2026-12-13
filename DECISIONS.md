@@ -34,7 +34,7 @@ conflicted, the safest option for the person on the phone won.
 - **Unknown facts are the literal token `[[À VÉRIFIER]]`.** 911 is the only hardcoded number.
 - **Resources with an unknown phone number are not rendered as `tel:` links.** A placeholder must never become a call button.
 - **Unknown content is displayed as the literal `[[À VÉRIFIER]]` on cards, not as a softer “à vérifier”.** The marker must stay searchable and unmistakable before launch.
-- **The install hint is mobile-only and delayed.** It is shown once, stored in `reperes.install.v1`, and never covers the first seconds of a page on desktop.
+- **No install prompt is shown, ever.** A home-screen icon is visible to anyone who picks up the phone, so promotion is a privacy risk. The manifest stays installable for workers who add it manually. The old `reperes.install.v1` key is purged on load; /a-propos explains the choice in one plain line.
 
 ## Content and print
 

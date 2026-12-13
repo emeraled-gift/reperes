@@ -361,6 +361,24 @@ await withChrome(async (page, port, openPage) => {
   })()`);
   check('deep link opens the right printable tab', deepLink.open && deepLink.checked && deepLink.visible[0] === 'consent', JSON.stringify(deepLink));
 
+  // The old install preference is purged, and no install prompt is rendered.
+  await page.goto(`${base}/`);
+  await waitFor(page, "document.documentElement.dataset.enhanced === 'true'");
+  await page.evaluate("localStorage.setItem('reperes.install.v1', 'shown'); true");
+  await page.goto(`${base}/`);
+  await waitFor(page, "document.documentElement.dataset.enhanced === 'true'");
+  await sleep(500);
+  const installState = await page.evaluate(`(()=>({
+    legacyKey: localStorage.getItem('reperes.install.v1'),
+    hint: Boolean(document.querySelector('[data-install-hint]')),
+    manifest: Boolean(document.querySelector('link[rel="manifest"]'))
+  }))()`);
+  check(
+    'install prompt is gone, legacy key purged, manifest kept',
+    installState.legacyKey === null && installState.hint === false && installState.manifest === true,
+    JSON.stringify(installState),
+  );
+
   const errors = page.console.filter(
     (entry) => entry.type === 'error' || entry.type === 'exception',
   );

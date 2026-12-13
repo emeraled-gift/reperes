@@ -2,7 +2,15 @@
  * Registers the service worker and surfaces a waiting update.
  * The user decides when to reload: a form is never wiped automatically.
  */
+import { LEGACY_INSTALL_KEY } from '../lib/constants';
+
 export function initPwaUpdate(): void {
+  try {
+    window.localStorage.removeItem(LEGACY_INSTALL_KEY);
+  } catch {
+    // Storage may be unavailable; there is nothing to purge.
+  }
+
   const toast = document.querySelector<HTMLElement>('[data-pwa-toast]');
   if (!toast) return;
 

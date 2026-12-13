@@ -686,12 +686,6 @@
         "where": "Local storage (reperes.resources.v1)",
         "why": "To find the resources you chose",
         "erased": "When you remove them or erase your data"
-      },
-      {
-        "data": "Install preference",
-        "where": "Local storage (reperes.install.v1)",
-        "why": "To avoid repeating the install invitation",
-        "erased": "When you erase your data"
       }
     ],
     "notStoredTitle": "What is never stored",
@@ -719,7 +713,8 @@
     "contactBody": "The centre’s contact details will be added here before launch. [[À VÉRIFIER]]",
     "backToTop": "Back to top",
     "emergency": "In immediate danger, call 911.",
-    "clearExit": "Back to home"
+    "clearExit": "Back to home",
+    "installNote": "Repères does not ask you to install it: an icon on the home screen is visible to anyone who picks up the phone. Workers can add it themselves from the browser menu if they wish."
   },
   "sortie": {
     "title": "Weather — Montréal",
@@ -768,13 +763,6 @@
     "updateAction": "Update",
     "later": "Later",
     "offlineReady": "Repères is ready to work offline.",
-    "installTitle": "Install Repères on your home screen?",
-    "installBody": "The tool stays available offline. No data is sent.",
-    "installAction": "Install",
-    "installDismiss": "Not now",
-    "installIos": "In Safari, tap Share, then “Add to Home Screen”.",
-    "installGeneric": "In your browser menu, choose “Add to Home screen”.",
-    "installClose": "Close the install invitation",
     "updateClose": "Close the update notice"
   },
   "notfound": {

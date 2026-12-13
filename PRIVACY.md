@@ -24,14 +24,13 @@ publicité ou de suivi.
 
 ### Ce qui est stocké sur votre appareil
 
-Trois clés dans le stockage local (`localStorage`) et une clé dans le stockage
+Deux clés dans le stockage local (`localStorage`) et une clé dans le stockage
 de session (`sessionStorage`) de votre navigateur :
 
 | Clé | Contenu | Pourquoi | Quand elle disparaît |
 | --- | --- | --- | --- |
 | `reperes.safety.v1` | Les identifiants des cases cochées, la préférence d'expiration, la date d'enregistrement et la date d'expiration | Retrouver votre plan de sécurité | Quand vous l'effacez, ou automatiquement après 7 jours si l'option est activée |
 | `reperes.resources.v1` | Les identifiants des ressources que vous avez gardées, et la date | Retrouver les ressources choisies | Quand vous les retirez, ou quand vous effacez toutes les données |
-| `reperes.install.v1` | `shown`, `dismissed` ou `installed` | Ne pas répéter l'invitation à installer | Quand vous effacez toutes les données |
 | `reperes.exited` (sessionStorage) | La date et l'heure de la sortie rapide | Empêcher le retour vers l'application | À la fermeture de l'onglet, ou quand vous utilisez « Revenir à l'accueil » sur la page À propos |
 
 Aucune de ces clés ne contient votre nom, votre courriel, votre adresse, votre
@@ -116,14 +115,13 @@ data to an analytics, advertising or tracking service.
 
 ### What is stored on your device
 
-Three keys in local storage (`localStorage`) and one key in session storage
+Two keys in local storage (`localStorage`) and one key in session storage
 (`sessionStorage`):
 
 | Key | Content | Why | When it disappears |
 | --- | --- | --- | --- |
 | `reperes.safety.v1` | Identifiers of checked items, expiry preference, save date and expiry date | To find your safety plan | When you erase it, or automatically after 7 days if the option is on |
 | `reperes.resources.v1` | Identifiers of the resources you kept, and the date | To find the resources you chose | When you remove them, or erase all data |
-| `reperes.install.v1` | `shown`, `dismissed` or `installed` | To avoid repeating the install invitation | When you erase all data |
 | `reperes.exited` (sessionStorage) | Date and time of the quick exit | Prevent returning to the application | When the tab closes, or when you use “Back to home” on the About page |
 
 None of these keys contains your name, email, address, location, check-in

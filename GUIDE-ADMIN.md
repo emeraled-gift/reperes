@@ -107,7 +107,19 @@ npm run pdf
 Les pages imprimables restent aussi accessibles sans PDF :
 `/print/cartes/`, `/print/grille/`, `/print/consentement/`, `/print/atelier/`.
 
-## 5. Vérifier avant de publier
+## 5. Installer sur l'écran d'accueil (option)
+
+L'interface ne propose jamais d'installer Repères. C'est volontaire : une icône
+sur l'écran d'accueil est visible par toute personne qui prend le téléphone.
+
+Une intervenante qui le souhaite peut l'ajouter elle-même :
+
+- iPhone / Safari : Partager, puis « Sur l'écran d'accueil ».
+- Android / Chrome : menu, puis « Ajouter à l'écran d'accueil ».
+
+Le site reste installable ; c'est simplement l'invitation qui est absente.
+
+## 6. Vérifier avant de publier
 
 1. Cherchez `[[À VÉRIFIER]]` dans le dépôt : il ne doit plus en rester dans les
    fiches que vous publiez.
@@ -117,7 +129,7 @@ Les pages imprimables restent aussi accessibles sans PDF :
 5. Faites lancer `npm run check` et `npm run build` par une personne qui
    développe.
 
-## 6. En cas de doute
+## 7. En cas de doute
 
 - Ne publiez pas une information non confirmée.
 - Ne promettez pas une place, un délai ou un résultat juridique.

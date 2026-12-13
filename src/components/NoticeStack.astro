@@ -1,5 +1,4 @@
 ---
-import InstallHint from './InstallHint.astro';
 import PwaToast from './PwaToast.astro';
 import type { Lang } from '../lib/i18n';
 
@@ -12,7 +11,6 @@ const { lang } = Astro.props;
 
 <div class="notice-stack no-print">
   <PwaToast lang={lang} />
-  <InstallHint lang={lang} />
 </div>
 
 <style>

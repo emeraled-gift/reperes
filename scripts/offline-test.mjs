@@ -80,8 +80,6 @@ await withChrome(async (page) => {
   );
   check('pocket cards open offline', offlineCards === 16, `cards=${offlineCards}`);
 
-  await page.screenshot('docs/screens/offline-home.png');
-
   const errors = page.console.filter(
     (entry) => entry.type === 'error' || entry.type === 'exception',
   );
