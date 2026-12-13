@@ -134,4 +134,5 @@ assumer le message « Aucune ressource dans cette catégorie ».
 3. `npm run build`
 4. `npm run serve:test` puis `npm run test:e2e`, `npm run check:a11y`,
    `npm run test:offline`
-5. Mettre à jour `docs/lighthouse.md` si la mise en page change.
+5. `PUBLIC_SITE_URL="https://…" npm run check:release` doit passer.
+6. Mettre à jour `docs/lighthouse.md` si la mise en page change.

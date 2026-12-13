@@ -88,14 +88,19 @@ Tests de comportement (le serveur de test applique les vrais en-têtes CSP) :
 ```bash
 npm run build
 npm run serve:test                    # http://127.0.0.1:4333
-npm run test:e2e                      # 38 vérifications
+npm run test:e2e                      # 39 vérifications
 npm run check:a11y                    # 20 routes, 320 px, langue, h1, landmarks
+npm run check:release                 # porte de sortie, à lancer avant publication seulement
 npm run check:overflow                # 20 routes, 320 px, débordement horizontal
 npm run test:offline                  # service worker, cache, navigation hors ligne
 ```
 
 Les tests `test:e2e` et `test:offline` utilisent Chrome via CDP. Sur Windows,
 Chrome doit être installé au chemin par défaut ou `CHROME_PATH` doit être défini.
+
+La porte de sortie est volontairement séparée de `npm run check` : elle échoue tant
+qu'il reste un marqueur ou que `PUBLIC_SITE_URL` n'est pas défini. Voir
+[RELEASE.md](RELEASE.md).
 
 Les PDF sont générés à partir des routes d'impression :
 

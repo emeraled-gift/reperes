@@ -16,7 +16,7 @@ conflicted, the safest option for the person on the phone won.
 
 ## JavaScript budget
 
-- **No React anywhere.** React, React DOM, Base UI, Motion and Lucide React were removed from the dependency tree and the build. Every route ships 0.1–6.7 KB gzip of JavaScript, under the 12 KB target.
+- **No React anywhere.** React, React DOM, Base UI, Motion and Lucide React were removed from the dependency tree and the build. Every route ships 0.1–6.2 KB gzip of JavaScript (plus a 129-byte inline exit guard except on /sortie), under the 12 KB target.
 - **Every interactive primitive is server-rendered HTML.** Native checkboxes, `<details>`, `<dialog>` and radio tabs keep the page usable offline and without JavaScript; only persistence and deep links use tiny modules.
 - **Filters are native radio inputs styled as pills.** They work with JavaScript disabled and need no library.
 - **The 8-question survey is server-rendered and enhanced with a small vanilla module.** Every question exists in HTML, so the page renders without JavaScript; the interactive result is progressive.
@@ -53,6 +53,13 @@ conflicted, the safest option for the person on the phone won.
 - **Contrast is a build gate.** `scripts/check-contrast.mjs` parses the token file and fails `npm run check` on any violation.
 - **Every route is checked at 320 px, not only 360 px.** `scripts/check-overflow.mjs` and `scripts/check-a11y.mjs` run against the built site with the real headers.
 - **Lighthouse SEO is 91 under CSP because its robots.txt fetch is blocked by `connect-src 'none'`.** The build scores 100 without the header. The header was not relaxed for the tool; the cause is documented in `docs/lighthouse.md`.
+
+## Release gate and draft
+
+- **`npm run check:release` is the only release gate and is not part of `npm run check`.** Development stays possible while content is being verified; the release command exits non-zero for every marker and for a missing/example `PUBLIC_SITE_URL`.
+- **The gate scans data files, i18n JSON and the print-card numbers, not `src/content/README.md` or YAML comments.** Those show the marker as an instruction, not as a content value; comments are skipped so the admin guide remains readable.
+- **The « Brouillon » banner is build-time only (`PUBLIC_DRAFT=true`).** It is one line, dismissible with a native checkbox/CSS, and absent from a production build; it is never shown on `/sortie/`.
+- **A fresh tab has no session marker, but the release gate deliberately fails today.** No content was invented; `[[À VÉRIFIER]]` remains. The gate must stay red until the centre verifies the content.
 
 ## Open choices to revisit
 

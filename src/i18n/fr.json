@@ -771,5 +771,9 @@
     "body": "Le lien est peut-être brisé, ou la page a été déplacée. Vous pouvez revenir à l’accueil ou consulter les ressources.",
     "home": "Revenir à l’accueil",
     "resources": "Voir les ressources"
+  },
+  "draft": {
+    "banner": "Brouillon — contenu non vérifié. Ne pas publier.",
+    "close": "Fermer"
   }
 }

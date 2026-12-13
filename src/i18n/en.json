@@ -771,5 +771,9 @@
     "body": "The link may be broken, or the page has moved. You can go back home or view the resources.",
     "home": "Back to home",
     "resources": "View resources"
+  },
+  "draft": {
+    "banner": "Draft — unverified content. Do not publish.",
+    "close": "Close"
   }
 }

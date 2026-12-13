@@ -378,6 +378,10 @@ await withChrome(async (page, port, openPage) => {
     installState.legacyKey === null && installState.hint === false && installState.manifest === true,
     JSON.stringify(installState),
   );
+  const draftBanner = await page.evaluate(
+    "Boolean(document.querySelector('[data-draft-banner]'))",
+  );
+  check('draft banner is absent from production', draftBanner === false);
 
   const errors = page.console.filter(
     (entry) => entry.type === 'error' || entry.type === 'exception',

@@ -26,7 +26,8 @@
     "test:offline": "node scripts/offline-test.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:overflow": "node scripts/check-overflow.mjs",
-    "measure": "node scripts/measure-bundles.mjs"
+    "measure": "node scripts/measure-bundles.mjs",
+    "check:release": "node scripts/check-release.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "4.3.5",

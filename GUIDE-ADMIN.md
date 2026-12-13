@@ -128,6 +128,8 @@ Le site reste installable ; c'est simplement l'invitation qui est absente.
 4. Demandez à une personne de relire les textes en français et en anglais.
 5. Faites lancer `npm run check` et `npm run build` par une personne qui
    développe.
+6. Suivez [RELEASE.md](RELEASE.md) et la commande `npm run check:release` avant
+   toute publication.
 
 ## 7. En cas de doute
 

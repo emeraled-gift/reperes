@@ -21,11 +21,11 @@ CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe" \
 
 | Page | Performance | Accessibilité | Bonnes pratiques | SEO | LCP | TBT | CLS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Accueil `/` | 100 | 100 | 100 | 91 | 1,2 s | 60 ms | 0 |
-| Auto-repérage `/reperage/` | 100 | 100 | 100 | 91 | 1,4 s | 40 ms | 0 |
-| Ressources `/ressources/` | 100 | 100 | 100 | 91 | 1,4 s | 70 ms | 0 |
-| Plan de sécurité `/securite/` | 100 | 100 | 100 | 91 | 1,4 s | 30 ms | 0 |
-| Boîte à outils `/outils/` | 100 | 100 | 100 | 91 | 1,2 s | 20 ms | 0 |
+| Accueil `/` | 100 | 100 | 100 | 91 | 1,2 s | 0 ms | 0 |
+| Auto-repérage `/reperage/` | 100 | 100 | 100 | 91 | 1,4 s | 0 ms | 0 |
+| Ressources `/ressources/` | 100 | 100 | 100 | 91 | 1,4 s | 0 ms | 0 |
+| Plan de sécurité `/securite/` | 100 | 100 | 100 | 91 | 1,4 s | 0 ms | 0 |
+| Boîte à outils `/outils/` | 100 | 100 | 100 | 91 | 1,2 s | 10 ms | 0 |
 
 Rapports JSON : `docs/lighthouse-*.json`.
 
@@ -68,6 +68,9 @@ ajoute son propre cache.
 | `/outils/` | 4,8 KB | oui |
 | `/a-propos/` | 5,0 KB | oui |
 
+Toutes les routes sauf `/sortie/` ajoutent le garde de sortie inline de
+129 octets (dans le HTML, pas dans les chunks).
+
 Le build ne contient plus aucun chunk React, React DOM, Base UI, Motion ni
 Lucide React. Les primitives sont du HTML natif : case à cocher, `<dialog>`,
 `<details>` et onglets radio + CSS. Les modules restants ne font que :
@@ -91,12 +94,12 @@ npm run test:offline
 ## Autres contrôles
 
 - `npm run check` : 0 erreur TypeScript/Astro, 38 couples de contraste
-  conformes, 521 chaînes FR/EN avec les mêmes clés et placeholders.
+  conformes, 523 chaînes FR/EN avec les mêmes clés et placeholders.
 - `npm run check:a11y` : 20 routes, 320 px, un `h1`, un `main`, langue
   `fr-CA`/`en-CA`, aucun contrôle sans nom accessible, aucun cookie, aucune
   requête tierce, aucune violation CSP.
 - `npm run check:overflow` : 20/20 routes sans débordement horizontal à 320 px.
-- `npm run test:e2e` : 38/38 vérifications, y compris le double `Échap`, les
+- `npm run test:e2e` : 39/39 vérifications, y compris le double `Échap`, les
   trois scénarios de sortie (retour, nouvel onglet, pageshow/bfcache),
   la purge de l'ancienne préférence d'installation,
   l'expiration à 7 jours, l'effacement sélectif, le dialogue natif, les onglets

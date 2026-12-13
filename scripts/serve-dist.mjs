@@ -83,6 +83,7 @@ const server = http.createServer((request, response) => {
     }
   }
 
+  if (process.env.NO_CSP === '1') headers.delete('Content-Security-Policy');
   headers.set('Content-Type', mime[path.extname(file)] ?? 'application/octet-stream');
   if (pathname === '/sw.js') headers.set('Service-Worker-Allowed', '/');
   if (file.endsWith('.html')) headers.set('Cache-Control', 'no-store');

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import BaseHead from '../components/BaseHead.astro';
+import DraftBanner from '../components/DraftBanner.astro';
 import BottomNav from '../components/BottomNav.astro';
 import ExitButton from '../components/ExitButton.astro';
 import NoticeStack from '../components/NoticeStack.astro';
@@ -46,6 +47,7 @@ const {
    />
   </head>
   <body>
+    {import.meta.env.PUBLIC_DRAFT === 'true' && <DraftBanner lang={lang} />}
     <a class="skip-link" href="#contenu">{t(lang, 'meta.skipToContent')}</a>
     <SiteHeader lang={lang} current={current} route={route} />
     <ExitButton lang={lang} />
