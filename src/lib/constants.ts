@@ -1,0 +1,12 @@
+/** Shared constants that are safe to import from client and server code. */
+
+export const UNKNOWN = '[[À VÉRIFIER]]';
+
+export const STORAGE_KEYS = {
+  safety: 'reperes.safety.v1',
+  resources: 'reperes.resources.v1',
+  install: 'reperes.install.v1',
+} as const;
+
+export const SAFETY_EXPIRY_DAYS = 7;
+

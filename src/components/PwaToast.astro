@@ -1,0 +1,47 @@
+---
+import { X } from 'lucide-react';
+import { t } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<div
+  class="notice pwa-toast"
+  data-pwa-toast
+  role="region"
+  aria-labelledby="pwa-update-title"
+  hidden
+>
+  <div class="notice-copy">
+    <p class="notice-title" id="pwa-update-title" role="status">
+      {t(lang, 'pwa.updateTitle')}
+    </p>
+    <p class="notice-body">{t(lang, 'pwa.updateBody')}</p>
+  </div>
+  <div class="notice-actions">
+    <button type="button" class="btn btn-primary" data-pwa-update>
+      {t(lang, 'pwa.updateAction')}
+    </button>
+    <button type="button" class="btn btn-ghost" data-pwa-later>
+      {t(lang, 'pwa.later')}
+    </button>
+  </div>
+  <button
+    type="button"
+    class="notice-close"
+    data-pwa-close
+    aria-label={t(lang, 'pwa.updateClose')}
+  >
+    <X size={18} strokeWidth={2} aria-hidden="true" />
+  </button>
+</div>
+
+<script>
+  import { initPwaUpdate } from '../scripts/pwa';
+  initPwaUpdate();
+</script>

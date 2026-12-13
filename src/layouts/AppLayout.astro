@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import BaseHead from '../components/BaseHead.astro';
+import BottomNav from '../components/BottomNav.astro';
+import ExitButton from '../components/ExitButton.astro';
+import NoticeStack from '../components/NoticeStack.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { locale, t } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  route?: string;
+  current: string;
+  noindex?: boolean;
+  alternates?: boolean;
+  canonical?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  route = '',
+  current,
+  noindex = false,
+  alternates = true,
+  canonical = true,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale(lang)} dir="ltr">
+  <head>
+    <BaseHead
+      lang={lang}
+      title={title}
+      description={description}
+      route={route}
+      noindex={noindex}
+      alternates={alternates}
+      canonical={canonical}
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">{t(lang, 'meta.skipToContent')}</a>
+    <SiteHeader lang={lang} current={current} route={route} />
+    <ExitButton lang={lang} />
+    <main id="contenu" class="app-main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} route={route} />
+    <BottomNav lang={lang} current={current} />
+    <NoticeStack lang={lang} />
+  </body>
+</html>
+
+<style>
+  .app-main {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  .app-main:focus {
+    outline: none;
+  }
+
+  @media (min-width: 1024px) {
+    .app-main {
+      padding-bottom: 0;
+    }
+  }
+</style>

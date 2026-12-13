@@ -1,0 +1,437 @@
+---
+import { Info, Wrench } from 'lucide-react';
+import AppLayout from '../layouts/AppLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ToolsPanel from '../components/ToolsPanel.tsx';
+import type { WorkshopView } from '../components/ToolsPanel';
+import { workshop } from '../lib/content';
+import { dict, t } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = dict(lang);
+
+const workshopView: WorkshopView = {
+  title: workshop.title[lang],
+  durationMinutes: workshop.durationMinutes,
+  objectives: workshop.objectives.map((objective) => objective[lang]),
+  materials: workshop.materials.map((material) => material[lang]),
+  phases: workshop.phases.map((phase) => ({
+    minutes: phase.minutes,
+    title: phase.title[lang],
+    detail: phase.detail[lang],
+  })),
+  notes: workshop.notes.map((note) => note[lang]),
+};
+---
+
+<AppLayout
+  lang={lang}
+  title={`${t(lang, 'outils.title')} — ${t(lang, 'meta.siteName')}`}
+  current="outils"
+  route="outils"
+  description={t(lang, 'outils.lead')}
+>
+  <PageIntro
+    eyebrow={t(lang, 'outils.eyebrow')}
+    title={t(lang, 'outils.heading')}
+    lead={t(lang, 'outils.lead')}
+  >
+    <p class="toolkit-notice">
+      <Wrench size={20} strokeWidth={1.8} aria-hidden="true" />
+      <span>{t(lang, 'outils.notice')}</span>
+    </p>
+    {lang === 'en' && (
+      <p class="printables-note">{t(lang, 'outils.printablesFrench')}</p>
+    )}
+
+    <noscript>
+      <div class="noscript-panel" role="note">
+        <Info size={22} strokeWidth={1.8} aria-hidden="true" />
+        <div>
+          <p class="noscript-title">{t(lang, 'outils.staticTitle')}</p>
+          <p>{t(lang, 'outils.staticBody')}</p>
+          <ul class="static-links">
+            <li><a href="/print/atelier/">{copy.outils.sections.atelier.title}</a></li>
+            <li><a href="/print/grille/">{copy.outils.sections.grille.title}</a></li>
+            <li><a href="/print/consentement/">{copy.outils.sections.consent.title}</a></li>
+            <li><a href="/print/cartes/">{copy.outils.sections.fiches.title}</a></li>
+          </ul>
+        </div>
+      </div>
+    </noscript>
+  </PageIntro>
+
+  <section class="page-shell toolkit-shell">
+    <ToolsPanel client:load copy={copy.outils} workshop={workshopView} />
+  </section>
+</AppLayout>
+
+<style>
+  .toolkit-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    max-width: 72ch;
+    margin-top: 1.1rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .toolkit-notice svg {
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--prune);
+  }
+
+  .printables-note {
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .noscript-panel {
+    display: flex;
+    gap: 0.7rem;
+    max-width: 72ch;
+    margin-top: 1rem;
+    padding: 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-card);
+    background: var(--surface-raised);
+  }
+
+  .noscript-panel > svg {
+    flex: none;
+    color: var(--prune);
+  }
+
+  .noscript-title {
+    font-weight: 600;
+  }
+
+  .noscript-panel p {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .static-links {
+    margin: 0.6rem 0 0;
+    padding-inline-start: 1.2rem;
+  }
+
+  .static-links li {
+    margin-top: 0.25rem;
+  }
+
+  .toolkit-shell {
+    padding-bottom: 1rem;
+  }
+</style>
+
+<style is:global>
+  .toolkit {
+    max-width: 72rem;
+  }
+
+  .tool-accordion {
+    border-top: 1px solid var(--line);
+  }
+
+  .tool-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tool-header {
+    margin: 0;
+  }
+
+  .tool-trigger {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 68px;
+    padding: 1rem 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+  }
+
+  .tool-trigger:hover {
+    color: var(--prune);
+  }
+
+  .tool-trigger-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .tool-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .tool-summary {
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .tool-chevron {
+    flex: none;
+    color: var(--ink-soft);
+    transition: transform 180ms ease;
+  }
+
+  .tool-trigger[data-panel-open] .tool-chevron {
+    transform: rotate(180deg);
+  }
+
+  .tool-panel {
+    height: var(--accordion-panel-height);
+    overflow: hidden;
+    transition: height 200ms ease;
+  }
+
+  .tool-panel[data-starting-style],
+  .tool-panel[data-ending-style] {
+    height: 0;
+  }
+
+  .tool-content {
+    max-width: 70ch;
+    padding: 0 0.25rem 1.6rem;
+  }
+
+  .tool-content h4 {
+    margin-top: 1.3rem;
+    font-size: 1rem;
+  }
+
+  .tool-content p {
+    line-height: 1.6;
+  }
+
+  .tool-list {
+    margin: 0.4rem 0 0;
+    padding-inline-start: 1.2rem;
+  }
+
+  .tool-list li + li {
+    margin-top: 0.3rem;
+  }
+
+  .workshop-title {
+    font-size: 1.25rem;
+  }
+
+  .workshop-duration {
+    margin-top: 0.2rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .workshop-phases {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .workshop-phases li {
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--line-strong);
+  }
+
+  .phase-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .phase-time {
+    color: var(--sauge);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .phase-title {
+    font-weight: 600;
+  }
+
+  .workshop-phases p {
+    margin-top: 0.15rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .tool-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+  }
+
+  .tool-links .btn {
+    min-height: 48px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9375rem;
+  }
+
+  .table-scroll {
+    max-width: 100%;
+    margin-top: 0.4rem;
+    overflow-x: auto;
+  }
+
+  .tool-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .tool-table caption {
+    padding-bottom: 0.5rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    text-align: left;
+  }
+
+  .tool-table th,
+  .tool-table td {
+    padding: 0.55rem;
+    border: 1px solid var(--line-strong);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .tool-table th {
+    background: var(--surface);
+    font-weight: 600;
+  }
+
+  .consent-template {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+    background: var(--surface-raised);
+  }
+
+  .consent-template h3 {
+    font-size: 1.05rem;
+  }
+
+  .consent-template ol {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.55rem;
+    padding-inline-start: 1.2rem;
+  }
+
+  .consent-sign {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.3rem;
+  }
+
+  .consent-sign span {
+    display: block;
+    padding-top: 1.6rem;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .tool-tabs {
+    margin-top: 0.4rem;
+  }
+
+  .tool-tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .tool-tab {
+    min-height: 48px;
+    margin-bottom: -1px;
+    padding: 0.4rem 0.8rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .tool-tab:hover {
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  .tool-tab[data-active] {
+    color: var(--ink);
+    font-weight: 600;
+    border-bottom-color: var(--prune);
+  }
+
+  .tool-tab-panel {
+    max-width: 68ch;
+    padding-top: 0.9rem;
+  }
+
+  .tool-tab-panel p {
+    color: var(--ink-soft);
+  }
+
+  .research-copy p + p {
+    margin-top: 0.7rem;
+  }
+
+  @media print {
+    .tool-chevron,
+    .tool-links,
+    .tool-tab-list {
+      display: none !important;
+    }
+
+    .tool-trigger {
+      min-height: 0;
+      padding-block: 0;
+    }
+
+    .tool-panel {
+      height: auto !important;
+    }
+
+    .tool-content {
+      max-width: none;
+    }
+
+    .tool-table {
+      min-width: 0;
+    }
+  }
+</style>

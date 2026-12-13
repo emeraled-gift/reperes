@@ -12,7 +12,7 @@
   "scripts": {
     "dev": "astro dev",
     "prebuild": "node scripts/make-qr.mjs",
-    "build": "astro build",
+    "build": "astro build && node scripts/build-headers.mjs && node scripts/build-sw.mjs",
     "preview": "astro preview",
     "check": "astro check && node scripts/check-contrast.mjs && node scripts/check-i18n.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
@@ -20,8 +20,13 @@
     "icons": "node scripts/make-icons.mjs",
     "qr": "node scripts/make-qr.mjs",
     "pdf": "node scripts/make-pdfs.mjs",
-    "lighthouse": "node scripts/lighthouse.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "serve:test": "node scripts/serve-dist.mjs",
+    "test:e2e": "node scripts/qa.mjs",
+    "test:offline": "node scripts/offline-test.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs",
+    "check:overflow": "node scripts/check-overflow.mjs",
+    "measure": "node scripts/measure-bundles.mjs"
   },
   "dependencies": {
     "@astrojs/react": "7.1.10",
@@ -44,6 +49,7 @@
     "lighthouse": "13.8.0",
     "pngjs": "7.0.0",
     "qrcode": "1.5.4",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "workbox-build": "7.4.1"
   }
 }

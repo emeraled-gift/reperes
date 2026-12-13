@@ -1,0 +1,106 @@
+---
+import { Home, Compass, Phone, ShieldCheck } from 'lucide-react';
+import { pathFor, t } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  current: string;
+}
+
+const { lang, current } = Astro.props;
+
+const items = [
+  { id: 'home', route: '', label: t(lang, 'nav.home'), Icon: Home },
+  { id: 'reperage', route: 'reperage', label: t(lang, 'nav.reperage'), Icon: Compass },
+  { id: 'ressources', route: 'ressources', label: t(lang, 'nav.ressources'), Icon: Phone },
+  { id: 'securite', route: 'securite', label: t(lang, 'nav.securite'), Icon: ShieldCheck },
+];
+---
+
+<nav class="bottom-nav no-print" aria-label={t(lang, 'nav.mobile')}>
+  <div class="bottom-nav-inner">
+    {items.map(({ id, route, label, Icon }) => (
+      <a
+        href={pathFor(lang, route)}
+        aria-current={current === id ? 'page' : undefined}
+        class:list={['bottom-link', current === id && 'bottom-link--current']}
+      >
+        <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+        <span>{label}</span>
+      </a>
+    ))}
+  </div>
+</nav>
+
+<style>
+  .bottom-nav {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 70;
+    border-top: 1px solid var(--line-strong);
+    background: var(--surface-raised);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -6px 18px -14px rgba(31, 31, 31, 0.4);
+  }
+
+  .bottom-nav-inner {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .bottom-link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 58px;
+    padding: 0.35rem 0.25rem 0.45rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .bottom-link:hover {
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  .bottom-link--current {
+    color: var(--prune);
+    font-weight: 600;
+  }
+
+  .bottom-link--current::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 22%;
+    right: 22%;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--prune);
+  }
+
+  .bottom-link svg {
+    flex: none;
+  }
+
+  @media (min-width: 1024px) {
+    .bottom-nav {
+      display: none;
+    }
+  }
+
+  @media print {
+    .bottom-nav {
+      display: none;
+    }
+  }
+</style>

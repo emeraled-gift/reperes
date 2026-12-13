@@ -1,0 +1,240 @@
+---
+import PrintLayout from '../../layouts/PrintLayout.astro';
+import { dict } from '../../lib/i18n';
+
+const copy = dict('fr');
+const p = copy.print;
+const cards = Array.from({ length: 8 }, (_, index) => index);
+const numbers = [
+  { label: p.urgentLabel, value: '911', urgent: true },
+  { label: p.housingLabel, value: '[[À VÉRIFIER]]' },
+  { label: p.violenceLabel, value: '[[À VÉRIFIER]]' },
+  { label: p.healthLabel, value: '[[À VÉRIFIER]]' },
+];
+---
+
+<PrintLayout title={p.title} route="print/cartes">
+  <header class="cards-intro no-print">
+    <h1>{p.heading}</h1>
+    <p>{p.intro}</p>
+    <p>{p.printHint}</p>
+  </header>
+
+  <p class="sheet-label no-print">{p.front}</p>
+  <section class="card-sheet front-sheet" aria-label={p.front}>
+    {cards.map(() => (
+      <article class="pocket-card pocket-card--front">
+        <p class="card-brand">{p.brand}</p>
+        <p class="card-kicker">{p.numbersTitle}</p>
+        <dl class="number-list">
+          {numbers.map((item) => (
+            <div class:list={['number-row', item.urgent && 'number-row--urgent']}>
+              <dt>{item.label}</dt>
+              <dd class:list={[item.value === '911' && 'number-911']}>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="card-keep">{p.keep}</p>
+      </article>
+    ))}
+  </section>
+
+  <p class="sheet-label no-print">{p.back}</p>
+  <section class="card-sheet back-sheet" aria-label={p.back}>
+    {cards.map(() => (
+      <article class="pocket-card pocket-card--back">
+        <p class="back-brand">{p.brand}</p>
+        <p class="back-sentence">{p.sentence}</p>
+        <img class="qr" src="/qr.svg" alt={p.qrAlt} width="96" height="96" />
+        <p class="back-url">{p.urlLabel}</p>
+        <p class="back-note">{p.fourNumbers}</p>
+      </article>
+    ))}
+  </section>
+
+  <p class="cut-note no-print">{p.cut}</p>
+</PrintLayout>
+
+<style>
+  .cards-intro {
+    max-width: 60ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .cards-intro h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+  }
+
+  .cards-intro p {
+    margin-top: 0.6rem;
+    color: #333;
+    font-size: 0.95rem;
+  }
+
+  .sheet-label {
+    margin: 1.4rem 0 0.4rem;
+    color: #333;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card-sheet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 4mm;
+    width: 100%;
+    aspect-ratio: 210 / 297;
+    padding: 4mm;
+    background: #fff;
+    border: 1px solid #bbb;
+  }
+
+  .pocket-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 4mm;
+    overflow: hidden;
+    border: 1px solid #000;
+    border-radius: 3mm;
+    background: #fff;
+    color: #000;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card-brand,
+  .back-brand {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(9pt, 1.3vw, 12pt);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .card-kicker {
+    margin: 2mm 0 0;
+    font-size: clamp(5.5pt, 0.75vw, 7pt);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .number-list {
+    display: grid;
+    gap: 1.6mm;
+    margin: 2mm 0 0;
+  }
+
+  .number-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5mm 2mm;
+    padding-bottom: 1.2mm;
+    border-bottom: 0.4pt solid #000;
+  }
+
+  .number-row dt {
+    font-size: clamp(5.5pt, 0.75vw, 7pt);
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .number-row dd {
+    margin: 0;
+    font-size: clamp(7pt, 1.05vw, 9.5pt);
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: right;
+  }
+
+  .number-row--urgent dd {
+    font-size: clamp(10pt, 1.6vw, 15pt);
+    font-weight: 700;
+  }
+
+  .card-keep {
+    margin-top: auto;
+    padding-top: 1.5mm;
+    font-size: clamp(5.5pt, 0.72vw, 7pt);
+    line-height: 1.25;
+  }
+
+  .pocket-card--back {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .back-sentence {
+    margin-top: 2mm;
+    font-size: clamp(9pt, 1.4vw, 13pt);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .qr {
+    width: clamp(18mm, 22mm, 24mm);
+    height: auto;
+    margin-top: 2.5mm;
+  }
+
+  .back-url {
+    margin-top: 1.5mm;
+    font-size: clamp(5.5pt, 0.7vw, 6.8pt);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .back-note {
+    margin-top: 1.2mm;
+    font-size: clamp(5.5pt, 0.7vw, 6.8pt);
+  }
+
+  .cut-note {
+    margin-top: 0.8rem;
+    color: #333;
+    font-size: 0.875rem;
+  }
+
+  @media print {
+    .cards-intro,
+    .sheet-label,
+    .cut-note {
+      display: none !important;
+    }
+
+    .card-sheet {
+      width: 194mm;
+      height: 281mm;
+      aspect-ratio: auto;
+      padding: 0;
+      gap: 4mm;
+      border: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .card-sheet:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .pocket-card {
+      border: 0.6pt solid #000;
+      border-radius: 0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+  }
+</style>

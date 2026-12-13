@@ -1,0 +1,106 @@
+---
+import PrintLayout from '../../layouts/PrintLayout.astro';
+import { workshop } from '../../lib/content';
+import { dict, t, tf } from '../../lib/i18n';
+
+const copy = dict('fr');
+const w = copy.outils.workshop;
+---
+
+<PrintLayout title={copy.outils.sections.atelier.title} route="print/atelier">
+  <p class="print-kicker">{t('fr', 'meta.siteName')} · {t('fr', 'nav.outils')}</p>
+  <h1>{workshop.title.fr}</h1>
+  <p class="print-meta">{tf('fr', 'outils.workshop.totalDuration', { minutes: workshop.durationMinutes })}</p>
+
+  <section class="print-section">
+    <h2>{w.objectives}</h2>
+    <ul>
+      {workshop.objectives.map((objective) => <li>{objective.fr}</li>)}
+    </ul>
+  </section>
+
+  <section class="print-section">
+    <h2>{w.materials}</h2>
+    <ul>
+      {workshop.materials.map((material) => <li>{material.fr}</li>)}
+    </ul>
+  </section>
+
+  <section class="print-section">
+    <h2>{w.runSheet}</h2>
+    <ol class="run-sheet">
+      {workshop.phases.map((phase) => (
+        <li>
+          <p class="phase-head">
+            <strong>{tf('fr', 'outils.workshop.duration', { minutes: phase.minutes })}</strong>
+            <span>{phase.title.fr}</span>
+          </p>
+          <p>{phase.detail.fr}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="print-section">
+    <h2>{w.facilitation}</h2>
+    <ul>
+      {workshop.notes.map((note) => <li>{note.fr}</li>)}
+    </ul>
+  </section>
+
+  <p class="print-footer">{t('fr', 'meta.siteName')} · {t('fr', 'meta.region')}</p>
+</PrintLayout>
+
+<style>
+  .print-kicker {
+    margin-bottom: 0.35rem;
+    color: #333;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .run-sheet {
+    display: grid;
+    gap: 0.55rem;
+    padding-inline-start: 1.2rem;
+  }
+
+  .run-sheet li {
+    break-inside: avoid;
+  }
+
+  .phase-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .phase-head strong {
+    color: #000;
+  }
+
+  .phase-head span {
+    font-weight: 600;
+  }
+
+  .run-sheet p {
+    margin-top: 0.1rem;
+    color: #222;
+  }
+
+  .print-footer {
+    margin-top: 1.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #000;
+    color: #333;
+    font-size: 0.875rem;
+  }
+
+  @media print {
+    .print-footer {
+      font-size: 8pt;
+    }
+  }
+</style>

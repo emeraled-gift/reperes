@@ -1,0 +1,297 @@
+---
+import { Info, ShieldCheck } from 'lucide-react';
+import AppLayout from '../layouts/AppLayout.astro';
+import EmergencyPanel from '../components/EmergencyPanel.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SafetyPlan from '../components/SafetyPlan.tsx';
+import type { SafetySection, SafetyStrings } from '../components/SafetyPlan';
+import { dict, t } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = dict(lang);
+
+const sections: SafetySection[] = [
+  { id: 'documents', ...copy.securite.sections.documents },
+  { id: 'personnes', ...copy.securite.sections.personnes },
+  { id: 'argent', ...copy.securite.sections.argent },
+  { id: 'sortie', ...copy.securite.sections.sortie },
+];
+
+const strings: SafetyStrings = {
+  saveHint: t(lang, 'securite.saveHint'),
+  expiryLabel: t(lang, 'securite.expiry.label'),
+  expiryHelp: t(lang, 'securite.expiry.help'),
+  printPlan: t(lang, 'securite.printPlan'),
+  erase: t(lang, 'securite.erase'),
+  eraseTitle: t(lang, 'securite.eraseDialog.title'),
+  eraseBody: t(lang, 'securite.eraseDialog.body'),
+  eraseConfirm: t(lang, 'securite.eraseDialog.confirm'),
+  eraseCancel: t(lang, 'securite.eraseDialog.cancel'),
+  erased: t(lang, 'securite.erased'),
+  storageError: t(lang, 'securite.storageError'),
+  savedStatus: t(lang, 'securite.savedStatus'),
+  notSavedStatus: t(lang, 'securite.notSavedStatus'),
+  emergency: t(lang, 'securite.emergency'),
+};
+---
+
+<AppLayout
+  lang={lang}
+  title={`${t(lang, 'securite.title')} — ${t(lang, 'meta.siteName')}`}
+  current="securite"
+  route="securite"
+  description={t(lang, 'securite.lead')}
+>
+  <PageIntro
+    eyebrow={t(lang, 'securite.eyebrow')}
+    title={t(lang, 'securite.heading')}
+    lead={t(lang, 'securite.lead')}
+  >
+    <p class="plan-notice">
+      <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
+      <span>{t(lang, 'securite.notice')}</span>
+    </p>
+    <EmergencyPanel lang={lang} class="security-emergency" />
+
+    <noscript>
+      <div class="noscript-panel" role="note">
+        <Info size={22} strokeWidth={1.8} aria-hidden="true" />
+        <div>
+          <p class="noscript-title">{t(lang, 'securite.noscriptTitle')}</p>
+          <p>{t(lang, 'securite.noscriptBody')}</p>
+          <p class="noscript-hint">{t(lang, 'securite.printHint')}</p>
+        </div>
+      </div>
+    </noscript>
+  </PageIntro>
+
+  <section class="page-shell plan-shell" aria-label={t(lang, 'securite.title')}>
+    <SafetyPlan client:load sections={sections} strings={strings} />
+  </section>
+</AppLayout>
+
+<style is:global>
+  .safety-plan {
+    max-width: 64rem;
+  }
+
+  .plan-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .save-hint {
+    max-width: 46ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .plan-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .plan-actions .btn {
+    min-height: 48px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.9375rem;
+  }
+
+  .plan-status {
+    min-height: 1.6em;
+    margin-top: 0.55rem;
+    color: var(--sauge);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .plan-status--error {
+    color: var(--braise);
+  }
+
+  .safety-sections {
+    display: grid;
+    gap: 0;
+    margin-top: 0.5rem;
+  }
+
+  .plan-section {
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .plan-section h2 {
+    font-size: 1.25rem;
+  }
+
+  .plan-intro {
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .plan-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-top: 0.6rem;
+  }
+
+  .expiry-block {
+    margin-top: 1.1rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+    background: var(--surface);
+  }
+
+  .expiry-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .expiry-copy strong {
+    font-weight: 600;
+  }
+
+  .expiry-help {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .plan-emergency {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .plan-status--error {
+      color: var(--braise-raw);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .safety-sections {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2.5rem;
+    }
+  }
+
+  @media print {
+    .plan-toolbar,
+    .plan-status,
+    .expiry-block,
+    .plan-intro,
+    .plan-notice,
+    .noscript-panel {
+      display: none !important;
+    }
+
+    .safety-plan {
+      max-width: none;
+    }
+
+    .safety-sections {
+      display: block;
+      columns: 2;
+      column-gap: 10mm;
+    }
+
+    .plan-section {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      border-bottom: 0;
+      padding-block: 0 6mm;
+    }
+
+    .plan-section h2 {
+      font-size: 12pt;
+    }
+
+    .check-row {
+      min-height: 0;
+      padding-block: 1mm;
+      font-size: 9.5pt;
+      line-height: 1.35;
+    }
+
+    .plan-emergency {
+      margin-top: 4mm;
+      color: #000;
+      font-size: 10pt;
+    }
+  }
+</style>
+
+<style>
+  .plan-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    max-width: 68ch;
+    margin-top: 1.1rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .plan-notice svg {
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--prune);
+  }
+
+  .security-emergency {
+    margin-top: 1rem;
+  }
+
+  .noscript-panel {
+    display: flex;
+    gap: 0.7rem;
+    max-width: 68ch;
+    margin-top: 1rem;
+    padding: 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-card);
+    background: var(--surface-raised);
+  }
+
+  .noscript-panel > svg {
+    flex: none;
+    color: var(--prune);
+  }
+
+  .noscript-title {
+    font-weight: 600;
+  }
+
+  .noscript-panel p {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .noscript-hint {
+    margin-top: 0.35rem;
+  }
+
+  .plan-shell {
+    padding-bottom: 1rem;
+  }
+</style>

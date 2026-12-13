@@ -1,0 +1,147 @@
+---
+import '../styles/global.css';
+import BaseHead from '../components/BaseHead.astro';
+import ExitButton from '../components/ExitButton.astro';
+import { t } from '../lib/i18n';
+
+interface Props {
+  title: string;
+  description?: string;
+  route: string;
+}
+
+const { title, description = t('fr', 'meta.description'), route } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr-CA" dir="ltr">
+  <head>
+    <BaseHead
+      lang="fr"
+      title={`${title} — ${t('fr', 'meta.siteName')}`}
+      description={description}
+      route={route}
+      alternates={false}
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">{t('fr', 'meta.skipToContent')}</a>
+    <ExitButton lang="fr" />
+    <div class="print-toolbar no-print">
+      <a href="/outils/">← {t('fr', 'print.backToTools')}</a>
+    </div>
+    <main id="contenu" class="print-surface" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  .print-toolbar {
+    max-width: 210mm;
+    margin: 1rem auto 0;
+    padding-inline: 1rem;
+  }
+
+  .print-toolbar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .print-surface {
+    max-width: 210mm;
+    margin: 1rem auto 3rem;
+    padding: 14mm;
+    background: #fff;
+    color: #000;
+    border: 1px solid #d8d2dc;
+    box-shadow: 0 14px 40px -24px rgba(31, 31, 31, 0.35);
+  }
+
+  .print-surface:focus {
+    outline: none;
+  }
+
+  .print-surface h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: #000;
+  }
+
+  .print-surface h2 {
+    margin-top: 1.2rem;
+    color: #000;
+    font-size: 1.2rem;
+  }
+
+  .print-surface h3 {
+    margin-top: 1rem;
+    color: #000;
+    font-size: 1rem;
+  }
+
+  .print-surface p,
+  .print-surface li {
+    color: #000;
+  }
+
+  .print-surface ul,
+  .print-surface ol {
+    margin: 0.4rem 0 0;
+    padding-inline-start: 1.2rem;
+  }
+
+  .print-surface li + li {
+    margin-top: 0.25rem;
+  }
+
+  .print-meta {
+    margin-top: 0.3rem;
+    color: #333;
+    font-size: 0.9rem;
+  }
+
+  .print-section {
+    margin-top: 1.4rem;
+  }
+
+  @media print {
+    .print-toolbar {
+      display: none;
+    }
+
+    .print-surface {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .print-surface h1 {
+      font-size: 22pt;
+    }
+
+    .print-surface h2 {
+      font-size: 13pt;
+      margin-top: 8mm;
+    }
+
+    .print-surface h3 {
+      font-size: 11pt;
+    }
+
+    .print-surface p,
+    .print-surface li {
+      font-size: 10pt;
+      line-height: 1.4;
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+  }
+</style>

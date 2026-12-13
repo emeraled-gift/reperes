@@ -1,0 +1,102 @@
+---
+import '../styles/neutral.css';
+import BaseHead from '../components/BaseHead.astro';
+import { t } from '../lib/i18n';
+---
+
+<!doctype html>
+<html lang="fr-CA" dir="ltr">
+  <head>
+    <BaseHead
+      lang="fr"
+      title={t('fr', 'sortie.title')}
+      description={t('fr', 'sortie.hint')}
+      neutral
+      noindex
+      alternates={false}
+    />
+  </head>
+  <body>
+    <main class="page">
+      <header class="masthead">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="9" fill="#F2C14E" />
+          <path
+            d="M17 43c0-6 4-10 10-10 1-5 5-8 10-8 6 0 11 4 11 10 4 0 6 3 6 6 0 4-3 6-7 6H22c-3 0-5-1-5-4Z"
+            fill="#FFFFFF"
+            stroke="#8FA6B2"
+            stroke-width="2"
+          />
+        </svg>
+        <div>
+          <h1>{t('fr', 'sortie.title')}</h1>
+          <p>{t('fr', 'sortie.place')}</p>
+        </div>
+      </header>
+
+      <section class="current" aria-labelledby="current-title">
+        <div>
+          <p class="current-label" id="current-title">{t('fr', 'sortie.current')}</p>
+          <p class="temperature" aria-label={t('fr', 'sortie.temperature')}>
+            {t('fr', 'sortie.unavailable')}
+          </p>
+          <p class="condition">{t('fr', 'sortie.hint')}</p>
+        </div>
+        <svg class="current-art" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <circle cx="34" cy="34" r="14" fill="#F2C14E" />
+          <path
+            d="M23 66c0-9 6-15 15-15 2-8 8-12 15-12 9 0 16 6 16 15 6 0 9 4 9 9 0 6-4 9-10 9H31c-5 0-8-2-8-6Z"
+            fill="#FFFFFF"
+            stroke="#8FA6B2"
+            stroke-width="3"
+          />
+        </svg>
+      </section>
+
+      <dl class="grid">
+        <div class="metric">
+          <dt>{t('fr', 'sortie.temperature')}</dt>
+          <dd>{t('fr', 'sortie.unavailable')}</dd>
+        </div>
+        <div class="metric">
+          <dt>{t('fr', 'sortie.condition')}</dt>
+          <dd>{t('fr', 'sortie.unavailable')}</dd>
+        </div>
+        <div class="metric">
+          <dt>{t('fr', 'sortie.wind')}</dt>
+          <dd>{t('fr', 'sortie.unavailable')}</dd>
+        </div>
+        <div class="metric">
+          <dt>{t('fr', 'sortie.humidity')}</dt>
+          <dd>{t('fr', 'sortie.unavailable')}</dd>
+        </div>
+      </dl>
+
+      <section class="forecast" aria-labelledby="forecast-title">
+        <h2 id="forecast-title">{t('fr', 'sortie.forecast')}</h2>
+        <div class="forecast-row">
+          <span class="forecast-day">{t('fr', 'sortie.today')}</span>
+          <span class="forecast-value">{t('fr', 'sortie.unavailable')}</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-day">{t('fr', 'sortie.tomorrow')}</span>
+          <span class="forecast-value">{t('fr', 'sortie.unavailable')}</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-day">{t('fr', 'sortie.dayAfter')}</span>
+          <span class="forecast-value">{t('fr', 'sortie.unavailable')}</span>
+        </div>
+      </section>
+
+      <p class="notice">
+        {t('fr', 'sortie.source')}
+        <span aria-hidden="true"> · </span>
+        {t('fr', 'sortie.updated')} {t('fr', 'sortie.updatedValue')}
+      </p>
+    </main>
+    <script>
+      import { initNeutralPage } from '../scripts/sortie';
+      initNeutralPage();
+    </script>
+  </body>
+</html>

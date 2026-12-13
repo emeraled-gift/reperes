@@ -1,0 +1,167 @@
+---
+import { Phone, ShieldCheck } from 'lucide-react';
+import { alternatePath, pathFor, t } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  route: string;
+}
+
+const { lang, route } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer no-print">
+  <div class="page-shell footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name">{t(lang, 'meta.siteName')}</p>
+      <p class="footer-tagline">{t(lang, 'footer.tagline')}</p>
+      <p class="footer-region">{t(lang, 'footer.region')}</p>
+      <p class="footer-privacy">
+        <ShieldCheck size={18} strokeWidth={1.8} aria-hidden="true" />
+        <span>{t(lang, 'footer.privacy')}</span>
+      </p>
+    </div>
+
+    <nav class="footer-nav" aria-label={t(lang, 'nav.footer')}>
+      <a href={pathFor(lang, 'groupe')}>{t(lang, 'nav.groupe')}</a>
+      <a href={pathFor(lang, 'outils')}>{t(lang, 'nav.outils')}</a>
+      <a href={pathFor(lang, 'apropos')}>{t(lang, 'nav.apropos')}</a>
+      <a href="/print/cartes/">{t(lang, 'nav.print')}</a>
+      <a
+        href={alternatePath(lang, route)}
+        hreflang={lang === 'fr' ? 'en-CA' : 'fr-CA'}
+        lang={lang === 'fr' ? 'en-CA' : 'fr-CA'}
+      >
+        {t(lang, 'meta.otherLanguageName')}
+      </a>
+      <a class="footer-top" href="#contenu">{t(lang, 'footer.backToTop')}</a>
+    </nav>
+
+    <div class="footer-emergency">
+      <a class="btn btn-urgent" href="tel:911">
+        <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+        <span>{t(lang, 'emergency.call')}</span>
+      </a>
+      <p>{t(lang, 'footer.emergency')}</p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>{t(lang, 'footer.made')}</p>
+      <p>© {year} {t(lang, 'meta.siteName')} · {t(lang, 'footer.license')}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(3.5rem, 9vw, 6rem);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-block: 2.25rem 1.75rem;
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .footer-tagline {
+    margin-top: 0.15rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .footer-region {
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .footer-privacy {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    align-content: flex-start;
+  }
+
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--ink);
+    font-size: 0.9375rem;
+  }
+
+  .footer-nav a:hover {
+    color: var(--prune);
+  }
+
+  .footer-top {
+    color: var(--ink-soft) !important;
+  }
+
+  .footer-emergency {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .footer-emergency .btn {
+    min-height: 48px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9375rem;
+  }
+
+  .footer-emergency p {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .footer-bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-inner {
+      grid-template-columns: minmax(15rem, 1.2fr) minmax(12rem, 1fr) minmax(12rem, 1fr);
+      gap: 2rem;
+    }
+
+    .footer-bottom {
+      margin-top: 0.5rem;
+    }
+  }
+
+  @media print {
+    .site-footer {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,29 @@
+# =============================================================================
+# GROUPE DE SOUTIEN — COMMENT MODIFIER CE FICHIER
+#
+# 1. Sur GitHub, ouvrez ce fichier et cliquez sur le crayon (Edit).
+# 2. Chaque rencontre est un bloc sous « dates: ». Copiez un bloc pour en
+#    ajouter une. Gardez les guillemets.
+# 3. « date » s'écrit AAAA-MM-JJ (exemple : 2026-12-13).
+# 4. « de » et « a » s'écrivent sur 24 h (exemple : "18:00").
+# 5. Tant qu'une information n'est pas confirmée, laissez [[À VÉRIFIER]].
+#    Le bouton « Ajouter à mon calendrier » reste désactivé.
+# 6. Les champs « _en » sont facultatifs.
+# 7. Enregistrez avec « Commit changes ». Le site se met à jour au prochain
+#    déploiement.
+# =============================================================================
+
+titre: "[[À VÉRIFIER]]"
+titre_en: "[[À VÉRIFIER]]"
+dates:
+  - date: "[[À VÉRIFIER]]"
+    de: "[[À VÉRIFIER]]"
+    a: "[[À VÉRIFIER]]"
+lieu: "[[À VÉRIFIER]]"
+lieu_en: "[[À VÉRIFIER]]"
+accessibilite: "[[À VÉRIFIER]]"
+accessibilite_en: "[[À VÉRIFIER]]"
+cout: "[[À VÉRIFIER]]"
+contact: "[[À VÉRIFIER]]"
+notes: "[[À VÉRIFIER]]"
+notes_en: "[[À VÉRIFIER]]"

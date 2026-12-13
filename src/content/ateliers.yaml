@@ -1,0 +1,89 @@
+# =============================================================================
+# ATELIER DE 90 MINUTES — COMMENT MODIFIER CE FICHIER
+#
+# 1. Sur GitHub, ouvrez ce fichier et cliquez sur le crayon (Edit).
+# 2. Le déroulement est une liste de blocs. Chaque bloc a une durée en minutes,
+#    un titre et un texte. La somme des durées devrait rester à 90 minutes.
+# 3. Les champs « _fr » sont la version française. Les champs « _en » sont la
+#    version anglaise. Si un champ anglais manque, le texte français s'affiche.
+# 4. Gardez les guillemets et l'indentation (deux espaces devant les sous-lignes).
+# 5. N'ajoutez pas de nom de personne, de numéro de téléphone ou de statistique
+#    qui n'est pas vérifié. Utilisez [[À VÉRIFIER]] au besoin.
+# 6. Enregistrez avec « Commit changes ».
+# =============================================================================
+
+atelier_90_min:
+  titre_fr: "Itinérance cachée : comprendre et accompagner"
+  titre_en: "Hidden homelessness: understanding and supporting"
+  duree_minutes: 90
+
+  objectifs:
+    - fr: "Reconnaître l'itinérance cachée sans poser de diagnostic."
+      en: "Recognize hidden homelessness without diagnosing anyone."
+    - fr: "Nommer les obstacles qui empêchent de demander de l'aide."
+      en: "Name the barriers that keep people from asking for help."
+    - fr: "Repartir avec une ressource et un prochain pas concret."
+      en: "Leave with one resource and one concrete next step."
+
+  materiel:
+    - fr: "Des feuilles mobiles et des marqueurs."
+      en: "Flip-chart paper and markers."
+    - fr: "La liste des ressources imprimée et des cartes de poche."
+      en: "The printed resource list and pocket cards."
+    - fr: "De l'eau, une collation simple et des mouchoirs."
+      en: "Water, a simple snack and tissues."
+    - fr: "Un coin tranquille, hors du groupe, si quelqu'un a besoin de souffler."
+      en: "A quiet corner away from the group, if someone needs to step out."
+    - fr: "Un ordinateur et un projecteur, facultatifs."
+      en: "A laptop and projector, optional."
+
+  deroulement:
+    - duree_minutes: 10
+      titre_fr: "Accueil et cadre"
+      titre_en: "Welcome and framing"
+      detail_fr: "Accueillir sans obligation de parler. Présenter le déroulement, les toilettes, le coin tranquille et la sortie. Expliquer que personne n'a à raconter sa situation. Proposer les règles du groupe : écoute, pas de conseils non demandés, confidentialité dans les limites de la sécurité."
+      detail_en: "Welcome people without requiring anyone to speak. Cover the agenda, washrooms, quiet corner and exit. Explain that no one has to describe their situation. Suggest group agreements: listening, no unrequested advice, confidentiality within the limits of safety."
+    - duree_minutes: 15
+      titre_fr: "Ce qu'on ne voit pas"
+      titre_en: "What we do not see"
+      detail_fr: "Partir de mots simples : dormir chez des amis, motel, voiture, logement surpeuplé, violence. Demander au groupe ce qui rend ces situations invisibles. Écrire les réponses au tableau sans nommer personne."
+      detail_en: "Start with plain words: staying with friends, a motel, a car, an overcrowded home, violence. Ask the group what makes these situations invisible. Write the answers on the board without naming anyone."
+    - duree_minutes: 20
+      titre_fr: "Cartographier les obstacles"
+      titre_en: "Mapping the barriers"
+      detail_fr: "En petits groupes, lister ce qui empêche de demander de l'aide : papiers, langue, peur de perdre le logement, horaires, transports, honte, méfiance. Chaque groupe choisit un obstacle et propose une petite porte d'entrée. Ne pas transformer l'exercice en récit personnel."
+      detail_en: "In small groups, list what keeps people from asking for help: papers, language, fear of losing housing, hours, transportation, shame, distrust. Each group picks one barrier and suggests a small way in. Do not turn the exercise into personal disclosure."
+    - duree_minutes: 10
+      titre_fr: "Pause"
+      titre_en: "Break"
+      detail_fr: "Annoncer la durée. Laisser les personnes sortir si elles le souhaitent. Ne pas remplir la pause de contenu."
+      detail_en: "Announce how long the break is. Let people leave if they wish. Do not fill the break with content."
+    - duree_minutes: 20
+      titre_fr: "Référer sans se perdre"
+      titre_en: "Referring without getting lost"
+      detail_fr: "Présenter la grille de référencement et la différence entre information, accompagnement et avis juridique. Faire un jeu de rôle court : une personne demande un hébergement, l'intervenante nomme une ressource, vérifie le consentement et propose un prochain pas. Insister : on ne promet pas une place."
+      detail_en: "Introduce the referral grid and the difference between information, accompaniment and legal advice. Run a short role-play: a person asks for housing, the worker names a resource, checks consent and suggests a next step. Stress that no one promises a bed."
+    - duree_minutes: 10
+      titre_fr: "Un plan à son rythme"
+      titre_en: "A plan at your own pace"
+      detail_fr: "Présenter le plan de sécurité comme une liste d'idées, pas une obligation. Montrer qu'il peut rester vide, être imprimé, ou être effacé. Ne pas demander aux participantes de le remplir devant le groupe."
+      detail_en: "Present the safety plan as a list of ideas, not an obligation. Show that it can stay empty, be printed, or be erased. Do not ask participants to fill it in during the group."
+    - duree_minutes: 5
+      titre_fr: "Clôture"
+      titre_en: "Closing"
+      detail_fr: "Remettre une carte de poche et la liste des ressources. Proposer une question ouverte, sans obligation de réponse. Rappeler le 911 pour un danger immédiat et le droit de partir à tout moment."
+      detail_en: "Hand out a pocket card and the resource list. Offer an open question, with no obligation to answer. Remind people of 911 for immediate danger and of their right to leave at any time."
+
+  notes_animation:
+    - fr: "Aucune personne n'a à parler de sa propre situation. Le silence est une participation valide."
+      en: "No one has to talk about their own situation. Silence is valid participation."
+    - fr: "Demander avant tout contact physique. Ne pas prendre de photos sans consentement."
+      en: "Ask before any physical contact. Do not take photos without consent."
+    - fr: "Ne pas promettre de place, de délai ou de résultat juridique."
+      en: "Do not promise a bed, a delay or a legal outcome."
+    - fr: "Nommer les limites de la confidentialité dès le début."
+      en: "Name the limits of confidentiality at the start."
+    - fr: "Utiliser un langage simple et le « vous »."
+      en: "Use plain language and address people directly and respectfully."
+    - fr: "Si une personne semble en danger, lui parler à l'écart et proposer le 911 ou un lieu sûr, sans la retenir."
+      en: "If someone seems to be in danger, speak with them privately and offer 911 or a safe place, without holding them back."

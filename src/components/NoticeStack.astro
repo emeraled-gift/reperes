@@ -1,0 +1,43 @@
+---
+import InstallHint from './InstallHint.astro';
+import PwaToast from './PwaToast.astro';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<div class="notice-stack no-print">
+  <PwaToast lang={lang} />
+  <InstallHint lang={lang} />
+</div>
+
+<style>
+  .notice-stack {
+    position: fixed;
+    inset-inline: 0;
+    bottom: calc(4.8rem + env(safe-area-inset-bottom));
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 12px;
+    pointer-events: none;
+  }
+
+  @media (min-width: 1024px) {
+    .notice-stack {
+      bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  @media print {
+    .notice-stack {
+      display: none;
+    }
+  }
+</style>

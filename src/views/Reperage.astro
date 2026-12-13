@@ -1,0 +1,570 @@
+---
+import { Info, Phone, ShieldCheck } from 'lucide-react';
+import AppLayout from '../layouts/AppLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import { resources } from '../lib/content';
+import { dict, pathFor, t, tf } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = dict(lang);
+const survey = copy.reperage;
+const result = survey.result;
+const total = survey.questions.length;
+---
+
+<AppLayout
+  lang={lang}
+  title={`${t(lang, 'reperage.title')} — ${t(lang, 'meta.siteName')}`}
+  current="reperage"
+  route="reperage"
+  description={t(lang, 'reperage.lead')}
+>
+  <PageIntro
+    eyebrow={t(lang, 'reperage.eyebrow')}
+    title={t(lang, 'reperage.heading')}
+    lead={t(lang, 'reperage.lead')}
+  >
+    <div class="tool-notice">
+      <ShieldCheck size={22} strokeWidth={1.8} aria-hidden="true" />
+      <div>
+        <p class="tool-notice-title">{t(lang, 'reperage.notice')}</p>
+        <p>{t(lang, 'reperage.privacy')}</p>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript-panel" role="note">
+        <Info size={22} strokeWidth={1.8} aria-hidden="true" />
+        <div>
+          <p class="noscript-title">{t(lang, 'reperage.noscriptTitle')}</p>
+          <p>{t(lang, 'reperage.noscriptBody')}</p>
+          <p class="noscript-actions">
+            <a class="btn btn-primary" href={pathFor(lang, 'ressources')}>
+              {t(lang, 'actions.viewResources')}
+            </a>
+            <a class="btn btn-urgent" href="tel:911">
+              <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+              <span>{t(lang, 'emergency.call')}</span>
+            </a>
+          </p>
+        </div>
+      </div>
+    </noscript>
+  </PageIntro>
+
+  <section class="page-shell survey-shell">
+    <div
+      class="survey"
+      data-survey
+      data-progress-template={t(lang, 'reperage.progress')}
+      data-intro-danger={result.danger}
+      data-intro-housing={result.housing}
+      data-intro-basic={result.basic}
+      data-intro-health={result.health}
+      data-intro-immigration={result.immigration}
+      data-intro-general={result.general}
+      data-intro-skipped={result.skipped}
+      data-kept={result.kept}
+      data-removed={result.removed}
+      data-keep-error={result.keepError}
+      data-empty={result.empty}
+    >
+      <div data-survey-body>
+        <div class="survey-progress">
+          <p class="progress-text" data-survey-progress aria-live="polite">
+            {tf(lang, 'reperage.progress', { current: 1, total })}
+          </p>
+          <div class="progress-dots" aria-hidden="true">
+            {survey.questions.map((_, index) => (
+              <span
+                class="progress-dot"
+                data-progress-dot
+                data-state={index === 0 ? 'current' : 'todo'}
+              ></span>
+            ))}
+          </div>
+        </div>
+
+        {survey.questions.map((question, index) => (
+          <section
+            class="survey-step"
+            data-step={index}
+            data-question-id={question.id}
+            hidden={index > 0}
+          >
+            <fieldset>
+              <legend data-step-title tabindex="-1">{question.legend}</legend>
+              <div class="choices">
+                {question.options.map((option) => (
+                  <label class="choice">
+                    <input
+                      type="radio"
+                      name={`q-${question.id}`}
+                      value={option.value}
+                      autocomplete="off"
+                    />
+                    <span class="choice-mark" aria-hidden="true"></span>
+                    <span class="choice-label">{option.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="survey-actions" data-survey-actions>
+              <button
+                type="button"
+                class="btn btn-ghost"
+                data-back
+                hidden={index === 0}
+              >
+                {t(lang, 'reperage.back')}
+              </button>
+              <button type="button" class="btn btn-primary" data-next>
+                {index === total - 1 ? t(lang, 'reperage.seeResult') : t(lang, 'reperage.next')}
+              </button>
+            </div>
+            <button type="button" class="skip-button" data-skip>
+              {t(lang, 'reperage.skip')}
+            </button>
+          </section>
+        ))}
+      </div>
+
+      <section class="survey-result" data-result hidden aria-labelledby="result-title">
+        <div data-result-inner>
+          <p class="eyebrow">{result.heading}</p>
+          <h2 id="result-title" data-result-focus tabindex="-1">{result.title}</h2>
+          <p class="result-intro" data-result-intro></p>
+
+          <div class="result-emergency" data-result-emergency hidden>
+            <p>{t(lang, 'emergency.immediate')}</p>
+            <a class="btn btn-urgent" href="tel:911">
+              <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+              <span>{t(lang, 'emergency.call')}</span>
+            </a>
+          </div>
+
+          <h3 class="result-cards-title" data-cards-label>{result.cardsLabel}</h3>
+          <div class="result-cards" data-result-cards></div>
+          <p class="result-empty" data-result-empty hidden>{result.empty}</p>
+
+          <p class="keep-note">{result.keepNote}</p>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" data-keep hidden>
+              {result.keep}
+            </button>
+            <button type="button" class="btn btn-ghost" data-remove hidden>
+              {result.remove}
+            </button>
+            <a class="btn btn-ghost" href={pathFor(lang, 'securite')}>
+              {result.safetyPlan}
+            </a>
+            <a class="btn btn-ghost" href={pathFor(lang, 'ressources')}>
+              {result.allResources}
+            </a>
+            <button type="button" class="btn btn-ghost" data-restart>
+              {result.restart}
+            </button>
+          </div>
+
+          <p class="save-status" data-save-status role="status" aria-live="polite"></p>
+          <p class="disclaimer">{t(lang, 'reperage.notice')}</p>
+        </div>
+      </section>
+
+      <div class="result-pool" data-result-pool hidden>
+        {resources.map((resource) => (
+          <ResourceCard lang={lang} resource={resource} compact />
+        ))}
+      </div>
+    </div>
+
+    <noscript>
+      <style>
+        [data-survey-body] [data-step][hidden] {
+          display: block !important;
+        }
+        [data-survey-progress],
+        [data-survey-actions],
+        [data-skip],
+        [data-result] {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+  </section>
+</AppLayout>
+
+<style>
+  .tool-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    max-width: 68ch;
+    margin-top: 1.1rem;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-field);
+    background: var(--surface);
+  }
+
+  .tool-notice svg {
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--prune);
+  }
+
+  .tool-notice-title {
+    font-weight: 600;
+  }
+
+  .tool-notice p + p {
+    margin-top: 0.2rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .noscript-panel {
+    display: flex;
+    gap: 0.7rem;
+    max-width: 68ch;
+    margin-top: 1rem;
+    padding: 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-card);
+    background: var(--surface-raised);
+  }
+
+  .noscript-panel > svg {
+    flex: none;
+    color: var(--prune);
+  }
+
+  .noscript-title {
+    font-weight: 600;
+  }
+
+  .noscript-panel p {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .noscript-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .survey-shell {
+    padding-bottom: 1rem;
+  }
+
+  .survey {
+    max-width: 48rem;
+  }
+
+  .survey-progress {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .progress-text {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  .progress-dot {
+    width: 22px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--line);
+  }
+
+  .progress-dot[data-state='done'] {
+    background: var(--sauge);
+  }
+
+  .progress-dot[data-state='current'] {
+    background: var(--prune);
+  }
+
+  .survey-step {
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface-raised);
+    box-shadow: var(--elevation-1);
+  }
+
+  .survey-step fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .survey-step legend {
+    max-width: 38ch;
+    padding: 0;
+    font-size: clamp(1.25rem, 3.6vw, 1.55rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .survey-step legend:focus {
+    outline: none;
+  }
+
+  .choices {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 1.1rem;
+  }
+
+  .choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 56px;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-field);
+    background: var(--bg);
+    cursor: pointer;
+    line-height: 1.4;
+  }
+
+  .choice:hover {
+    background: var(--surface);
+  }
+
+  .choice input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .choice:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--focus-halo);
+  }
+
+  .choice:has(input:checked) {
+    border-color: var(--prune);
+    background: var(--surface);
+  }
+
+  .choice-mark {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    border: 2px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--surface-raised);
+  }
+
+  .choice input:checked + .choice-mark {
+    border-color: var(--prune);
+    background: var(--prune);
+  }
+
+  .choice input:checked + .choice-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--on-prune);
+    transform: translate(-50%, -50%);
+  }
+
+  .choice-label {
+    min-width: 0;
+  }
+
+  .survey-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.1rem;
+  }
+
+  .skip-button {
+    min-height: 48px;
+    margin-top: 0.35rem;
+    padding: 0.4rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .skip-button:hover {
+    color: var(--ink);
+  }
+
+  .survey-result {
+    max-width: 48rem;
+    padding: clamp(1.1rem, 3vw, 1.6rem);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: var(--elevation-1);
+  }
+
+  .survey-result h2 {
+    margin-top: 0.25rem;
+    font-size: clamp(1.5rem, 4vw, 1.9rem);
+  }
+
+  .survey-result h2:focus {
+    outline: none;
+  }
+
+  .result-intro {
+    max-width: 58ch;
+    margin-top: 0.75rem;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .result-emergency {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    margin-top: 1rem;
+    padding: 0.8rem 0.9rem;
+    border-left: 4px solid var(--braise);
+    border-radius: var(--radius-field);
+    background: var(--surface-raised);
+  }
+
+  .result-emergency p {
+    flex: 1 1 16rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .result-emergency .btn {
+    min-height: 48px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9375rem;
+  }
+
+  .result-cards-title {
+    margin-top: 1.35rem;
+    font-size: 1.1rem;
+  }
+
+  .result-cards {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.7rem;
+  }
+
+  .result-empty {
+    margin-top: 0.7rem;
+    color: var(--ink-soft);
+  }
+
+  .keep-note {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .result-actions .btn {
+    min-height: 48px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9375rem;
+  }
+
+  .save-status {
+    min-height: 1.4em;
+    margin-top: 0.6rem;
+    color: var(--sauge);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .disclaimer {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 760px) {
+    .result-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media print {
+    .tool-notice,
+    .survey-progress,
+    .survey-actions,
+    .skip-button,
+    .result-actions,
+    .keep-note,
+    .disclaimer,
+    .noscript-panel {
+      display: none !important;
+    }
+
+    .survey-result {
+      border: 1px solid #000;
+      box-shadow: none;
+    }
+  }
+</style>
+
+<script>
+  import { initReperage } from '../scripts/reperage';
+  initReperage();
+</script>

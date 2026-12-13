@@ -1,0 +1,786 @@
+{
+  "meta": {
+    "siteName": "Repères",
+    "tagline": "Hidden homelessness — CDN–NDG",
+    "description": "Quiet signposts for people in unstable housing in Côte-des-Neiges–Notre-Dame-de-Grâce, and for the people who accompany them.",
+    "region": "Côte-des-Neiges–Notre-Dame-de-Grâce, Montréal",
+    "skipToContent": "Skip to content",
+    "languageSwitch": "Switch to French",
+    "languageSwitchShort": "FR",
+    "languageName": "English",
+    "otherLanguageName": "Français"
+  },
+  "nav": {
+    "home": "Home",
+    "reperage": "Check-in",
+    "ressources": "Resources",
+    "securite": "Safety",
+    "outils": "Toolkit",
+    "groupe": "Support group",
+    "apropos": "About",
+    "print": "Pocket cards",
+    "primary": "Primary navigation",
+    "mobile": "Mobile navigation",
+    "footer": "Footer navigation",
+    "language": "Language",
+    "current": "Current page"
+  },
+  "actions": {
+    "quickExit": "Quick exit",
+    "print": "Print",
+    "eraseNow": "Erase now",
+    "eraseAll": "Erase my data",
+    "cancel": "Cancel",
+    "back": "Back",
+    "continue": "Continue",
+    "start": "Start",
+    "restart": "Start over",
+    "skip": "I’d rather not answer",
+    "previous": "Previous question",
+    "next": "Next question",
+    "seeResult": "See suggested resources",
+    "keep": "Keep these resources on my device",
+    "remove": "Remove from my device",
+    "close": "Close",
+    "call": "Call",
+    "callName": "Call {name}",
+    "viewResources": "View resources",
+    "safetyPlan": "Open the safety plan",
+    "download": "Download",
+    "addCalendar": "Add to my calendar",
+    "allResources": "See all resources",
+    "backToTop": "Back to top",
+    "learnMore": "Learn more",
+    "open": "Open",
+    "printPlan": "Print my plan"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "currentPage": "Current page",
+    "opensInNewTab": "Opens in a new tab",
+    "externalLink": "External link",
+    "loading": "Loading",
+    "required": "Required",
+    "selected": "Selected"
+  },
+  "emergency": {
+    "title": "Immediate danger",
+    "line": "In immediate danger: 911",
+    "call": "Call 911",
+    "body": "If your life or someone else’s is in danger, call 911. If you can leave safely, go somewhere you feel safe.",
+    "note": "You do not have to explain your situation to ask for help.",
+    "immediate": "If you are in danger right now, call 911."
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "[[À VÉRIFIER]]",
+    "minutes": "{minutes} min",
+    "today": "Today",
+    "newTab": "Opens in a new tab",
+    "optional": "Optional",
+    "notAvailable": "Not available",
+    "dash": "—"
+  },
+  "footer": {
+    "tagline": "A community tool, offered freely.",
+    "region": "Côte-des-Neiges–Notre-Dame-de-Grâce, Montréal",
+    "privacy": "No data leaves your device.",
+    "license": "MIT licence",
+    "emergency": "In immediate danger: 911",
+    "print": "Pocket cards",
+    "backToTop": "Back to top",
+    "made": "Made to be used, not to collect."
+  },
+  "home": {
+    "title": "Repères — Hidden homelessness",
+    "eyebrow": "Côte-des-Neiges–Notre-Dame-de-Grâce",
+    "hero": {
+      "title": "The street is only the visible tip.",
+      "lead": "Staying with friends, in a motel, in a car, or remaining in a violent home because there is nowhere else to go: hidden homelessness does not always look like the street. Repères gathers concrete resources, with no account and no judgment.",
+      "support": "You can start with one phone number. Nothing is recorded."
+    },
+    "doorways": {
+      "title": "Three ways in",
+      "lead": "Choose what fits. You can change your mind at any time.",
+      "a": {
+        "verb": "I am in a situation…",
+        "title": "My housing is not stable",
+        "line": "A few questions to see which resources might help, without a diagnosis.",
+        "cta": "Open the check-in"
+      },
+      "b": {
+        "verb": "I accompany someone…",
+        "title": "I accompany someone",
+        "line": "A ready-to-run workshop, a referral grid and consent templates.",
+        "cta": "Open the toolkit"
+      },
+      "c": {
+        "verb": "I want to understand…",
+        "title": "I want to understand",
+        "line": "A clear explanation of hidden homelessness, and concrete ways to help.",
+        "cta": "Read about the project"
+      }
+    },
+    "why": {
+      "title": "Why “hidden”?",
+      "body1": "A person can sleep under a roof and still have no stable home: at a friend’s place, in a motel, in an overcrowded room, in a car. They may also stay in a violent home because leaving costs too much.",
+      "body2": "These situations are hard to see, and therefore easy to forget. Repères does not replace existing services. It makes the first steps easier to find.",
+      "link": "Understand the project"
+    },
+    "promise": {
+      "title": "What this tool will not do",
+      "items": [
+        "No account.",
+        "No data sent.",
+        "No diagnosis.",
+        "No advertising."
+      ]
+    },
+    "offline": {
+      "title": "It stays with you",
+      "body": "After a first visit, Repères works offline. You can keep it on your home screen, without an app store."
+    },
+    "safety": {
+      "title": "Your safety comes first",
+      "body": "If you are in immediate danger, call 911. If you can leave safely, go somewhere you feel safe."
+    }
+  },
+  "reperage": {
+    "title": "Check-in",
+    "eyebrow": "8 questions, about 2 minutes",
+    "heading": "A few questions, not a diagnosis.",
+    "lead": "Answer only what you want. Every question can be skipped. Nothing is recorded.",
+    "notice": "This tool does not diagnose anything and does not record anything.",
+    "privacy": "Your answers stay on this page, in your browser. They disappear if you close the tab.",
+    "start": "Start",
+    "progress": "Question {current} of {total}",
+    "progressLabel": "Progress",
+    "skip": "I’d rather not answer",
+    "back": "Previous question",
+    "next": "Next question",
+    "seeResult": "See suggested resources",
+    "noscriptTitle": "The interactive tool needs JavaScript",
+    "noscriptBody": "You can still browse the complete list of resources. In immediate danger, call 911.",
+    "questions": [
+      {
+        "id": "sleep",
+        "legend": "Where did you sleep last night?",
+        "options": [
+          {
+            "value": "stable",
+            "label": "In a home I can keep"
+          },
+          {
+            "value": "friends",
+            "label": "At a friend’s or relative’s place, temporarily"
+          },
+          {
+            "value": "motel",
+            "label": "In a motel or hotel"
+          },
+          {
+            "value": "shelter",
+            "label": "In a shelter"
+          },
+          {
+            "value": "vehicle",
+            "label": "In a car"
+          },
+          {
+            "value": "outside",
+            "label": "Outside, or somewhere not meant for sleeping"
+          },
+          {
+            "value": "unsure",
+            "label": "I don’t know, or something else"
+          }
+        ]
+      },
+      {
+        "id": "safety",
+        "legend": "Where you are right now, do you feel safe?",
+        "options": [
+          {
+            "value": "safe",
+            "label": "Yes, I feel safe"
+          },
+          {
+            "value": "uneasy",
+            "label": "I am sometimes uneasy, but not in immediate danger"
+          },
+          {
+            "value": "unsafe",
+            "label": "No, I do not feel safe"
+          }
+        ]
+      },
+      {
+        "id": "food",
+        "legend": "In the last 24 hours, did you eat enough?",
+        "options": [
+          {
+            "value": "enough",
+            "label": "Yes, I can eat today"
+          },
+          {
+            "value": "some",
+            "label": "I ate a little, not enough"
+          },
+          {
+            "value": "none",
+            "label": "I have not eaten"
+          }
+        ]
+      },
+      {
+        "id": "documents",
+        "legend": "Are your identity documents safe?",
+        "options": [
+          {
+            "value": "safe",
+            "label": "Yes, they are safe"
+          },
+          {
+            "value": "elsewhere",
+            "label": "They are elsewhere, but I can get them"
+          },
+          {
+            "value": "lost",
+            "label": "I lost them, or they were taken"
+          }
+        ]
+      },
+      {
+        "id": "money",
+        "legend": "Do you have money for the next few days?",
+        "options": [
+          {
+            "value": "enough",
+            "label": "Yes, enough for the next few days"
+          },
+          {
+            "value": "little",
+            "label": "Very little"
+          },
+          {
+            "value": "none",
+            "label": "No money for the next few days"
+          }
+        ]
+      },
+      {
+        "id": "dependents",
+        "legend": "Are there children or people who depend on you?",
+        "options": [
+          {
+            "value": "with_me",
+            "label": "Yes, they are with me"
+          },
+          {
+            "value": "elsewhere",
+            "label": "Yes, but they are elsewhere"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ]
+      },
+      {
+        "id": "health",
+        "legend": "Do you need care or medication soon?",
+        "options": [
+          {
+            "value": "care",
+            "label": "Yes, I need care soon"
+          },
+          {
+            "value": "meds",
+            "label": "I need medication"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ]
+      },
+      {
+        "id": "language",
+        "legend": "Is a language or an administrative situation making things harder?",
+        "options": [
+          {
+            "value": "language",
+            "label": "I would like support in another language"
+          },
+          {
+            "value": "status",
+            "label": "I have questions about my status or papers"
+          },
+          {
+            "value": "both",
+            "label": "Both"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ]
+      }
+    ],
+    "result": {
+      "heading": "What might help",
+      "title": "A possible next step",
+      "danger": "What you describe needs immediate attention. If you are in danger now, call 911. If you can leave safely, find somewhere you feel safe. You do not have to explain everything to ask for help.",
+      "housing": "A roof that is not guaranteed tonight is not your fault. The resources below may offer a place, a listening ear or a next step. You can call just one.",
+      "basic": "Food, money and papers add up quickly. You can ask for help with only one of these things, without telling your whole story.",
+      "health": "A need for care or medication does not wait for everything else to be settled. The resources below can help you start.",
+      "immigration": "Administrative or language steps can make everything heavier. Resources exist to support you, without judgment.",
+      "general": "You have gone through a few questions. Here are resources that might be useful. You can call just one.",
+      "skipped": "You preferred not to answer, and that is okay. The resources stay available whenever you want them.",
+      "empty": "No matching resource has been verified yet. In danger, call 911. The complete list is available below.",
+      "cardsLabel": "Suggested resources",
+      "keep": "Keep these resources on my device",
+      "kept": "These resources are kept on this device.",
+      "remove": "Remove these resources from my device",
+      "removed": "These resources are no longer on this device.",
+      "keepNote": "Only the resource names are kept. Your answers are not.",
+      "keepError": "Your browser did not allow these resources to be saved.",
+      "safetyPlan": "Open the safety plan",
+      "allResources": "See all resources",
+      "restart": "Start over",
+      "emergency": "In immediate danger, call 911."
+    }
+  },
+  "ressources": {
+    "title": "Resources",
+    "eyebrow": "Verified one by one",
+    "heading": "Real resources, not promises.",
+    "lead": "Each card says what it can offer, how to reach it and when it was last verified. Fields marked [[À VÉRIFIER]] will be completed by the centre before launch.",
+    "noticeUnknown": "Information marked [[À VÉRIFIER]] has not been confirmed yet. Do not treat it as accurate.",
+    "filterLabel": "Filter by category",
+    "filterAll": "All",
+    "categories": {
+      "urgence": "Emergency",
+      "hebergement": "Housing",
+      "droits": "Rights",
+      "violence": "Violence",
+      "sante": "Health",
+      "immigration": "Immigration",
+      "alimentation": "Food"
+    },
+    "countOne": "1 resource",
+    "countMany": "{count} resources",
+    "sortNote": "Services that are open now appear first, based on your device’s clock.",
+    "openNow": "Open now",
+    "hoursUnknown": "Hours to verify",
+    "everyDay": "Every day",
+    "hoursFormat": "From {from} to {to}",
+    "hoursDaysFormat": "{days}, from {from} to {to}",
+    "labels": {
+      "hours": "Hours",
+      "languages": "Languages",
+      "cost": "Cost",
+      "neighbourhood": "Neighbourhood",
+      "verified": "Last verified",
+      "notes": "Notes",
+      "website": "Website",
+      "phone": "Phone",
+      "category": "Category",
+      "description": "Description"
+    },
+    "cost": {
+      "gratuit": "Free",
+      "payant": "Paid",
+      "unknown": "To verify"
+    },
+    "languageUnknown": "To verify",
+    "callNumber": "Call {number}",
+    "visitWebsite": "Open the website",
+    "empty": "No resource in this category yet.",
+    "allLink": "See all resources",
+    "emergency": "In immediate danger, call 911.",
+    "backToTop": "Back to top",
+    "printList": "Print the list"
+  },
+  "securite": {
+    "title": "Safety plan",
+    "eyebrow": "At your own pace",
+    "heading": "Ideas, not orders.",
+    "lead": "Choose what works for you. Leave the rest. You can come back later and change your plan.",
+    "notice": "This plan stays on this device. No one else sees it.",
+    "saveHint": "Checked means saved on this device only.",
+    "sections": {
+      "documents": {
+        "title": "Documents",
+        "intro": "Copies can help if an original disappears.",
+        "items": [
+          {
+            "id": "doc-copy",
+            "label": "I can keep a copy of my important papers with someone I trust."
+          },
+          {
+            "id": "doc-photo",
+            "label": "I can photograph my documents and store them somewhere I control."
+          },
+          {
+            "id": "doc-numbers",
+            "label": "I can write down useful numbers without leaving them visible."
+          },
+          {
+            "id": "doc-replace",
+            "label": "I can ask an organization how to replace a lost document."
+          },
+          {
+            "id": "doc-carry",
+            "label": "I can choose what I keep with me tonight."
+          }
+        ]
+      },
+      "personnes": {
+        "title": "People I trust",
+        "intro": "One person, one word, one reachable number.",
+        "items": [
+          {
+            "id": "person-call",
+            "label": "I can name someone I can call, even late."
+          },
+          {
+            "id": "person-code",
+            "label": "I can agree on a word or message that means “I need help”."
+          },
+          {
+            "id": "person-boundary",
+            "label": "I can ask this person not to come to my home without warning me."
+          },
+          {
+            "id": "person-offline",
+            "label": "I can check that their number works without internet."
+          },
+          {
+            "id": "person-written",
+            "label": "I can keep their number written somewhere other than my phone."
+          }
+        ]
+      },
+      "argent": {
+        "title": "Money",
+        "intro": "A little room, without pressure.",
+        "items": [
+          {
+            "id": "money-cash",
+            "label": "I can keep some cash in a separate place."
+          },
+          {
+            "id": "money-cards",
+            "label": "I can know where my cards are and how to block them."
+          },
+          {
+            "id": "money-aid",
+            "label": "I can ask which documents are needed for emergency financial help."
+          },
+          {
+            "id": "money-limit",
+            "label": "I can choose an amount I can leave without danger."
+          }
+        ]
+      },
+      "sortie": {
+        "title": "Leaving",
+        "intro": "What could make leaving simpler.",
+        "items": [
+          {
+            "id": "exit-route",
+            "label": "I can find a door or stairway I can use without a key."
+          },
+          {
+            "id": "exit-keys",
+            "label": "I can keep my shoes and keys near me at night."
+          },
+          {
+            "id": "exit-bag",
+            "label": "I can prepare a small bag in case leaving becomes necessary."
+          },
+          {
+            "id": "exit-place",
+            "label": "I can decide in advance where I can go, even just for an hour."
+          },
+          {
+            "id": "exit-911",
+            "label": "I can call 911 if leaving is not possible safely."
+          }
+        ]
+      }
+    },
+    "expiry": {
+      "label": "Automatically erase this plan after 7 days",
+      "help": "If you do not come back, the plan disappears from this device."
+    },
+    "storageError": "Your browser did not allow the plan to be saved. It stays on screen, but it will be lost if you close the page.",
+    "printPlan": "Print my plan",
+    "erase": "Erase now",
+    "eraseDialog": {
+      "title": "Erase this plan?",
+      "body": "Checked items and the expiry choice will be removed from this device. This cannot be undone.",
+      "confirm": "Yes, erase the plan",
+      "cancel": "Keep my plan"
+    },
+    "erased": "The plan has been erased from this device.",
+    "noscriptTitle": "Without JavaScript",
+    "noscriptBody": "You can read and print this page. Checked items will not be saved. To save your plan, turn on JavaScript.",
+    "printHint": "To print, use your browser’s print function.",
+    "savedStatus": "Saved on this device.",
+    "notSavedStatus": "Not saved.",
+    "emergency": "In immediate danger, call 911."
+  },
+  "outils": {
+    "title": "Toolkit",
+    "eyebrow": "For workers",
+    "heading": "Support without starting from scratch.",
+    "lead": "A 90-minute workshop, a referral grid, consent templates and printable sheets. Everything can be changed and shared.",
+    "notice": "Templates are starting points. Adapt them to your organization and to the person you accompany. They do not replace legal advice.",
+    "accordionLabel": "Toolkit sections",
+    "downloadPdf": "Download the PDF",
+    "printablesFrench": "Printable materials are in French.",
+    "workshop": {
+      "objectives": "Objectives",
+      "materials": "Materials",
+      "runSheet": "Run sheet",
+      "facilitation": "Facilitation notes",
+      "duration": "{minutes} min",
+      "downloadPdf": "Download the run sheet (PDF)",
+      "print": "Printable version",
+      "totalDuration": "Total duration: {minutes} minutes"
+    },
+    "sections": {
+      "atelier": {
+        "title": "Run a workshop (90 min)",
+        "summary": "A ready-to-use group workshop with facilitation notes.",
+        "printLink": "Open the printable version"
+      },
+      "grille": {
+        "title": "Referral grid",
+        "summary": "A table to fill in and print so referrals do not get lost.",
+        "printLink": "Open the printable grid",
+        "tableCaption": "Resource referral grid",
+        "columns": {
+          "name": "Resource",
+          "for": "For whom",
+          "contact": "Contact",
+          "how": "How to refer",
+          "notes": "Notes"
+        },
+        "empty": "[[À VÉRIFIER]]"
+      },
+      "consent": {
+        "title": "Consent templates",
+        "summary": "Two short forms, to adapt and have validated by your organization.",
+        "printLink": "Open the printable templates",
+        "template1": {
+          "title": "Sharing information",
+          "lines": [
+            "I, [name], consent to [organization] sharing the following information with [recipient]: [list].",
+            "This authorization is valid until [date], or until I withdraw it.",
+            "I can withdraw my consent at any time. This does not affect services already received.",
+            "I can ask for a copy of this form.",
+            "Exceptions provided by law will be explained before signing. [[À VÉRIFIER]]"
+          ]
+        },
+        "template2": {
+          "title": "Accompaniment",
+          "lines": [
+            "I, [name], consent to [person] accompanying me to [appointment].",
+            "This person may hear the information needed for this accompaniment.",
+            "I can ask them to wait outside or not take part in part of the meeting.",
+            "I can end this accompaniment at any time.",
+            "I can choose what I share and what I keep to myself."
+          ]
+        },
+        "signature": "Signature",
+        "date": "Date"
+      },
+      "fiches": {
+        "title": "Printable sheets",
+        "summary": "Formats ready for the waiting room, the office or a pocket.",
+        "tabsLabel": "Choose a sheet",
+        "tabs": {
+          "cartes": "Pocket cards",
+          "grille": "Grid",
+          "consent": "Consent"
+        },
+        "cartesBody": "Eight cards per A4 sheet, with four numbers on the front and a QR code on the back.",
+        "cartesLink": "Open the printable cards",
+        "grilleBody": "A blank referral grid, to fill in by hand or on screen.",
+        "grilleLink": "Open the printable grid",
+        "consentBody": "Both consent templates, in printable format.",
+        "consentLink": "Open the printable templates"
+      },
+      "recherche": {
+        "title": "What the research says",
+        "summary": "A short synthesis, with no invented numbers.",
+        "p1": "Hidden homelessness describes situations that do not look like the street: staying with friends, in a motel, in a car, or remaining in a violent home because there is nowhere else to go. The people concerned are often missing from services and from counts.",
+        "p2": "Interventions that lower barriers — flexible hours, drop-in access, interpretation, trust built over time — reach these situations better than a single front desk.",
+        "p3": "This page cites no numbers. Definitions and methods vary, and the centre will add its verified sources before launch.",
+        "sources": "Sources to add",
+        "sourceItem": "[[À VÉRIFIER]]"
+      }
+    },
+    "staticTitle": "Version without JavaScript",
+    "staticBody": "Sections remain available as links and printable documents.",
+    "backToTop": "Back to top"
+  },
+  "groupe": {
+    "title": "Support group",
+    "eyebrow": "Meetings",
+    "heading": "A place to breathe, with no obligation to speak.",
+    "lead": "A group open to people in unstable housing. You can come and listen, ask a question, or stay silent.",
+    "notice": "A support group is not therapy. Confidentiality rules are explained at the start of each meeting.",
+    "datesLabel": "Upcoming meetings",
+    "placeLabel": "Location",
+    "accessibilityLabel": "Accessibility",
+    "costLabel": "Cost",
+    "contactLabel": "To take part",
+    "notesLabel": "Notes",
+    "calendar": "Add to my calendar",
+    "calendarHelp": "The file is created on your device. No data is sent.",
+    "calendarNoJs": "Without JavaScript, the file cannot be created. Ask the centre for it.",
+    "calendarReady": "The file has been created on your device.",
+    "calendarError": "The file could not be created.",
+    "calendarUnavailable": "The date will be added once it is confirmed.",
+    "timeFormat": "From {from} to {to}",
+    "noDates": "Dates are not confirmed yet.",
+    "dateUnknown": "[[À VÉRIFIER]]",
+    "emergency": "In immediate danger, call 911."
+  },
+  "apropos": {
+    "title": "About",
+    "eyebrow": "The project",
+    "heading": "A tool offered freely, with no account and no tracker.",
+    "lead": "Repères is a gift from a collective to a community that supports people in unstable housing. There is nothing to buy, nothing to install, and nothing to hand over.",
+    "whatTitle": "What is Repères?",
+    "whatBody1": "Repères is a quiet website for people whose homelessness is not visible: those staying with friends, in a motel, in a car, or remaining in a violent home because there is nowhere else to go.",
+    "whatBody2": "It gathers verified resources, a check-in without diagnosis, a safety plan you build yourself, and a toolkit for workers. It works offline after a first visit.",
+    "whoTitle": "Who is it for?",
+    "whoA": "For a person in unstable housing, on a phone, who needs a number right now, without having to justify themselves.",
+    "whoB": "For a worker accompanying someone, looking for a workshop, a grid or a consent template.",
+    "whoC": "For someone who wants to understand hidden homelessness and how to help.",
+    "privacyTitle": "Privacy, plainly",
+    "privacyLead": "No data leaves your device. No account. No tracker.",
+    "privacyBody": "The site asks for no name, email or phone number. There is no database, no submitted form, no audience measurement tool and no advertising cookie. The resources you keep and your safety plan stay in your browser’s local storage.",
+    "dataTitle": "What is stored on this device",
+    "dataTable": {
+      "data": "Data",
+      "where": "Where",
+      "why": "Why",
+      "erased": "When it disappears"
+    },
+    "dataRows": [
+      {
+        "data": "Safety plan",
+        "where": "Local storage (reperes.safety.v1)",
+        "why": "To find your checked items",
+        "erased": "When you erase it, or after 7 days if the option is on"
+      },
+      {
+        "data": "Kept resources",
+        "where": "Local storage (reperes.resources.v1)",
+        "why": "To find the resources you chose",
+        "erased": "When you remove them or erase your data"
+      },
+      {
+        "data": "Install preference",
+        "where": "Local storage (reperes.install.v1)",
+        "why": "To avoid repeating the install invitation",
+        "erased": "When you erase your data"
+      }
+    ],
+    "notStoredTitle": "What is never stored",
+    "notStored": [
+      "Your check-in answers.",
+      "Your name or email.",
+      "Your location.",
+      "Your conversations or calls."
+    ],
+    "noServer": "There is no application server, account or database. The host may keep standard technical logs, like any website; the application itself sends no data.",
+    "eraseTitle": "Erase my data",
+    "eraseBody": "This removes the safety plan, kept resources and install preference from this device. It cannot be undone.",
+    "eraseButton": "Erase my data",
+    "eraseDialogTitle": "Erase all data?",
+    "eraseDialogBody": "The safety plan, kept resources and install preference will be removed from this device. This cannot be undone.",
+    "eraseConfirm": "Yes, erase everything",
+    "eraseCancel": "Cancel",
+    "eraseDone": "All Repères data has been erased from this device.",
+    "eraseUnavailable": "Your browser does not allow checking storage. You can erase the site’s data in its settings.",
+    "eraseNoscript": "Without JavaScript, use your browser settings to erase the site’s data.",
+    "licenseTitle": "Licence and credits",
+    "licenseBody": "The code is released under the MIT licence. Fraunces and DM Sans are licensed under the SIL Open Font License. No images of distress, no street photography, no tracker.",
+    "licenseLink": "Read the font licence",
+    "contactTitle": "Contact the centre",
+    "contactBody": "The centre’s contact details will be added here before launch. [[À VÉRIFIER]]",
+    "backToTop": "Back to top",
+    "emergency": "In immediate danger, call 911."
+  },
+  "sortie": {
+    "title": "Weather — Montréal",
+    "place": "Montréal, QC",
+    "current": "Current conditions",
+    "temperature": "Temperature",
+    "condition": "Sky",
+    "wind": "Wind",
+    "humidity": "Humidity",
+    "updated": "Updated",
+    "unavailable": "—",
+    "forecast": "Forecast",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "dayAfter": "The day after",
+    "hint": "Data not available right now.",
+    "source": "Check your usual weather app.",
+    "updatedValue": "—"
+  },
+  "print": {
+    "title": "Pocket cards",
+    "eyebrow": "To print",
+    "heading": "Eight cards, one sheet, four numbers.",
+    "intro": "Print this page double-sided. Every card is identical, so back-to-front alignment does not matter.",
+    "front": "Front",
+    "back": "Back",
+    "cut": "Cut along the lines.",
+    "numbersTitle": "Useful numbers",
+    "urgentLabel": "Immediate danger",
+    "housingLabel": "Housing",
+    "violenceLabel": "Violence",
+    "healthLabel": "Health",
+    "sentence": "You are not alone.",
+    "urlLabel": "Repères — [[À VÉRIFIER]]",
+    "qrAlt": "QR code to the website",
+    "brand": "Repères",
+    "keep": "Keep this card with you.",
+    "printHint": "Use your browser’s print function. Choose A4 and enable colour printing if your browser asks.",
+    "noscript": "This page is made for printing. Use your browser’s print function.",
+    "fourNumbers": "Four numbers to keep with you.",
+    "backToTools": "Back to the toolkit"
+  },
+  "pwa": {
+    "updateTitle": "A new version is ready.",
+    "updateBody": "You can install it now. Nothing reloads by itself.",
+    "updateAction": "Update",
+    "later": "Later",
+    "offlineReady": "Repères is ready to work offline.",
+    "installTitle": "Install Repères on your home screen?",
+    "installBody": "The tool stays available offline. No data is sent.",
+    "installAction": "Install",
+    "installDismiss": "Not now",
+    "installIos": "In Safari, tap Share, then “Add to Home Screen”.",
+    "installGeneric": "In your browser menu, choose “Add to Home screen”.",
+    "installClose": "Close the install invitation",
+    "updateClose": "Close the update notice"
+  },
+  "notfound": {
+    "title": "Page not found",
+    "heading": "This page does not exist.",
+    "body": "The link may be broken, or the page has moved. You can go back home or view the resources.",
+    "home": "Back to home",
+    "resources": "View resources"
+  }
+}

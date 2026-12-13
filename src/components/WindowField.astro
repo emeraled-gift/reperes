@@ -1,0 +1,103 @@
+---
+interface Props {
+  cols?: number;
+  rows?: number;
+  lit?: number[];
+  class?: string;
+}
+
+const {
+  cols = 14,
+  rows = 4,
+  lit = [2, 9, 17, 26, 38, 49],
+  class: className = '',
+} = Astro.props;
+
+const total = cols * rows;
+const litSet = new Set(lit.filter((index) => index >= 0 && index < total));
+const ratio = cols / (rows * 1.34);
+const cells = Array.from({ length: total }, (_, index) => index);
+---
+
+<div
+  class:list={['window-field', className]}
+  style={`--cols:${cols};--rows:${rows};--ratio:${ratio}`}
+  aria-hidden="true"
+>
+  {cells.map((index) => (
+    <span
+      class:list={['window', litSet.has(index) && 'window--lit']}
+      style={litSet.has(index) ? `--delay:${-((index % 9) * 4.4)}s` : undefined}
+    />
+  ))}
+</div>
+
+<style>
+  .window-field {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: clamp(4px, 0.75vw, 10px);
+    width: 100%;
+    aspect-ratio: var(--ratio);
+    padding: clamp(8px, 1.5vw, 18px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    background:
+      radial-gradient(80% 120% at 50% 0%, color-mix(in srgb, var(--ambre) 7%, transparent), transparent 70%),
+      var(--surface);
+    overflow: hidden;
+  }
+
+  .window {
+    display: block;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid var(--window-frame);
+    border-radius: 3px 3px 2px 2px;
+    background: var(--window-off);
+    opacity: 0.75;
+  }
+
+  .window--lit {
+    border-color: var(--ambre);
+    background: var(--ambre);
+    box-shadow: 0 0 12px rgba(250, 175, 65, 0.3);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--ambre) 34%, transparent);
+    animation: breathe 40s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.58;
+    }
+    50% {
+      opacity: 0.92;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .window--lit {
+      animation: none;
+      opacity: 0.8;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .window-field {
+      border-width: 2px;
+    }
+    .window {
+      opacity: 1;
+      border-width: 2px;
+    }
+  }
+
+  @media print {
+    .window-field {
+      display: none;
+    }
+  }
+</style>

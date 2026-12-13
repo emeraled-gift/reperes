@@ -1,0 +1,77 @@
+---
+import { DoorOpen } from 'lucide-react';
+import { t } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const neutralTitle = t(lang, 'sortie.title');
+---
+
+<a
+  class="exit-button"
+  href="/sortie/"
+  data-exit
+  data-neutral-title={neutralTitle}
+  data-neutral-icon="/favicon-neutral.svg"
+>
+  <DoorOpen size={20} strokeWidth={1.8} aria-hidden="true" />
+  <span>{t(lang, 'actions.quickExit')}</span>
+</a>
+
+<script>
+  import { initQuickExit } from '../scripts/exit';
+  initQuickExit();
+</script>
+
+<style>
+  .exit-button {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    z-index: 80;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 48px;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface-raised);
+    box-shadow: var(--elevation-1);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .exit-button:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .exit-button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--focus-halo);
+  }
+
+  @media (max-width: 380px) {
+    .exit-button {
+      padding-inline: 0.7rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media print {
+    .exit-button {
+      display: none;
+    }
+  }
+</style>

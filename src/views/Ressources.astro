@@ -1,0 +1,271 @@
+---
+import { CircleAlert } from 'lucide-react';
+import AppLayout from '../layouts/AppLayout.astro';
+import EmergencyPanel from '../components/EmergencyPanel.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import { CATEGORIES, resources } from '../lib/content';
+import { dict, pathFor, t, tf } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = dict(lang);
+const count = resources.length;
+const countLabel = count === 1
+  ? t(lang, 'ressources.countOne')
+  : tf(lang, 'ressources.countMany', { count });
+const emptyCategories = CATEGORIES.filter(
+  (category) => !resources.some((resource) => resource.category === category),
+);
+const emptyRules = emptyCategories
+  .map(
+    (category) =>
+      `.catalogue:has(input[value='${category}']:checked) .empty-state[data-empty-for='${category}']{display:block}`,
+  )
+  .join('');
+---
+
+<AppLayout
+  lang={lang}
+  title={`${t(lang, 'ressources.title')} — ${t(lang, 'meta.siteName')}`}
+  current="ressources"
+  route="ressources"
+  description={t(lang, 'meta.description')}
+>
+  <PageIntro
+    eyebrow={t(lang, 'ressources.eyebrow')}
+    title={t(lang, 'ressources.heading')}
+    lead={t(lang, 'ressources.lead')}
+  >
+    <p class="content-notice">
+      <CircleAlert size={20} strokeWidth={1.9} aria-hidden="true" />
+      <span>{t(lang, 'ressources.noticeUnknown')}</span>
+    </p>
+    <EmergencyPanel lang={lang} class="resources-emergency" />
+  </PageIntro>
+
+  <section class="page-shell catalogue" aria-labelledby="liste-ressources">
+    <div class="catalogue-head">
+      <h2 id="liste-ressources">{countLabel}</h2>
+      <p class="sort-note" data-sort-note hidden>{t(lang, 'ressources.sortNote')}</p>
+    </div>
+
+    <fieldset class="filters">
+      <legend class="visually-hidden">{t(lang, 'ressources.filterLabel')}</legend>
+      <label class="filter-pill">
+        <input type="radio" name="categorie" value="all" checked />
+        <span>{t(lang, 'ressources.filterAll')}</span>
+      </label>
+      {CATEGORIES.map((category) => (
+        <label class="filter-pill">
+          <input type="radio" name="categorie" value={category} />
+          <span>{copy.ressources.categories[category]}</span>
+        </label>
+      ))}
+    </fieldset>
+
+    <div class="resource-list" data-resource-list>
+      {resources.map((resource) => (
+        <ResourceCard lang={lang} resource={resource} />
+      ))}
+    </div>
+
+    {emptyCategories.map((category) => (
+      <p class="empty-state" data-empty-for={category}>
+        {t(lang, 'ressources.empty')}
+      </p>
+    ))}
+
+    <div class="list-footer">
+      <p>{t(lang, 'ressources.emergency')}</p>
+      <a class="text-link" href={pathFor(lang, 'securite')}>
+        {t(lang, 'actions.safetyPlan')}
+      </a>
+    </div>
+  </section>
+
+  <style is:inline set:html={emptyRules}></style>
+</AppLayout>
+
+<style>
+  .content-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    max-width: 68ch;
+    margin-top: 1.1rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .content-notice svg {
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--braise);
+  }
+
+  .resources-emergency {
+    margin-top: 1rem;
+  }
+
+  .catalogue {
+    padding-bottom: 1rem;
+  }
+
+  .catalogue-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .catalogue-head h2 {
+    font-size: 1.2rem;
+  }
+
+  .sort-note {
+    max-width: 48ch;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .filter-pill {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .filter-pill input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .filter-pill span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface-raised);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .filter-pill input:checked + span {
+    background: var(--prune);
+    border-color: var(--prune);
+    color: var(--on-prune);
+    font-weight: 600;
+  }
+
+  .filter-pill input:focus-visible + span {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--focus-halo);
+  }
+
+  .resource-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .empty-state {
+    display: none;
+    margin-top: 0.5rem;
+    padding: 1rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-card);
+    color: var(--ink-soft);
+  }
+
+  .list-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .list-footer p {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-weight: 600;
+  }
+
+  .catalogue:has(input[value='urgence']:checked) :global(.resource-card):not([data-category='urgence']),
+  .catalogue:has(input[value='hebergement']:checked) :global(.resource-card):not([data-category='hebergement']),
+  .catalogue:has(input[value='droits']:checked) :global(.resource-card):not([data-category='droits']),
+  .catalogue:has(input[value='violence']:checked) :global(.resource-card):not([data-category='violence']),
+  .catalogue:has(input[value='sante']:checked) :global(.resource-card):not([data-category='sante']),
+  .catalogue:has(input[value='immigration']:checked) :global(.resource-card):not([data-category='immigration']),
+  .catalogue:has(input[value='alimentation']:checked) :global(.resource-card):not([data-category='alimentation']) {
+    display: none;
+  }
+
+  @media (min-width: 760px) {
+    .resource-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media print {
+    .filters,
+    .sort-note,
+    .list-footer,
+    .resources-emergency,
+    .content-notice {
+      display: none;
+    }
+    .resource-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .empty-state {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  import { initResourceSort } from '../scripts/resource-sort';
+  initResourceSort();
+</script>

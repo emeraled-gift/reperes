@@ -23,6 +23,9 @@ export default defineConfig({
         injectRegister: null,
         manifest: false,
         strategies: 'generateSW',
+        // Astro writes route HTML after Vite's bundle; run last so Workbox sees
+        // the complete dist tree.
+        integration: { closeBundleOrder: 'post' },
         includeAssets: [
           'favicon.svg',
           'favicon-neutral.svg',

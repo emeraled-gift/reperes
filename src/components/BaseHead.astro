@@ -1,0 +1,78 @@
+---
+import { locale, pathFor, t } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  route?: string;
+  noindex?: boolean;
+  neutral?: boolean;
+  alternates?: boolean;
+  canonical?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description = t(lang, 'meta.description'),
+  route = '',
+  noindex = false,
+  neutral = false,
+  alternates = true,
+  canonical: showCanonical = true,
+} = Astro.props;
+
+const canonical =
+  showCanonical && Astro.site && !neutral
+    ? new URL(pathFor(lang, route), Astro.site).toString()
+    : null;
+const frUrl = Astro.site && !neutral ? new URL(pathFor('fr', route), Astro.site).toString() : null;
+const enUrl = Astro.site && !neutral ? new URL(pathFor('en', route), Astro.site).toString() : null;
+const icon = neutral ? '/favicon-neutral.svg' : '/favicon.svg';
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="referrer" content="no-referrer" />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="icon" href={icon} type="image/svg+xml" />
+{!neutral && <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />}
+{!neutral && <link rel="apple-touch-icon" href="/icons/icon-192.png" />}
+{!neutral && <link rel="manifest" href="/manifest.webmanifest" />}
+{!neutral && <meta name="application-name" content={t(lang, 'meta.siteName')} />}
+{!neutral && <meta name="apple-mobile-web-app-title" content={t(lang, 'meta.siteName')} />}
+{!neutral && <meta name="apple-mobile-web-app-capable" content="yes" />}
+
+{neutral ? (
+  <meta name="theme-color" content="#e8eef2" />
+) : (
+  <>
+    <meta name="theme-color" content="#fff9f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17101d" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  </>
+)}
+
+{canonical && <link rel="canonical" href={canonical} />}
+{alternates && !neutral && frUrl && <link rel="alternate" hreflang="fr-CA" href={frUrl} />}
+{alternates && !neutral && enUrl && <link rel="alternate" hreflang="en-CA" href={enUrl} />}
+{alternates && !neutral && frUrl && <link rel="alternate" hreflang="x-default" href={frUrl} />}
+
+{!neutral && (
+  <>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t(lang, 'meta.siteName')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={locale(lang).replace('-', '_')} />
+    <meta property="og:locale:alternate" content={lang === 'fr' ? 'en_CA' : 'fr_CA'} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+  </>
+)}

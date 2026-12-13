@@ -1,0 +1,307 @@
+---
+import { ExternalLink, Phone } from 'lucide-react';
+import type { Resource } from '../lib/content';
+import { isUnknown } from '../lib/content';
+import { UNKNOWN } from '../lib/constants';
+import { categoryLabel, t, tf } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+import { costLabel, hoursLabel, languagesLabel, safeWebsite, telHref, verifiedLabel } from '../lib/resources';
+
+interface Props {
+  lang: Lang;
+  resource: Resource;
+  compact?: boolean;
+}
+
+const { lang, resource, compact = false } = Astro.props;
+
+const name = resource.name[lang];
+const description = resource.description[lang];
+const neighbourhood = resource.neighbourhood[lang];
+const notes = resource.notes?.[lang];
+const category = categoryLabel(lang, resource.category);
+const hours = hoursLabel(lang, resource.hours);
+const phone = telHref(resource.phone);
+const website = safeWebsite(resource.website);
+const cost = costLabel(lang, resource.cost);
+const languages = languagesLabel(lang, resource.languages);
+const verified = verifiedLabel(lang, resource.verifiedOn);
+const callLabel = tf(lang, 'ressources.callNumber', { number: resource.phone });
+const days = resource.hours.days.join(',');
+---
+
+<article
+  class:list={['card', 'resource-card', compact && 'resource-card--compact']}
+  data-resource-card
+  data-resource-id={resource.id}
+  data-category={resource.category}
+  data-days={days}
+  data-from={resource.hours.from}
+  data-to={resource.hours.to}
+>
+  <div class="resource-top">
+    <span class="category-chip">{category}</span>
+    <span class="resource-open">
+      <span class="open-badge">{t(lang, 'ressources.openNow')}</span>
+    </span>
+  </div>
+
+  <h3 class="resource-name">
+    {isUnknown(name) ? <span class="unknown-value">{UNKNOWN}</span> : name}
+  </h3>
+
+  {!compact && (
+    <p class="resource-description">
+      {isUnknown(description) ? <span class="unknown-value">{UNKNOWN}</span> : description}
+    </p>
+  )}
+
+  {phone ? (
+    <a class="phone-call" href={phone} aria-label={callLabel}>
+      <Phone size={20} strokeWidth={1.9} aria-hidden="true" />
+      <span class="phone-number">{resource.phone}</span>
+      <span class="phone-verb">{t(lang, 'actions.call')}</span>
+    </a>
+  ) : (
+    <p class="phone-missing">
+      <Phone size={19} strokeWidth={1.8} aria-hidden="true" />
+      <span class="meta-label">{t(lang, 'ressources.labels.phone')}</span>
+      <span class="unknown-value">{UNKNOWN}</span>
+    </p>
+  )}
+
+  <dl class="resource-meta">
+    <div>
+      <dt>{t(lang, 'ressources.labels.hours')}</dt>
+      <dd>
+        <span>{hours.days}</span>
+        {hours.time && <span class="meta-block">{hours.time}</span>}
+      </dd>
+    </div>
+    <div>
+      <dt>{t(lang, 'ressources.labels.languages')}</dt>
+      <dd>{isUnknown(languages) ? <span class="unknown-value">{UNKNOWN}</span> : languages}</dd>
+    </div>
+    <div>
+      <dt>{t(lang, 'ressources.labels.cost')}</dt>
+      <dd>{isUnknown(cost) ? <span class="unknown-value">{UNKNOWN}</span> : cost}</dd>
+    </div>
+    {!compact && (
+      <div>
+        <dt>{t(lang, 'ressources.labels.neighbourhood')}</dt>
+        <dd>
+          {isUnknown(neighbourhood) ? (
+            <span class="unknown-value">{UNKNOWN}</span>
+          ) : (
+            neighbourhood
+          )}
+        </dd>
+      </div>
+    )}
+    {!compact && (
+      <div>
+        <dt>{t(lang, 'ressources.labels.verified')}</dt>
+        <dd>{isUnknown(verified) ? <span class="unknown-value">{UNKNOWN}</span> : verified}</dd>
+      </div>
+    )}
+  </dl>
+
+  {!compact && notes && !isUnknown(notes) && (
+    <div class="resource-notes">
+      <p class="meta-label">{t(lang, 'ressources.labels.notes')}</p>
+      <p>{notes}</p>
+    </div>
+  )}
+
+  {!compact && website && (
+    <a class="resource-website" href={website} rel="noopener noreferrer" target="_blank">
+      <ExternalLink size={17} strokeWidth={1.9} aria-hidden="true" />
+      <span>{t(lang, 'ressources.visitWebsite')}</span>
+      <span class="visually-hidden">{t(lang, 'a11y.opensInNewTab')}</span>
+    </a>
+  )}
+</article>
+
+<style>
+  .resource-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.1rem;
+    break-inside: avoid;
+  }
+
+  .resource-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+  }
+
+  .category-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface-raised);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .resource-open {
+    display: none;
+  }
+
+  .resource-card[data-open='true'] .resource-open {
+    display: inline-flex;
+  }
+
+  .resource-name {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .resource-description {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .phone-call {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 48px;
+    margin-block: 0.15rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--radius-field);
+    background: var(--prune);
+    color: var(--on-prune);
+    text-decoration: none;
+  }
+
+  .phone-call:hover {
+    background: var(--prune-deep);
+    color: var(--on-prune);
+  }
+
+  .phone-number {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .phone-verb {
+    margin-inline-start: auto;
+    font-size: 0.875rem;
+    opacity: 0.92;
+  }
+
+  .phone-missing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 48px;
+    margin-block: 0.15rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-field);
+    color: var(--ink-soft);
+  }
+
+  .resource-meta {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+  }
+
+  .resource-meta > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .resource-meta dt {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .resource-meta dd {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .meta-label {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .meta-block {
+    display: block;
+  }
+
+  .resource-notes {
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .resource-notes p + p {
+    margin-top: 0.2rem;
+  }
+
+  .resource-website {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 48px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .resource-card--compact {
+    padding: 0.95rem;
+  }
+
+  .resource-card--compact .resource-name {
+    font-size: 1.15rem;
+  }
+
+  @media (max-width: 420px) {
+    .resource-meta > div {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+  }
+
+  @media print {
+    .resource-card {
+      border: 1px solid #000;
+      box-shadow: none;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .phone-call {
+      background: #fff;
+      color: #000;
+      border: 1px solid #000;
+    }
+
+    .resource-card[data-open='true'] .resource-open {
+      display: inline-flex;
+    }
+  }
+</style>

@@ -1,0 +1,100 @@
+# =============================================================================
+# COMMENT MODIFIER CE FICHIER SANS ÊTRE DÉVELOPPEUR
+#
+# 1. Sur GitHub, ouvrez ce fichier, cliquez sur le crayon (Edit), modifiez le
+#    texte entre les guillemets, puis cliquez sur « Commit changes ».
+# 2. Chaque ressource commence par « - id: ». Ne changez pas les id.
+# 3. Gardez les guillemets autour des textes. Les deux-points sont autorisés
+#    dans un texte entre guillemets.
+# 4. Tant qu'une information n'est pas confirmée, laissez exactement
+#    [[À VÉRIFIER]]. Le site l'affiche comme « à vérifier » et ne crée pas de
+#    lien téléphonique.
+# 5. Pour ajouter une ressource, copiez un bloc complet et changez son id
+#    (lettres minuscules, chiffres et tirets seulement).
+# 6. « verifie_le » s'écrit AAAA-MM-JJ (exemple : 2026-12-13).
+# 7. Les catégories permises sont : urgence, hebergement, droits, violence,
+#    sante, immigration, alimentation.
+# 8. Les horaires sont sur 24 h. « jours » va de 1 (lundi) à 7 (dimanche).
+# 9. Les champs « _en » sont facultatifs. Sans eux, la version anglaise
+#    affiche le texte français.
+# =============================================================================
+
+- id: exemple-urgence
+  nom: "[[À VÉRIFIER]]"
+  nom_en: "[[À VÉRIFIER]]"
+  categorie: urgence
+  description_courte: "[[À VÉRIFIER]]"
+  description_courte_en: "[[À VÉRIFIER]]"
+  tel: "[[À VÉRIFIER]]"
+  lien: "[[À VÉRIFIER]]"
+  horaires:
+    jours: [1, 2, 3, 4, 5, 6, 7]
+    de: "[[À VÉRIFIER]]"
+    a: "[[À VÉRIFIER]]"
+  langues: ["[[À VÉRIFIER]]"]
+  cout: "[[À VÉRIFIER]]"
+  quartier: "[[À VÉRIFIER]]"
+  quartier_en: "[[À VÉRIFIER]]"
+  verifie_le: "[[À VÉRIFIER]]"
+  notes: "[[À VÉRIFIER]]"
+  notes_en: "[[À VÉRIFIER]]"
+
+- id: exemple-hebergement
+  nom: "[[À VÉRIFIER]]"
+  nom_en: "[[À VÉRIFIER]]"
+  categorie: hebergement
+  description_courte: "[[À VÉRIFIER]]"
+  description_courte_en: "[[À VÉRIFIER]]"
+  tel: "[[À VÉRIFIER]]"
+  lien: "[[À VÉRIFIER]]"
+  horaires:
+    jours: [1, 2, 3, 4, 5]
+    de: "[[À VÉRIFIER]]"
+    a: "[[À VÉRIFIER]]"
+  langues: ["[[À VÉRIFIER]]"]
+  cout: "[[À VÉRIFIER]]"
+  quartier: "[[À VÉRIFIER]]"
+  quartier_en: "[[À VÉRIFIER]]"
+  verifie_le: "[[À VÉRIFIER]]"
+  notes: "[[À VÉRIFIER]]"
+  notes_en: "[[À VÉRIFIER]]"
+
+- id: exemple-droits
+  nom: "[[À VÉRIFIER]]"
+  nom_en: "[[À VÉRIFIER]]"
+  categorie: droits
+  description_courte: "[[À VÉRIFIER]]"
+  description_courte_en: "[[À VÉRIFIER]]"
+  tel: "[[À VÉRIFIER]]"
+  lien: "[[À VÉRIFIER]]"
+  horaires:
+    jours: [1, 2, 3, 4, 5]
+    de: "[[À VÉRIFIER]]"
+    a: "[[À VÉRIFIER]]"
+  langues: ["[[À VÉRIFIER]]"]
+  cout: "[[À VÉRIFIER]]"
+  quartier: "[[À VÉRIFIER]]"
+  quartier_en: "[[À VÉRIFIER]]"
+  verifie_le: "[[À VÉRIFIER]]"
+  notes: "[[À VÉRIFIER]]"
+  notes_en: "[[À VÉRIFIER]]"
+
+- id: exemple-violence
+  nom: "[[À VÉRIFIER]]"
+  nom_en: "[[À VÉRIFIER]]"
+  categorie: violence
+  description_courte: "[[À VÉRIFIER]]"
+  description_courte_en: "[[À VÉRIFIER]]"
+  tel: "[[À VÉRIFIER]]"
+  lien: "[[À VÉRIFIER]]"
+  horaires:
+    jours: [1, 2, 3, 4, 5, 6, 7]
+    de: "[[À VÉRIFIER]]"
+    a: "[[À VÉRIFIER]]"
+  langues: ["[[À VÉRIFIER]]"]
+  cout: "[[À VÉRIFIER]]"
+  quartier: "[[À VÉRIFIER]]"
+  quartier_en: "[[À VÉRIFIER]]"
+  verifie_le: "[[À VÉRIFIER]]"
+  notes: "[[À VÉRIFIER]]"
+  notes_en: "[[À VÉRIFIER]]"

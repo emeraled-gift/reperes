@@ -60,7 +60,15 @@ for (const [key, value] of frFlat) {
       failed += 1;
     }
     if (placeholders(value) !== placeholders(enFlat.get(key))) {
-      console.error(`Placeholder mismatch at ${key}: fr={${placeholders(value)}} en={${placeholders(enFlat.get(key)}}`);
+      console.error(
+        'Placeholder mismatch at ' +
+          key +
+          ': fr={' +
+          placeholders(value) +
+          '} en={' +
+          placeholders(enFlat.get(key)) +
+          '}',
+      );
       failed += 1;
     }
   }

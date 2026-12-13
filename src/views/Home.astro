@@ -1,0 +1,432 @@
+---
+import { ArrowRight, Check, Compass, HeartHandshake, Info, Phone, WifiOff, Wrench } from 'lucide-react';
+import AppLayout from '../layouts/AppLayout.astro';
+import WindowField from '../components/WindowField.astro';
+import { dict, pathFor, t } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = dict(lang);
+const doorways = [
+  {
+    id: 'a',
+    route: 'reperage',
+    Icon: Compass,
+    ...copy.home.doorways.a,
+  },
+  {
+    id: 'b',
+    route: 'outils',
+    Icon: Wrench,
+    ...copy.home.doorways.b,
+  },
+  {
+    id: 'c',
+    route: 'apropos',
+    Icon: Info,
+    ...copy.home.doorways.c,
+  },
+];
+---
+
+<AppLayout lang={lang} title={copy.home.title} current="home" route="">
+  <section class="hero page-shell">
+    <div class="hero-copy">
+      <p class="eyebrow">{t(lang, 'home.eyebrow')}</p>
+      <h1>{t(lang, 'home.hero.title')}</h1>
+      <p class="hero-lead">{t(lang, 'home.hero.lead')}</p>
+      <p class="hero-support">{t(lang, 'home.hero.support')}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={pathFor(lang, 'reperage')}>
+          <span>{t(lang, 'home.doorways.a.cta')}</span>
+          <ArrowRight size={19} strokeWidth={1.9} aria-hidden="true" />
+        </a>
+        <a class="btn btn-ghost" href={pathFor(lang, 'ressources')}>
+          {t(lang, 'actions.viewResources')}
+        </a>
+      </div>
+      <p class="urgent-line">
+        <a class="btn btn-urgent" href="tel:911">
+          <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+          <span>{t(lang, 'emergency.line')}</span>
+        </a>
+      </p>
+    </div>
+
+    <div class="hero-window">
+      <WindowField cols={12} rows={5} lit={[2, 9, 17, 26, 33, 47, 52]} />
+      <p class="window-caption">{t(lang, 'meta.tagline')}</p>
+    </div>
+  </section>
+
+  <section class="doorways page-shell" aria-labelledby="entrer">
+    <div class="section-head">
+      <h2 id="entrer">{t(lang, 'home.doorways.title')}</h2>
+      <p>{t(lang, 'home.doorways.lead')}</p>
+    </div>
+    <div class="doorway-grid">
+      {doorways.map(({ route, Icon, verb, title, line, cta }, index) => (
+        <a class="card card-link doorway" href={pathFor(lang, route)}>
+          <span class="doorway-top">
+            <span class="doorway-icon" aria-hidden="true">
+              <Icon size={24} strokeWidth={1.7} />
+            </span>
+            <span class="doorway-index" aria-hidden="true">0{index + 1}</span>
+          </span>
+          <span class="doorway-verb">{verb}</span>
+          <h3>{title}</h3>
+          <p>{line}</p>
+          <span class="doorway-cta">
+            {cta}
+            <ArrowRight size={18} strokeWidth={1.9} aria-hidden="true" />
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="why page-shell" aria-labelledby="pourquoi">
+    <div class="why-copy">
+      <h2 id="pourquoi">{t(lang, 'home.why.title')}</h2>
+      <p>{t(lang, 'home.why.body1')}</p>
+      <p>{t(lang, 'home.why.body2')}</p>
+      <a class="text-link" href={pathFor(lang, 'apropos')}>
+        {t(lang, 'home.why.link')}
+        <ArrowRight size={17} strokeWidth={1.9} aria-hidden="true" />
+      </a>
+    </div>
+    <WindowField
+      class="divider"
+      cols={22}
+      rows={2}
+      lit={[2, 8, 15, 21, 30, 39, 41]}
+    />
+    <div class="promise" aria-labelledby="promesse">
+      <h2 id="promesse">{t(lang, 'home.promise.title')}</h2>
+      <ul>
+        {copy.home.promise.items.map((item) => (
+          <li>
+            <Check size={20} strokeWidth={2} aria-hidden="true" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="offline page-shell" aria-labelledby="hors-ligne">
+    <div class="offline-card card">
+      <span class="offline-icon" aria-hidden="true">
+        <WifiOff size={26} strokeWidth={1.7} />
+      </span>
+      <div>
+        <h2 id="hors-ligne">{t(lang, 'home.offline.title')}</h2>
+        <p>{t(lang, 'home.offline.body')}</p>
+      </div>
+    </div>
+    <div class="safety-note">
+      <HeartHandshake size={26} strokeWidth={1.6} aria-hidden="true" />
+      <div>
+        <h2>{t(lang, 'home.safety.title')}</h2>
+        <p>{t(lang, 'home.safety.body')}</p>
+      </div>
+      <a class="btn btn-urgent" href="tel:911">
+        <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+        <span>{t(lang, 'emergency.call')}</span>
+      </a>
+    </div>
+  </section>
+</AppLayout>
+
+<style>
+  .hero {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    padding-block: clamp(2.25rem, 6vw, 4.5rem) clamp(2.5rem, 6vw, 4rem);
+    align-items: center;
+  }
+
+  .hero-copy h1 {
+    max-width: 16ch;
+    margin-top: 0.75rem;
+  }
+
+  .hero-lead {
+    max-width: 52ch;
+    margin-top: 1.25rem;
+    color: var(--ink-soft);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .hero-support {
+    margin-top: 0.75rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+  }
+
+  .urgent-line {
+    margin-top: 0.8rem;
+  }
+
+  .urgent-line .btn {
+    min-height: 48px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9375rem;
+  }
+
+  .hero-window {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .window-caption {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+  }
+
+  .section-head {
+    max-width: 58ch;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-head p {
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+  }
+
+  .doorways {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .doorway-grid {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .doorway {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-height: 15rem;
+    padding: 1.35rem;
+  }
+
+  .doorway-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+  }
+
+  .doorway-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--surface-raised);
+    color: var(--prune);
+  }
+
+  .doorway-index {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+
+  .doorway-verb {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .doorway h3 {
+    font-size: 1.4rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .doorway p {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .doorway-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.85rem;
+    color: var(--prune);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .why {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .why-copy p {
+    max-width: 60ch;
+    margin-top: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .why-copy p + p {
+    margin-top: 0.7rem;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 48px;
+    margin-top: 0.9rem;
+    font-weight: 600;
+  }
+
+  .divider {
+    opacity: 0.75;
+  }
+
+  .promise h2 {
+    margin-bottom: 0.85rem;
+  }
+
+  .promise ul {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .promise li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    min-height: 48px;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+
+  .promise li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .promise li svg {
+    flex: none;
+    margin-top: 0.15rem;
+    color: var(--sauge);
+  }
+
+  .offline {
+    display: grid;
+    gap: 1rem;
+    padding-block: clamp(1rem, 3vw, 2rem) 0;
+  }
+
+  .offline-card,
+  .safety-note {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.25rem;
+  }
+
+  .offline-card h2,
+  .safety-note h2 {
+    font-size: 1.2rem;
+  }
+
+  .offline-card p,
+  .safety-note p {
+    max-width: 58ch;
+    margin-top: 0.3rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .offline-icon {
+    flex: none;
+    color: var(--prune);
+  }
+
+  .safety-note {
+    flex-wrap: wrap;
+    border-left: 3px solid var(--braise);
+    border-radius: var(--radius-field);
+    background: var(--surface);
+  }
+
+  .safety-note > svg {
+    flex: none;
+    color: var(--braise);
+  }
+
+  .safety-note > div {
+    flex: 1 1 16rem;
+  }
+
+  .safety-note .btn {
+    min-height: 48px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 760px) {
+    .hero {
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    }
+
+    .doorway-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .why {
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
+      align-items: start;
+    }
+
+    .divider {
+      grid-column: 1 / -1;
+      margin-block: 0.5rem;
+    }
+
+    .promise {
+      grid-column: 1 / -1;
+    }
+
+    .promise ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+
+    .offline {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .safety-note {
+      align-items: center;
+    }
+  }
+</style>

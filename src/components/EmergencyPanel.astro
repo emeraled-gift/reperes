@@ -1,0 +1,80 @@
+---
+import { Phone } from 'lucide-react';
+import { t } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+
+const { lang, class: className = '' } = Astro.props;
+---
+
+<aside class:list={['emergency-panel', className]} aria-labelledby="urgence-panel-title">
+  <span class="emergency-icon" aria-hidden="true">
+    <Phone size={24} strokeWidth={1.8} />
+  </span>
+  <div class="emergency-copy">
+    <h2 id="urgence-panel-title">{t(lang, 'emergency.title')}</h2>
+    <p>{t(lang, 'emergency.body')}</p>
+  </div>
+  <a class="btn btn-urgent" href="tel:911">
+    <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+    <span>{t(lang, 'emergency.call')}</span>
+  </a>
+</aside>
+
+<style>
+  .emergency-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--braise);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+  }
+
+  .emergency-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--surface-raised);
+    color: var(--braise);
+  }
+
+  .emergency-copy {
+    flex: 1 1 18rem;
+    min-width: 0;
+  }
+
+  .emergency-copy h2 {
+    font-size: 1.05rem;
+  }
+
+  .emergency-copy p {
+    margin-top: 0.15rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .emergency-panel .btn {
+    min-height: 48px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9375rem;
+  }
+
+  @media print {
+    .emergency-panel {
+      display: none;
+    }
+  }
+</style>
