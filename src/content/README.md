@@ -30,7 +30,7 @@ directement dans l'éditeur web de GitHub, sans installer quoi que ce soit.
                               # sante, immigration, alimentation
   description_courte: "Une phrase simple."
   description_courte_en: "One plain sentence."   # facultatif
-  tel: "514-000-0000"         # ou [[À VÉRIFIER]]
+  tel: "[[À VÉRIFIER]]"       # remplacer par le vrai numéro vérifié
   lien: "https://..."         # ou [[À VÉRIFIER]]
   horaires:
     jours: [1, 2, 3, 4, 5]    # 1 = lundi, 7 = dimanche
