@@ -73,6 +73,15 @@ const strings: SafetyStrings = {
   <section class="page-shell plan-shell" aria-label={t(lang, 'securite.title')}>
     <SafetyPlan sections={sections} strings={strings} />
   </section>
+
+  <noscript>
+    <style>
+      .plan-toolbar,
+      .plan-status {
+        display: none !important;
+      }
+    </style>
+  </noscript>
 </AppLayout>
 
 <style is:global>

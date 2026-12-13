@@ -10,3 +10,5 @@ export const STORAGE_KEYS = {
 
 export const SAFETY_EXPIRY_DAYS = 7;
 
+export const EXIT_SESSION_KEY = 'reperes.exited';
+

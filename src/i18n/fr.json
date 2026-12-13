@@ -718,7 +718,8 @@
     "contactTitle": "Joindre le centre",
     "contactBody": "Les coordonnées du centre seront ajoutées ici avant la mise en ligne. [[À VÉRIFIER]]",
     "backToTop": "Retour en haut",
-    "emergency": "En cas de danger immédiat, composez le 911."
+    "emergency": "En cas de danger immédiat, composez le 911.",
+    "clearExit": "Revenir à l’accueil"
   },
   "sortie": {
     "title": "Météo — Montréal",

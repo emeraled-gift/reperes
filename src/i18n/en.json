@@ -718,7 +718,8 @@
     "contactTitle": "Contact the centre",
     "contactBody": "The centre’s contact details will be added here before launch. [[À VÉRIFIER]]",
     "backToTop": "Back to top",
-    "emergency": "In immediate danger, call 911."
+    "emergency": "In immediate danger, call 911.",
+    "clearExit": "Back to home"
   },
   "sortie": {
     "title": "Weather — Montréal",

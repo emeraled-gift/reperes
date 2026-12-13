@@ -38,9 +38,12 @@ sont en français québécois, avec une version anglaise.
   l'appareil à partir de `src/content/groupe.yaml`.
 - **À propos / confidentialité** : inventaire des données en langage clair,
   effacement de toutes les données `reperes.*`.
-- **Sortie rapide** : `location.replace('/sortie/')`, titre et favicon neutres,
-  double `Échap` en second déclencheur. La page `/sortie/` est une météo neutre,
-  sans lien de retour.
+- **Sortie rapide** : un marqueur de session, `location.replace('/sortie/')`,
+  titre et favicon neutres, double `Échap` en second déclencheur. Un garde de
+  129 octets, chargé avant le premier rendu, renvoie à `/sortie/` si le
+  navigateur restaure la page (y compris depuis le bfcache). Le marqueur ne
+  s'efface que par le lien « Revenir à l'accueil » de la page À propos.
+  La page `/sortie/` est une météo neutre, sans lien de retour.
 - **Cartes de poche** : deux faces A4, 8 cartes identiques par face, noir et
   blanc, QR généré au build.
 
@@ -85,7 +88,7 @@ Tests de comportement (le serveur de test applique les vrais en-têtes CSP) :
 ```bash
 npm run build
 npm run serve:test                    # http://127.0.0.1:4333
-npm run test:e2e                      # 32 vérifications
+npm run test:e2e                      # 37 vérifications
 npm run check:a11y                    # 20 routes, 320 px, langue, h1, landmarks
 npm run check:overflow                # 20 routes, 320 px, débordement horizontal
 npm run test:offline                  # service worker, cache, navigation hors ligne

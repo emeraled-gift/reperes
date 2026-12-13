@@ -33,7 +33,8 @@ function parseHeaderFile(text) {
   return blocks;
 }
 
-const blocks = parseHeaderFile(fs.readFileSync(path.join(dist, '_headers'), 'utf8'));
+const loadBlocks = () =>
+  parseHeaderFile(fs.readFileSync(path.join(dist, '_headers'), 'utf8'));
 
 function matches(pattern, pathname) {
   const source =
@@ -74,7 +75,7 @@ const server = http.createServer((request, response) => {
   }
 
   const headers = new Map();
-  for (const block of blocks) {
+  for (const block of loadBlocks()) {
     if (!matches(block.pattern, pathname)) continue;
     for (const [name, value] of block.headers) {
       if (name.startsWith('!')) headers.delete(name.slice(1).trim());

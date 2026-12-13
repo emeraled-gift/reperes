@@ -124,6 +124,13 @@ const a = copy.apropos;
 
     <EmergencyPanel lang={lang} class="about-emergency" />
 
+    <p class="exit-reset">
+      <a href="/" data-clear-exited>
+        <Icon name="arrow-right" size={17} />
+        <span>{t(lang, 'apropos.clearExit')}</span>
+      </a>
+    </p>
+
     <p class="back-top">
       <a href="#contenu">
         <Icon name="arrow-up" size={17} strokeWidth={2} />
@@ -138,6 +145,11 @@ const a = copy.apropos;
         }
       </style>
     </noscript>
+
+    <script>
+      import { initClearExit } from '../scripts/clear-exit';
+      initClearExit();
+    </script>
   </section>
 </AppLayout>
 
@@ -295,6 +307,14 @@ const a = copy.apropos;
 
   .about-emergency {
     margin-top: 0.25rem;
+  }
+
+  .exit-reset a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 48px;
+    font-weight: 600;
   }
 
   .back-top a {

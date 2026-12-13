@@ -1,9 +1,17 @@
+import { EXIT_SESSION_KEY } from '../lib/constants';
+
 let initialised = false;
 
 function neutralise(): void {
   const button = document.querySelector<HTMLAnchorElement>('[data-exit]');
   const title = button?.dataset.neutralTitle;
   const icon = button?.dataset.neutralIcon ?? '/favicon-neutral.svg';
+
+  try {
+    window.sessionStorage.setItem(EXIT_SESSION_KEY, new Date().toISOString());
+  } catch {
+    // Navigation still proceeds if session storage is unavailable.
+  }
 
   if (title) document.title = title;
 

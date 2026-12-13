@@ -21,11 +21,11 @@ CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe" \
 
 | Page | Performance | Accessibilité | Bonnes pratiques | SEO | LCP | TBT | CLS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Accueil `/` | 100 | 100 | 100 | 91 | 1,1 s | 0 ms | 0 |
-| Auto-repérage `/reperage/` | 100 | 100 | 100 | 91 | 1,2 s | 30 ms | 0 |
-| Ressources `/ressources/` | 100 | 100 | 100 | 91 | 1,4 s | 0 ms | 0 |
-| Plan de sécurité `/securite/` | 100 | 100 | 100 | 91 | 1,4 s | 0 ms | 0 |
-| Boîte à outils `/outils/` | 100 | 100 | 100 | 91 | 1,2 s | 20 ms | 0 |
+| Accueil `/` | 100 | 100 | 100 | 91 | 1,2 s | 40 ms | 0 |
+| Auto-repérage `/reperage/` | 100 | 100 | 100 | 91 | 1,4 s | 0 ms | 0 |
+| Ressources `/ressources/` | 100 | 100 | 100 | 91 | 1,4 s | 60 ms | 0 |
+| Plan de sécurité `/securite/` | 100 | 100 | 100 | 91 | 1,4 s | 60 ms | 0 |
+| Boîte à outils `/outils/` | 100 | 100 | 100 | 91 | 1,2 s | 10 ms | 0 |
 
 Rapports JSON : `docs/lighthouse-*.json`.
 
@@ -45,9 +45,11 @@ hors du contexte CSP d'une page. Le même build servi sans en-têtes CSP obtient
 relâchée pour faire plaisir à l'outil : `connect-src 'none'` est une exigence
 du produit.
 
-Le build ne contient aucun script exécutable inline : `script-src 'self'`
-suffit, sans hash et sans `'unsafe-inline'`. `scripts/build-headers.mjs`
-échoue si un script inline réapparaît.
+Le build contient un seul script exécutable inline : le garde de sortie de
+129 octets qui doit s'exécuter avant le premier rendu. Son SHA-256 est injecté
+dans `dist/_headers` par `scripts/build-headers.mjs`; `script-src 'self'` reste
+sans `'unsafe-inline'`. Le serveur de test applique le vrai en-tête et aucune
+violation CSP n'est observée sur les 20 routes.
 
 ## JS initial par route
 
@@ -57,14 +59,14 @@ ajoute son propre cache.
 
 | Route | JS initial | Cible < 12 KB |
 | --- | ---: | :---: |
-| `/` et `/en/` | 5,0 KB | oui |
-| `/reperage/` | 6,7 KB | oui |
-| `/ressources/` | 5,5 KB | oui |
-| `/groupe/` | 5,8 KB | oui |
+| `/` et `/en/` | 5,1 KB | oui |
+| `/reperage/` | 6,8 KB | oui |
+| `/ressources/` | 5,6 KB | oui |
+| `/groupe/` | 5,9 KB | oui |
 | `/sortie/` | 0,1 KB | oui |
 | `/securite/` | 5,8 KB | oui |
-| `/outils/` | 5,3 KB | oui |
-| `/a-propos/` | 5,3 KB | oui |
+| `/outils/` | 5,4 KB | oui |
+| `/a-propos/` | 5,6 KB | oui |
 
 Le build ne contient plus aucun chunk React, React DOM, Base UI, Motion ni
 Lucide React. Les primitives sont du HTML natif : case à cocher, `<dialog>`,
@@ -74,7 +76,7 @@ générer le `.ics`, révéler le résultat et gérer les liens profonds des fic
 
 ## PWA et hors ligne
 
-- Service worker actif, 70 fichiers précachés (environ 1,16 MB, PDF inclus).
+- Service worker actif, 71 fichiers précachés (environ 1,17 MB, PDF inclus).
 - `/`, `/securite/`, `/reperage/`, `/print/cartes/` s'ouvrent hors ligne.
 - Les polices auto-hébergées sont dans le précache.
 - Aucune erreur console pendant la navigation hors ligne.
@@ -89,13 +91,14 @@ npm run test:offline
 ## Autres contrôles
 
 - `npm run check` : 0 erreur TypeScript/Astro, 38 couples de contraste
-  conformes, 530 chaînes FR/EN avec les mêmes clés et placeholders.
+  conformes, 531 chaînes FR/EN avec les mêmes clés et placeholders.
 - `npm run check:a11y` : 20 routes, 320 px, un `h1`, un `main`, langue
   `fr-CA`/`en-CA`, aucun contrôle sans nom accessible, aucun cookie, aucune
   requête tierce, aucune violation CSP.
 - `npm run check:overflow` : 20/20 routes sans débordement horizontal à 320 px.
-- `npm run test:e2e` : 32/32 vérifications, y compris le double `Échap`, le
-  retour arrière, l'expiration à 7 jours, l'effacement sélectif, le dialogue
-  natif, les onglets et leurs liens profonds.
+- `npm run test:e2e` : 37/37 vérifications, y compris le double `Échap`, les
+  trois scénarios de sortie (retour, nouvel onglet, pageshow/bfcache),
+  l'expiration à 7 jours, l'effacement sélectif, le dialogue natif, les onglets
+  et leurs liens profonds.
 - PDF rendus en noir et blanc : cartes (2 pages A4, 8 cartes par face), grille
   (1 page), modèles de consentement (1 page), atelier (2 pages).

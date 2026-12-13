@@ -21,7 +21,7 @@ function check(name, pass, detail = '') {
   console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`);
 }
 
-await withChrome(async (page) => {
+await withChrome(async (page, port, openPage) => {
   // --- Survey -------------------------------------------------------------
   await page.goto(`${base}/reperage/`);
   await waitFor(page, "document.documentElement.dataset.enhanced === 'true'");
@@ -208,10 +208,14 @@ await withChrome(async (page) => {
     eraseAll.safety === null && eraseAll.resources === null && eraseAll.unrelated === 'keep',
     JSON.stringify(eraseAll),
   );
-  await page.screenshot('docs/screens/securite-360.png');
 
-  // --- Quick exit ----------------------------------------------------------
+  // --- Quick exit and history guard ----------------------------------------
+  await page.evaluate("sessionStorage.removeItem('reperes.exited'); true");
   await page.goto(`${base}/`);
+  await waitFor(page, "document.documentElement.dataset.enhanced === 'true'");
+  await page.goto(`${base}/ressources/`);
+  await sleep(300);
+  await page.goto(`${base}/securite/`);
   await waitFor(page, "document.documentElement.dataset.enhanced === 'true'");
   await page.evaluate("document.querySelector('[data-exit]').click(); true");
   await sleep(900);
@@ -219,20 +223,67 @@ await withChrome(async (page) => {
     path: location.pathname,
     title: document.title,
     hasAppName: document.body.innerText.includes('Repères'),
-    favicon: document.querySelector('link[rel~="icon"]')?.getAttribute('href')
+    favicon: document.querySelector('link[rel~="icon"]')?.getAttribute('href'),
+    marker: sessionStorage.getItem('reperes.exited')
   }))()`);
   check('quick exit replaces the route with the neutral page', exit.path === '/sortie/', JSON.stringify(exit));
+  check('quick exit writes a session marker', Boolean(exit.marker), exit.marker);
   check('neutral page title has no app trace', exit.title === 'Météo — Montréal', exit.title);
   check('neutral page body has no app name', exit.hasAppName === false);
   check('neutral page uses the neutral favicon', exit.favicon === '/favicon-neutral.svg', exit.favicon);
 
-  // Back from the neutral page must not land on the page we exited from.
+  // Accueil → Ressources → Sécurité → exit → Back must land on /sortie/.
   await page.evaluate('setTimeout(()=>history.back(),0); true');
-  await sleep(1000);
+  await sleep(1200);
   const backPath = await page.evaluate('location.pathname');
-  check('back button does not return to the app home', backPath !== '/', backPath);
+  check('back after exit lands on the neutral page', backPath === '/sortie/', backPath);
 
-  // Double Escape is a second quick-exit trigger.
+  // Direct reopen in the *same* tab is still neutralised.
+  await page.goto(`${base}/`);
+  await sleep(600);
+  const reopenPath = await page.evaluate('location.pathname');
+  check('direct reopen with the marker redirects to the neutral page', reopenPath === '/sortie/', reopenPath);
+
+  // A fresh tab has no session marker: the app URL works normally.
+  const page2 = await openPage();
+  await page2.goto(`${base}/`, { width: 360, height: 800, theme: 'light', mobile: true });
+  await waitFor(page2, "document.documentElement.dataset.enhanced === 'true'");
+  const freshTab = await page2.evaluate(`(()=>({
+    path: location.pathname,
+    title: document.querySelector('h1')?.textContent,
+    marker: sessionStorage.getItem('reperes.exited')
+  }))()`);
+  check('fresh tab opens the app normally', freshTab.path === '/' && freshTab.marker === null, JSON.stringify(freshTab));
+
+  // The marker is cleared only through the deliberate link on /a-propos.
+  await page2.goto(`${base}/a-propos/`, { width: 360, height: 800, theme: 'light', mobile: true });
+  await waitFor(page2, "document.documentElement.dataset.enhanced === 'true'");
+  await page2.evaluate(`(()=>{
+    sessionStorage.setItem('reperes.exited', new Date().toISOString());
+    document.querySelector('[data-clear-exited]').click();
+    return true;
+  })()`);
+  await sleep(800);
+  const cleared = await page2.evaluate(`(()=>({
+    path: location.pathname,
+    marker: sessionStorage.getItem('reperes.exited')
+  }))()`);
+  check('clear link removes the marker and returns home', cleared.path === '/' && cleared.marker === null, JSON.stringify(cleared));
+
+  // bfcache/pageshow path: a second tab restores an app page with the marker.
+  const page3 = await openPage();
+  await page3.goto(`${base}/securite/`, { width: 360, height: 800, theme: 'light', mobile: true });
+  await waitFor(page3, "document.documentElement.dataset.enhanced === 'true'");
+  await page3.evaluate(`setTimeout(()=>{
+    sessionStorage.setItem('reperes.exited', new Date().toISOString());
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  }, 0); true`);
+  await sleep(1000);
+  const restoredPath = await page3.evaluate('location.pathname');
+  check('bfcache/pageshow restore redirects to the neutral page', restoredPath === '/sortie/', restoredPath);
+
+  // Double Escape is a second quick-exit trigger (clean marker first).
+  await page.evaluate("sessionStorage.removeItem('reperes.exited'); true");
   await page.goto(`${base}/`);
   await waitFor(page, "document.documentElement.dataset.enhanced === 'true'");
   await page.evaluate(`setTimeout(()=>{
@@ -242,6 +293,7 @@ await withChrome(async (page) => {
   await sleep(1100);
   const escaped = await page.evaluate('location.pathname');
   check('double Escape reaches the neutral page', escaped === '/sortie/', escaped);
+  await page.evaluate("sessionStorage.removeItem('reperes.exited'); true");
 
   // --- Toolkit -------------------------------------------------------------
   await page.goto(`${base}/groupe/`);

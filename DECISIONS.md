@@ -24,12 +24,13 @@ conflicted, the safest option for the person on the phone won.
 
 ## Safety and privacy
 
-- **The exit page is a local route, `location.replace('/sortie/')`.** `replace` prevents the back button from returning to the app.
-- **`/sortie/` is neutral at the document level.** It sets its own title, favicon, `noindex`, and no links back; `replaceState` normalises the URL to `/sortie/`.
+- **The exit writes a session marker, then uses `location.replace('/sortie/')`.** A 129-byte inline guard in `<head>` checks `sessionStorage` on load, `pageshow` (including bfcache) and `popstate`; if the marker exists it immediately returns to `/sortie/`. The marker is cleared only by the deliberate « Revenir à l'accueil » link on /a-propos.
+- **`/sortie/` is neutral at the document level.** It sets its own title, favicon, `noindex`, and no links back; `replaceState` normalises the URL to `/sortie/`. The guard is deliberately absent there.
+- **Residual limit: the guard hides rendered history, it cannot erase browser history.** Entries already logged by the browser, or another tab's history, remain; PRIVACY.md says so. No automatic clearing is allowed.
 - **No autofocus, notifications, geolocation, camera, microphone, clipboard read, or external request.**
 - **Only localStorage, namespaced `reperes.*`, with explicit erase and an optional 7-day purge.**
 - **`connect-src 'none'` on every app response.** The only exception is `/sw.js`, which needs same-origin reads to precache; without it the offline requirement is impossible. The exception is scoped in `public/_headers` and never applies to a page.
-- **`script-src 'self'`, no `'unsafe-inline'` and no inline scripts.** `scripts/build-headers.mjs` fails the build if an executable inline script reappears. The CSP is tested with a static server that applies the real headers to every route; zero blocked requests and zero console errors.
+- **`script-src 'self'` with one hashed inline guard, never `'unsafe-inline'`.** The exit guard must run before first paint, so it is inline and CSP-hashed at build. `scripts/build-headers.mjs` recomputes the hash into `dist/_headers`. The CSP is tested with a static server that applies the real headers to every route; zero blocked requests and zero console errors.
 - **Unknown facts are the literal token `[[À VÉRIFIER]]`.** 911 is the only hardcoded number.
 - **Resources with an unknown phone number are not rendered as `tel:` links.** A placeholder must never become a call button.
 - **Unknown content is displayed as the literal `[[À VÉRIFIER]]` on cards, not as a softer “à vérifier”.** The marker must stay searchable and unmistakable before launch.

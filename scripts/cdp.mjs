@@ -165,16 +165,29 @@ export async function withChrome(run) {
       `http://127.0.0.1:${port}/json/new?${encodeURIComponent('about:blank')}`,
       { method: 'PUT' },
     );
-    const socket = new WebSocket(target.webSocketDebuggerUrl);
-    await new Promise((resolve, reject) => {
-      socket.onopen = resolve;
-      socket.onerror = () => reject(new Error('CDP socket failed.'));
-    });
-    const page = new Page(socket);
+    const pages = [];
+    const connect = async (webSocketDebuggerUrl) => {
+      const socket = new WebSocket(webSocketDebuggerUrl);
+      await new Promise((resolve, reject) => {
+        socket.onopen = resolve;
+        socket.onerror = () => reject(new Error('CDP socket failed.'));
+      });
+      const page = new Page(socket);
+      pages.push(page);
+      return page;
+    };
+    const openPage = async () => {
+      const extra = await getJson(
+        `http://127.0.0.1:${port}/json/new?${encodeURIComponent('about:blank')}`,
+        { method: 'PUT' },
+      );
+      return connect(extra.webSocketDebuggerUrl);
+    };
+    const page = await connect(target.webSocketDebuggerUrl);
     try {
-      return await run(page, port);
+      return await run(page, port, openPage);
     } finally {
-      socket.close();
+      for (const item of pages) item.ws.close();
     }
   } finally {
     chrome.kill();
