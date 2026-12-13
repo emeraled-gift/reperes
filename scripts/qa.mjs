@@ -118,7 +118,7 @@ await withChrome(async (page) => {
   const safety = await page.evaluate(`(()=>{
     const box=document.querySelector('.check-row .check-box');
     const raw=localStorage.getItem('reperes.safety.v1');
-    return { checked: box.getAttribute('data-checked') !== null, stored: raw ? JSON.parse(raw) : null };
+    return { checked: box.checked === true, stored: raw ? JSON.parse(raw) : null };
   })()`);
   check('safety checkbox persists locally', safety.checked && Boolean(safety.stored), JSON.stringify(safety));
 
@@ -130,11 +130,31 @@ await withChrome(async (page) => {
   })()`);
   await sleep(350);
   const dialogState = await page.evaluate(`(()=>{
-    const popup=document.querySelector('.dialog-popup');
-    return { visible: Boolean(popup), focusInside: Boolean(popup && popup.contains(document.activeElement)) };
+    const popup=document.querySelector('[data-safety-dialog]');
+    return { visible: Boolean(popup && popup.open), focusInside: Boolean(popup && popup.contains(document.activeElement)) };
   })()`);
   check('erase confirmation opens a dialog', dialogOpened && dialogState.visible);
   check('dialog keeps focus inside', dialogState.focusInside === true, JSON.stringify(dialogState));
+  await page.send('Input.dispatchKeyEvent', {
+    type: 'keyDown',
+    key: 'Escape',
+    code: 'Escape',
+    windowsVirtualKeyCode: 27,
+  });
+  await page.send('Input.dispatchKeyEvent', {
+    type: 'keyUp',
+    key: 'Escape',
+    code: 'Escape',
+    windowsVirtualKeyCode: 27,
+  });
+  await sleep(250);
+  const escapeState = await page.evaluate(`(()=>{
+    const dialog=document.querySelector('[data-safety-dialog]');
+    return { open: dialog.open, focus: document.activeElement?.hasAttribute('data-safety-erase-open') };
+  })()`);
+  check('native dialog closes on Escape and restores focus', escapeState.open === false && escapeState.focus === true, JSON.stringify(escapeState));
+  await page.evaluate("document.querySelector('[data-safety-erase-open]').click(); true");
+  await sleep(250);
   await page.evaluate(`(()=>{
     const button=[...document.querySelectorAll('.dialog-popup button')].find(b=>b.textContent.includes('Oui, effacer'));
     if(button) button.click();
@@ -238,13 +258,10 @@ await withChrome(async (page) => {
   await sleep(250);
   const toolkit = await page.evaluate(`(()=>{
     const triggers=[...document.querySelectorAll('.tool-trigger')];
-    const first=document.querySelector('.tool-trigger');
-    const panel=document.querySelector('.tool-panel');
+    const first=document.querySelector('.tool-item');
     return {
       triggers: triggers.length,
-      firstOpen: first?.getAttribute('data-panel-open') !== null,
-      panelHeight: panel ? getComputedStyle(panel).height : null,
-      tabs: document.querySelectorAll('.tool-tab').length
+      firstOpen: Boolean(first && first.open)
     };
   })()`);
   check('toolkit has five sections', toolkit.triggers === 5, JSON.stringify(toolkit));
@@ -256,8 +273,8 @@ await withChrome(async (page) => {
   })()`);
   await sleep(300);
   const opened = await page.evaluate(`(()=>{
-    const trigger=[...document.querySelectorAll('.tool-trigger')].find((item)=>item.textContent.includes('Animer un atelier'));
-    return { open: trigger?.getAttribute('data-panel-open') !== null, panel: Boolean(document.querySelector('.tool-panel')) };
+    const item=document.querySelector('.tool-item');
+    return { open: Boolean(item && item.open), panel: Boolean(document.querySelector('.tool-panel')) };
   })()`);
   check('accordion opens on activation', opened.open === true && opened.panel === true, JSON.stringify(opened));
   await page.evaluate(`(()=>{
@@ -268,6 +285,29 @@ await withChrome(async (page) => {
   await sleep(250);
   const tabs = await page.evaluate("document.querySelectorAll('.tool-tab').length");
   check('toolkit exposes three printable tabs', tabs === 3, `tabs=${tabs}`);
+  await page.evaluate(`(()=>{
+    const label=[...document.querySelectorAll('.tool-tab')].find((item)=>item.textContent.includes('Grille'));
+    label?.querySelector('input')?.click();
+    return true;
+  })()`);
+  await sleep(200);
+  const tabState = await page.evaluate(`(()=>{
+    const panels=[...document.querySelectorAll('.tool-tab-panel')].filter((panel)=>getComputedStyle(panel).display!=='none');
+    return { visible: panels.map((panel)=>panel.dataset.tabPanel), hash: location.hash };
+  })()`);
+  check('printable tab switches with CSS', tabState.visible.length === 1 && tabState.visible[0] === 'grille', JSON.stringify(tabState));
+  check('printable tab writes a deep link', tabState.hash === '#fiches-grille', tabState.hash);
+
+  await page.goto(`${base}/outils/?deep=1#fiches-consent`);
+  await waitFor(page, "document.documentElement.dataset.enhanced === 'true'");
+  await sleep(250);
+  const deepLink = await page.evaluate(`(()=>{
+    const details=document.querySelector('#outil-fiches');
+    const checked=document.querySelector('input[name="fiches"][value="consent"]');
+    const panels=[...document.querySelectorAll('.tool-tab-panel')].filter((panel)=>getComputedStyle(panel).display!=='none');
+    return { open: Boolean(details && details.open), checked: Boolean(checked && checked.checked), visible: panels.map((panel)=>panel.dataset.tabPanel) };
+  })()`);
+  check('deep link opens the right printable tab', deepLink.open && deepLink.checked && deepLink.visible[0] === 'consent', JSON.stringify(deepLink));
 
   const errors = page.console.filter(
     (entry) => entry.type === 'error' || entry.type === 'exception',

@@ -1,5 +1,5 @@
 ---
-import { Home, Compass, Phone, ShieldCheck } from 'lucide-react';
+import Icon from './Icon.astro';
 import { pathFor, t } from '../lib/i18n';
 import type { Lang } from '../lib/i18n';
 
@@ -11,22 +11,22 @@ interface Props {
 const { lang, current } = Astro.props;
 
 const items = [
-  { id: 'home', route: '', label: t(lang, 'nav.home'), Icon: Home },
-  { id: 'reperage', route: 'reperage', label: t(lang, 'nav.reperage'), Icon: Compass },
-  { id: 'ressources', route: 'ressources', label: t(lang, 'nav.ressources'), Icon: Phone },
-  { id: 'securite', route: 'securite', label: t(lang, 'nav.securite'), Icon: ShieldCheck },
+  { id: 'home', route: '', label: t(lang, 'nav.home'), icon: 'home' as const },
+  { id: 'reperage', route: 'reperage', label: t(lang, 'nav.reperage'), icon: 'compass' as const },
+  { id: 'ressources', route: 'ressources', label: t(lang, 'nav.ressources'), icon: 'phone' as const },
+  { id: 'securite', route: 'securite', label: t(lang, 'nav.securite'), icon: 'shield-check' as const },
 ];
 ---
 
 <nav class="bottom-nav no-print" aria-label={t(lang, 'nav.mobile')}>
   <div class="bottom-nav-inner">
-    {items.map(({ id, route, label, Icon }) => (
+    {items.map(({ id, route, label, icon }) => (
       <a
         href={pathFor(lang, route)}
         aria-current={current === id ? 'page' : undefined}
         class:list={['bottom-link', current === id && 'bottom-link--current']}
       >
-        <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+        <Icon name={icon} size={22} strokeWidth={1.8} />
         <span>{label}</span>
       </a>
     ))}

@@ -1,9 +1,8 @@
 ---
-import { Info, Wrench } from 'lucide-react';
+import Icon from '../components/Icon.astro';
 import AppLayout from '../layouts/AppLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import ToolsPanel from '../components/ToolsPanel.tsx';
-import type { WorkshopView } from '../components/ToolsPanel';
+import ToolsPanel from '../components/ToolsPanel.astro';
 import { workshop } from '../lib/content';
 import { dict, t } from '../lib/i18n';
 import type { Lang } from '../lib/i18n';
@@ -15,7 +14,7 @@ interface Props {
 const { lang } = Astro.props;
 const copy = dict(lang);
 
-const workshopView: WorkshopView = {
+const workshopView = {
   title: workshop.title[lang],
   durationMinutes: workshop.durationMinutes,
   objectives: workshop.objectives.map((objective) => objective[lang]),
@@ -42,7 +41,7 @@ const workshopView: WorkshopView = {
     lead={t(lang, 'outils.lead')}
   >
     <p class="toolkit-notice">
-      <Wrench size={20} strokeWidth={1.8} aria-hidden="true" />
+      <Icon name="wrench" size={20} strokeWidth={1.8} />
       <span>{t(lang, 'outils.notice')}</span>
     </p>
     {lang === 'en' && (
@@ -51,7 +50,7 @@ const workshopView: WorkshopView = {
 
     <noscript>
       <div class="noscript-panel" role="note">
-        <Info size={22} strokeWidth={1.8} aria-hidden="true" />
+        <Icon name="info" size={22} strokeWidth={1.8} />
         <div>
           <p class="noscript-title">{t(lang, 'outils.staticTitle')}</p>
           <p>{t(lang, 'outils.staticBody')}</p>
@@ -67,7 +66,7 @@ const workshopView: WorkshopView = {
   </PageIntro>
 
   <section class="page-shell toolkit-shell">
-    <ToolsPanel client:load copy={copy.outils} workshop={workshopView} />
+    <ToolsPanel copy={copy.outils} workshop={workshopView} />
   </section>
 </AppLayout>
 
@@ -167,6 +166,16 @@ const workshopView: WorkshopView = {
     background: transparent;
     color: var(--ink);
     text-align: left;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .tool-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .tool-trigger::marker {
+    content: '';
   }
 
   .tool-trigger:hover {
@@ -200,19 +209,12 @@ const workshopView: WorkshopView = {
     transition: transform 180ms ease;
   }
 
-  .tool-trigger[data-panel-open] .tool-chevron {
+  .tool-item[open] .tool-chevron {
     transform: rotate(180deg);
   }
 
   .tool-panel {
-    height: var(--accordion-panel-height);
     overflow: hidden;
-    transition: height 200ms ease;
-  }
-
-  .tool-panel[data-starting-style],
-  .tool-panel[data-ending-style] {
-    height: 0;
   }
 
   .tool-content {
@@ -372,29 +374,62 @@ const workshopView: WorkshopView = {
     display: flex;
     flex-wrap: wrap;
     gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
     border-bottom: 1px solid var(--line-strong);
   }
 
   .tool-tab {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+  }
+
+  .tool-tab input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .tool-tab span {
+    display: inline-flex;
+    align-items: center;
     min-height: 48px;
     margin-bottom: -1px;
     padding: 0.4rem 0.8rem;
-    border: 0;
     border-bottom: 3px solid transparent;
-    background: transparent;
     color: var(--ink-soft);
     font-size: 0.9375rem;
   }
 
-  .tool-tab:hover {
+  .tool-tab:hover span {
     color: var(--ink);
     background: var(--surface);
   }
 
-  .tool-tab[data-active] {
+  .tool-tab input:checked + span {
     color: var(--ink);
     font-weight: 600;
     border-bottom-color: var(--prune);
+  }
+
+  .tool-tab input:focus-visible + span {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--focus-halo);
+  }
+
+  .tool-tabs:has(input[value='cartes']:checked) .tool-tab-panel:not([data-tab-panel='cartes']),
+  .tool-tabs:has(input[value='grille']:checked) .tool-tab-panel:not([data-tab-panel='grille']),
+  .tool-tabs:has(input[value='consent']:checked) .tool-tab-panel:not([data-tab-panel='consent']) {
+    display: none;
   }
 
   .tool-tab-panel {

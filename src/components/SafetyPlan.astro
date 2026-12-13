@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+import type { SafetySection, SafetyStrings } from '../lib/safety';
+
+interface Props {
+  sections: SafetySection[];
+  strings: SafetyStrings;
+}
+
+const { sections, strings } = Astro.props;
+let itemIndex = 0;
+---
+
+<div
+  class="safety-plan"
+  data-safety-plan
+  data-saved={strings.savedStatus}
+  data-not-saved={strings.notSavedStatus}
+  data-storage-error={strings.storageError}
+  data-erased={strings.erased}
+>
+  <div class="plan-toolbar no-print">
+    <p class="save-hint">{strings.saveHint}</p>
+    <div class="plan-actions">
+      <button type="button" class="btn btn-ghost" data-safety-print>
+        <Icon name="printer" size={18} />
+        <span>{strings.printPlan}</span>
+      </button>
+      <button type="button" class="btn btn-ghost" data-safety-erase-open>
+        <Icon name="trash-2" size={18} />
+        <span>{strings.erase}</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="plan-status" role="status" aria-live="polite" data-safety-status></p>
+
+  <div class="safety-sections">
+    {sections.map((section) => (
+      <section class="plan-section" aria-labelledby={`plan-${section.id}`}>
+        <h2 id={`plan-${section.id}`}>{section.title}</h2>
+        <p class="plan-intro">{section.intro}</p>
+        <div class="plan-items">
+          {section.items.map((item) => {
+            const id = `safety-${itemIndex++}`;
+            return (
+              <label class="check-row" for={id}>
+                <input
+                  class="check-box"
+                  id={id}
+                  type="checkbox"
+                  value={item.id}
+                  data-safety-item
+                />
+                <span>{item.label}</span>
+              </label>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <div class="expiry-block">
+    <label class="check-row" for="safety-expiry">
+      <input
+        class="check-box"
+        id="safety-expiry"
+        type="checkbox"
+        data-safety-expiry
+      />
+      <span class="expiry-copy">
+        <strong>{strings.expiryLabel}</strong>
+        <span class="expiry-help">{strings.expiryHelp}</span>
+      </span>
+    </label>
+  </div>
+
+  <p class="plan-emergency">{strings.emergency}</p>
+
+  <dialog
+    class="dialog-popup"
+    data-safety-dialog
+    aria-labelledby="safety-erase-title"
+    aria-describedby="safety-erase-body"
+  >
+    <form method="dialog" class="dialog-form">
+      <h2 class="dialog-title" id="safety-erase-title">{strings.eraseTitle}</h2>
+      <p class="dialog-description" id="safety-erase-body">{strings.eraseBody}</p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn btn-ghost">{strings.eraseCancel}</button>
+        <button type="button" class="btn btn-urgent" data-safety-erase-confirm>
+          {strings.eraseConfirm}
+        </button>
+      </div>
+    </form>
+  </dialog>
+</div>
+
+<script>
+  import { initSafetyPlan } from '../scripts/safety-plan';
+  initSafetyPlan();
+</script>

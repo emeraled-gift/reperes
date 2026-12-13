@@ -1,5 +1,5 @@
 ---
-import { CalendarPlus, CircleAlert, Users } from 'lucide-react';
+import Icon from '../components/Icon.astro';
 import AppLayout from '../layouts/AppLayout.astro';
 import EmergencyPanel from '../components/EmergencyPanel.astro';
 import PageIntro from '../components/PageIntro.astro';
@@ -42,11 +42,11 @@ const eventDescription = isUnknown(rawDescription) ? '' : rawDescription;
     lead={t(lang, 'groupe.lead')}
   >
     <p class="content-notice">
-      <CircleAlert size={20} strokeWidth={1.9} aria-hidden="true" />
+      <Icon name="circle-alert" size={20} strokeWidth={1.9} />
       <span>{t(lang, 'ressources.noticeUnknown')}</span>
     </p>
     <p class="group-notice">
-      <Users size={20} strokeWidth={1.8} aria-hidden="true" />
+      <Icon name="users" size={20} strokeWidth={1.8} />
       <span>{t(lang, 'groupe.notice')}</span>
     </p>
   </PageIntro>
@@ -140,12 +140,12 @@ const eventDescription = isUnknown(rawDescription) ? '' : rawDescription;
             data-ready-label={t(lang, 'groupe.calendarReady')}
             data-error-label={t(lang, 'groupe.calendarError')}
           >
-            <CalendarPlus size={19} strokeWidth={1.8} aria-hidden="true" />
+            <Icon name="calendar-plus" size={19} strokeWidth={1.8} />
             <span>{t(lang, 'groupe.calendar')}</span>
           </button>
         ) : (
           <button type="button" class="btn btn-primary" disabled>
-            <CalendarPlus size={19} strokeWidth={1.8} aria-hidden="true" />
+            <Icon name="calendar-plus" size={19} strokeWidth={1.8} />
             <span>{t(lang, 'groupe.calendar')}</span>
           </button>
         )}

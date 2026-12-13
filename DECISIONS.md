@@ -7,20 +7,17 @@ conflicted, the safest option for the person on the phone won.
 
 - **Astro 7.5.1, static output.** Content-first, zero JavaScript by default.
 - **Tailwind CSS 4.3.5 with `@theme` in `src/styles/global.css`.** CSS-first tokens, no config file.
-- **Base UI `@base-ui/react` 1.9.0.** The brief names `@base-ui-components/react`; that package was renamed. The current stable name is used, limited to Dialog, Accordion, Checkbox and Tabs.
-- **React 19.3.1 / `@astrojs/react` 7.1.10.** Required by Base UI; React is only hydrated on three routes.
+- **Native interactive primitives, no UI framework.** Checkbox is `<input type=checkbox>`, dialog is `<dialog>` + `showModal()`, accordion is `<details>/<summary>`, tabs are radio inputs plus CSS. All state and focus code lives in small vanilla modules.
 - **TypeScript 6.0.3, not 7.x.** `@astrojs/check` 0.9.12 accepts TS 5/6 only; pinning TS 6 keeps `npm run check` real instead of disabling it.
-- **Motion 15.0.2, lazy-loaded.** Exactly two reveal animations, skipped entirely under `prefers-reduced-motion`.
-- **Lucide React 1.91.0, server-rendered.** Icons are rendered to static SVG in Astro pages; no React runtime is shipped for an icon.
+- **CSS-only reveal and local Lucide icons.** The survey result uses two keyframes; no animation library. `src/lib/icon-paths.ts` holds the inner SVG paths from Lucide (ISC), rendered by `Icon.astro` at build time.
 - **vite-plugin-pwa 2.0.0, `registerType: 'prompt'`, plus a postbuild Workbox step.** Astro 7 builds with `build.ssr` enabled and writes HTML after `closeBundle`, so the plugin's generateSW hook never runs. The virtual register module still comes from the plugin; `scripts/build-sw.mjs` invokes the same Workbox engine after all HTML exists. A waiting worker is surfaced as a dismissible update notice; nothing auto-reloads a form.
 - **`trailingSlash: 'always'`.** Every route is a real directory index, so offline navigation finds a precached document without a SPA fallback.
 - **Manual `/en/` route tree instead of Astro's i18n router.** Nine routes and a language toggle are simpler, and allow per-locale `lang` attributes without a runtime.
 
 ## JavaScript budget
 
-- **No React on Accueil, Répérage, Ressources, Groupe, Sortie, Cartes.** Survey, filters and calendar use small vanilla modules or CSS only.
-- **React islands only where a brief-mandated Base UI primitive is used:** Sécurité (Checkbox + Dialog), Outils (Accordion + Tabs), À propos (Dialog). Measured page weights are in `docs/lighthouse.md`.
-- **The 60 KB JS target is met on the critical content routes (5–7 KB) but not on the three Base UI routes (90–101 KB).** React 19 + React DOM alone are ~92 KB gzip; the stack and the target cannot both be satisfied. The critical path, offline reading and print remain light, and the Base UI routes are secondary. Replacing the safety Checkbox with a native control is the documented way back under budget if the target becomes non-negotiable.
+- **No React anywhere.** React, React DOM, Base UI, Motion and Lucide React were removed from the dependency tree and the build. Every route ships 0.1–6.7 KB gzip of JavaScript, under the 12 KB target.
+- **Every interactive primitive is server-rendered HTML.** Native checkboxes, `<details>`, `<dialog>` and radio tabs keep the page usable offline and without JavaScript; only persistence and deep links use tiny modules.
 - **Filters are native radio inputs styled as pills.** They work with JavaScript disabled and need no library.
 - **The 8-question survey is server-rendered and enhanced with a small vanilla module.** Every question exists in HTML, so the page renders without JavaScript; the interactive result is progressive.
 - **No smooth-scroll library.** Keyboard and screen-reader navigation stay native.
@@ -32,7 +29,7 @@ conflicted, the safest option for the person on the phone won.
 - **No autofocus, notifications, geolocation, camera, microphone, clipboard read, or external request.**
 - **Only localStorage, namespaced `reperes.*`, with explicit erase and an optional 7-day purge.**
 - **`connect-src 'none'` on every app response.** The only exception is `/sw.js`, which needs same-origin reads to precache; without it the offline requirement is impossible. The exception is scoped in `public/_headers` and never applies to a page.
-- **`script-src 'self'` with build-time SHA-256 hashes, never `'unsafe-inline'`.** Astro bootstraps React islands with two tiny inline scripts. `scripts/build-headers.mjs` hashes them into `dist/_headers` after every build. Tested with a static server that applies the real CSP; without the hashes the islands would not hydrate on Cloudflare.
+- **`script-src 'self'`, no `'unsafe-inline'` and no inline scripts.** `scripts/build-headers.mjs` fails the build if an executable inline script reappears. The CSP is tested with a static server that applies the real headers to every route; zero blocked requests and zero console errors.
 - **Unknown facts are the literal token `[[À VÉRIFIER]]`.** 911 is the only hardcoded number.
 - **Resources with an unknown phone number are not rendered as `tel:` links.** A placeholder must never become a call button.
 - **Unknown content is displayed as the literal `[[À VÉRIFIER]]` on cards, not as a softer “à vérifier”.** The marker must stay searchable and unmistakable before launch.
@@ -50,7 +47,7 @@ conflicted, the safest option for the person on the phone won.
 ## Accessibility
 
 - **17px body, 1.6 line-height, 62ch measure, 48px targets, 2px focus ring plus amber halo only on `:focus-visible`.**
-- **Base UI panels/checkboxes are progressive extras.** Printable/static fallbacks and `<noscript>` guidance carry the same information when JavaScript is off.
+- **Native controls are the product, not a fallback.** Checkboxes, details, dialogs and tabs work without JavaScript; the tiny modules only add persistence, focus restoration and hash deep links.
 - **Colour never carries meaning alone.** Open-now, urgent, selected and unknown states all include text or shape.
 - **Contrast is a build gate.** `scripts/check-contrast.mjs` parses the token file and fails `npm run check` on any violation.
 - **Every route is checked at 320 px, not only 360 px.** `scripts/check-overflow.mjs` and `scripts/check-a11y.mjs` run against the built site with the real headers.
@@ -58,5 +55,4 @@ conflicted, the safest option for the person on the phone won.
 
 ## Open choices to revisit
 
-- The three Base UI routes exceed the JS target. If the target becomes non-negotiable, replace the safety Checkbox with a native input + vanilla localStorage, then re-measure. The rest of the Base UI usage can stay.
 - `PUBLIC_SITE_URL`, the centre's real contact details, the four example resources, the group dates and the print-card numbers are still `[[À VÉRIFIER]]`. See `CONTENT-TODO.md`.

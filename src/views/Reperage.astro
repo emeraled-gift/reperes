@@ -1,5 +1,5 @@
 ---
-import { Info, Phone, ShieldCheck } from 'lucide-react';
+import Icon from '../components/Icon.astro';
 import AppLayout from '../layouts/AppLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import ResourceCard from '../components/ResourceCard.astro';
@@ -31,7 +31,7 @@ const total = survey.questions.length;
     lead={t(lang, 'reperage.lead')}
   >
     <div class="tool-notice">
-      <ShieldCheck size={22} strokeWidth={1.8} aria-hidden="true" />
+      <Icon name="shield-check" size={22} strokeWidth={1.8} />
       <div>
         <p class="tool-notice-title">{t(lang, 'reperage.notice')}</p>
         <p>{t(lang, 'reperage.privacy')}</p>
@@ -40,7 +40,7 @@ const total = survey.questions.length;
 
     <noscript>
       <div class="noscript-panel" role="note">
-        <Info size={22} strokeWidth={1.8} aria-hidden="true" />
+        <Icon name="info" size={22} strokeWidth={1.8} />
         <div>
           <p class="noscript-title">{t(lang, 'reperage.noscriptTitle')}</p>
           <p>{t(lang, 'reperage.noscriptBody')}</p>
@@ -49,7 +49,7 @@ const total = survey.questions.length;
               {t(lang, 'actions.viewResources')}
             </a>
             <a class="btn btn-urgent" href="tel:911">
-              <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+              <Icon name="phone" size={18} strokeWidth={1.9} />
               <span>{t(lang, 'emergency.call')}</span>
             </a>
           </p>
@@ -108,7 +108,7 @@ const total = survey.questions.length;
                       name={`q-${question.id}`}
                       value={option.value}
                       autocomplete="off"
-                    />
+                   />
                     <span class="choice-mark" aria-hidden="true"></span>
                     <span class="choice-label">{option.label}</span>
                   </label>
@@ -137,7 +137,7 @@ const total = survey.questions.length;
       </div>
 
       <section class="survey-result" data-result hidden aria-labelledby="result-title">
-        <div data-result-inner>
+        <div class="result-reveal" data-result-inner>
           <p class="eyebrow">{result.heading}</p>
           <h2 id="result-title" data-result-focus tabindex="-1">{result.title}</h2>
           <p class="result-intro" data-result-intro></p>
@@ -145,7 +145,7 @@ const total = survey.questions.length;
           <div class="result-emergency" data-result-emergency hidden>
             <p>{t(lang, 'emergency.immediate')}</p>
             <a class="btn btn-urgent" href="tel:911">
-              <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+              <Icon name="phone" size={18} strokeWidth={1.9} />
               <span>{t(lang, 'emergency.call')}</span>
             </a>
           </div>
@@ -454,6 +454,51 @@ const total = survey.questions.length;
 
   .survey-result h2:focus {
     outline: none;
+  }
+
+  .result-reveal {
+    animation: result-in 350ms ease-out both;
+  }
+
+  .result-cards > * {
+    animation: card-in 320ms ease-out both;
+  }
+
+  .result-cards > *:nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .result-cards > *:nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  @keyframes result-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .result-reveal,
+    .result-cards > * {
+      animation: none;
+    }
   }
 
   .result-intro {

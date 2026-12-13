@@ -1,0 +1,271 @@
+---
+import Icon from './Icon.astro';
+import type { Dictionary } from '../lib/i18n';
+
+export interface WorkshopView {
+  title: string;
+  durationMinutes: number;
+  objectives: string[];
+  materials: string[];
+  phases: { minutes: number; title: string; detail: string }[];
+  notes: string[];
+}
+
+interface Props {
+  copy: Dictionary['outils'];
+  workshop: WorkshopView;
+}
+
+const { copy, workshop } = Astro.props;
+const sections = copy.sections;
+const minutesLabel = (template: string, minutes: number) =>
+  template.split('{minutes}').join(String(minutes));
+---
+
+<div class="toolkit">
+  <div class="tool-accordion" role="group" aria-label={copy.accordionLabel}>
+    <details class="tool-item" id="outil-atelier">
+      <summary class="tool-trigger">
+        <span class="tool-trigger-copy">
+          <h2 class="tool-title">{sections.atelier.title}</h2>
+          <span class="tool-summary">{sections.atelier.summary}</span>
+        </span>
+        <Icon name="chevron-down" class="tool-chevron" size={22} />
+      </summary>
+      <div class="tool-panel">
+        <div class="tool-content">
+          <h2 class="workshop-title">{workshop.title}</h2>
+          <p class="workshop-duration">
+            {minutesLabel(copy.workshop.totalDuration, workshop.durationMinutes)}
+          </p>
+
+          <h3>{copy.workshop.objectives}</h3>
+          <ul class="tool-list">
+            {workshop.objectives.map((objective) => <li>{objective}</li>)}
+          </ul>
+
+          <h3>{copy.workshop.materials}</h3>
+          <ul class="tool-list">
+            {workshop.materials.map((material) => <li>{material}</li>)}
+          </ul>
+
+          <h3>{copy.workshop.runSheet}</h3>
+          <ol class="workshop-phases">
+            {workshop.phases.map((phase) => (
+              <li>
+                <div class="phase-head">
+                  <span class="phase-time">
+                    {minutesLabel(copy.workshop.duration, phase.minutes)}
+                  </span>
+                  <span class="phase-title">{phase.title}</span>
+                </div>
+                <p>{phase.detail}</p>
+              </li>
+            ))}
+          </ol>
+
+          <h3>{copy.workshop.facilitation}</h3>
+          <ul class="tool-list">
+            {workshop.notes.map((note) => <li>{note}</li>)}
+          </ul>
+
+          <div class="tool-links">
+            <a class="btn btn-ghost" href="/print/atelier/">
+              <Icon name="printer" size={18} />
+              <span>{copy.workshop.print}</span>
+            </a>
+            <a class="btn btn-ghost" href="/pdf/deroulement-atelier.pdf" download>
+              <Icon name="download" size={18} />
+              <span>{copy.downloadPdf}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="tool-item" id="outil-grille">
+      <summary class="tool-trigger">
+        <span class="tool-trigger-copy">
+          <h2 class="tool-title">{sections.grille.title}</h2>
+          <span class="tool-summary">{sections.grille.summary}</span>
+        </span>
+        <Icon name="chevron-down" class="tool-chevron" size={22} />
+      </summary>
+      <div class="tool-panel">
+        <div class="tool-content">
+          <div class="table-scroll">
+            <table class="tool-table">
+              <caption>{sections.grille.tableCaption}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{sections.grille.columns.name}</th>
+                  <th scope="col">{sections.grille.columns.for}</th>
+                  <th scope="col">{sections.grille.columns.contact}</th>
+                  <th scope="col">{sections.grille.columns.how}</th>
+                  <th scope="col">{sections.grille.columns.notes}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[0, 1, 2, 3].map(() => (
+                  <tr>
+                    {[0, 1, 2, 3, 4].map(() => (
+                      <td>{sections.grille.empty}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tool-links">
+            <a class="btn btn-ghost" href="/print/grille/">
+              <Icon name="printer" size={18} />
+              <span>{sections.grille.printLink}</span>
+            </a>
+            <a class="btn btn-ghost" href="/pdf/grille-referencement.pdf" download>
+              <Icon name="download" size={18} />
+              <span>{copy.downloadPdf}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="tool-item" id="outil-consent">
+      <summary class="tool-trigger">
+        <span class="tool-trigger-copy">
+          <h2 class="tool-title">{sections.consent.title}</h2>
+          <span class="tool-summary">{sections.consent.summary}</span>
+        </span>
+        <Icon name="chevron-down" class="tool-chevron" size={22} />
+      </summary>
+      <div class="tool-panel">
+        <div class="tool-content">
+          {[sections.consent.template1, sections.consent.template2].map((template) => (
+            <div class="consent-template">
+              <h3>{template.title}</h3>
+              <ol>
+                {template.lines.map((line) => <li>{line}</li>)}
+              </ol>
+              <div class="consent-sign">
+                <span>{sections.consent.signature}</span>
+                <span>{sections.consent.date}</span>
+              </div>
+            </div>
+          ))}
+
+          <div class="tool-links">
+            <a class="btn btn-ghost" href="/print/consentement/">
+              <Icon name="printer" size={18} />
+              <span>{sections.consent.printLink}</span>
+            </a>
+            <a class="btn btn-ghost" href="/pdf/modeles-consentement.pdf" download>
+              <Icon name="download" size={18} />
+              <span>{copy.downloadPdf}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="tool-item" id="outil-fiches">
+      <summary class="tool-trigger">
+        <span class="tool-trigger-copy">
+          <h2 class="tool-title">{sections.fiches.title}</h2>
+          <span class="tool-summary">{sections.fiches.summary}</span>
+        </span>
+        <Icon name="chevron-down" class="tool-chevron" size={22} />
+      </summary>
+      <div class="tool-panel">
+        <div class="tool-content">
+          <div class="tool-tabs" data-fiches-tabs>
+            <fieldset class="tool-tab-list">
+              <legend class="visually-hidden">{sections.fiches.tabsLabel}</legend>
+              <label class="tool-tab">
+                <input type="radio" name="fiches" value="cartes" checked />
+                <span>{sections.fiches.tabs.cartes}</span>
+              </label>
+              <label class="tool-tab">
+                <input type="radio" name="fiches" value="grille" />
+                <span>{sections.fiches.tabs.grille}</span>
+              </label>
+              <label class="tool-tab">
+                <input type="radio" name="fiches" value="consent" />
+                <span>{sections.fiches.tabs.consent}</span>
+              </label>
+            </fieldset>
+
+            <div class="tool-tab-panels">
+              <div class="tool-tab-panel" data-tab-panel="cartes">
+                <p>{sections.fiches.cartesBody}</p>
+                <div class="tool-links">
+                  <a class="btn btn-ghost" href="/print/cartes/">
+                    <Icon name="printer" size={18} />
+                    <span>{sections.fiches.cartesLink}</span>
+                  </a>
+                  <a class="btn btn-ghost" href="/pdf/cartes-poche.pdf" download>
+                    <Icon name="download" size={18} />
+                    <span>{copy.downloadPdf}</span>
+                  </a>
+                </div>
+              </div>
+              <div class="tool-tab-panel" data-tab-panel="grille">
+                <p>{sections.fiches.grilleBody}</p>
+                <div class="tool-links">
+                  <a class="btn btn-ghost" href="/print/grille/">
+                    <Icon name="printer" size={18} />
+                    <span>{sections.fiches.grilleLink}</span>
+                  </a>
+                  <a class="btn btn-ghost" href="/pdf/grille-referencement.pdf" download>
+                    <Icon name="download" size={18} />
+                    <span>{copy.downloadPdf}</span>
+                  </a>
+                </div>
+              </div>
+              <div class="tool-tab-panel" data-tab-panel="consent">
+                <p>{sections.fiches.consentBody}</p>
+                <div class="tool-links">
+                  <a class="btn btn-ghost" href="/print/consentement/">
+                    <Icon name="printer" size={18} />
+                    <span>{sections.fiches.consentLink}</span>
+                  </a>
+                  <a class="btn btn-ghost" href="/pdf/modeles-consentement.pdf" download>
+                    <Icon name="download" size={18} />
+                    <span>{copy.downloadPdf}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="tool-item" id="outil-recherche">
+      <summary class="tool-trigger">
+        <span class="tool-trigger-copy">
+          <h2 class="tool-title">{sections.recherche.title}</h2>
+          <span class="tool-summary">{sections.recherche.summary}</span>
+        </span>
+        <Icon name="chevron-down" class="tool-chevron" size={22} />
+      </summary>
+      <div class="tool-panel">
+        <div class="tool-content research-copy">
+          <p>{sections.recherche.p1}</p>
+          <p>{sections.recherche.p2}</p>
+          <p>{sections.recherche.p3}</p>
+          <h3>{sections.recherche.sources}</h3>
+          <ul class="tool-list">
+            <li>{sections.recherche.sourceItem}</li>
+            <li>{sections.recherche.sourceItem}</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+  import { initFichesTabs } from '../scripts/fiches-tabs';
+  initFichesTabs();
+</script>

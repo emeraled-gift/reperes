@@ -1,8 +1,8 @@
 ---
-import { ArrowUp, Info, ShieldCheck } from 'lucide-react';
+import Icon from '../components/Icon.astro';
 import AppLayout from '../layouts/AppLayout.astro';
 import EmergencyPanel from '../components/EmergencyPanel.astro';
-import EraseData from '../components/EraseData.tsx';
+import EraseData from '../components/EraseData.astro';
 import PageIntro from '../components/PageIntro.astro';
 import { dict, t } from '../lib/i18n';
 import type { Lang } from '../lib/i18n';
@@ -27,7 +27,7 @@ const a = copy.apropos;
     eyebrow={t(lang, 'apropos.eyebrow')}
     title={t(lang, 'apropos.heading')}
     lead={t(lang, 'apropos.lead')}
-  />
+ />
 
   <section class="page-shell about-shell">
     <section class="about-block prose" aria-labelledby="what-title">
@@ -48,7 +48,7 @@ const a = copy.apropos;
     <section class="about-block" id="confidentialite" aria-labelledby="privacy-title">
       <h2 id="privacy-title">{a.privacyTitle}</h2>
       <p class="privacy-lead">
-        <ShieldCheck size={22} strokeWidth={1.8} aria-hidden="true" />
+        <Icon name="shield-check" size={22} strokeWidth={1.8} />
         <span>{a.privacyLead}</span>
       </p>
       <div class="prose">
@@ -87,7 +87,7 @@ const a = copy.apropos;
       </ul>
 
       <p class="no-server">
-        <Info size={19} strokeWidth={1.8} aria-hidden="true" />
+        <Icon name="info" size={19} strokeWidth={1.8} />
         <span>{a.noServer}</span>
       </p>
 
@@ -95,7 +95,6 @@ const a = copy.apropos;
         <h3>{a.eraseTitle}</h3>
         <p>{a.eraseBody}</p>
         <EraseData
-          client:load
           strings={{
             button: t(lang, 'apropos.eraseButton'),
             title: t(lang, 'apropos.eraseDialogTitle'),
@@ -105,7 +104,7 @@ const a = copy.apropos;
             done: t(lang, 'apropos.eraseDone'),
             error: t(lang, 'apropos.eraseUnavailable'),
           }}
-        />
+       />
         <noscript>
           <p class="noscript-inline">{a.eraseNoscript}</p>
         </noscript>
@@ -127,7 +126,7 @@ const a = copy.apropos;
 
     <p class="back-top">
       <a href="#contenu">
-        <ArrowUp size={17} strokeWidth={2} aria-hidden="true" />
+        <Icon name="arrow-up" size={17} strokeWidth={2} />
         <span>{a.backToTop}</span>
       </a>
     </p>

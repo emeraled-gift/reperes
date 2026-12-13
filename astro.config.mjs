@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
@@ -14,7 +13,6 @@ const site = process.env.PUBLIC_SITE_URL || undefined;
 export default defineConfig({
   site,
   trailingSlash: 'always',
-  integrations: [react()],
   vite: {
     plugins: [
       tailwindcss(),

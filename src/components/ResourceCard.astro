@@ -1,5 +1,5 @@
 ---
-import { ExternalLink, Phone } from 'lucide-react';
+import Icon from './Icon.astro';
 import type { Resource } from '../lib/content';
 import { isUnknown } from '../lib/content';
 import { UNKNOWN } from '../lib/constants';
@@ -58,13 +58,13 @@ const days = resource.hours.days.join(',');
 
   {phone ? (
     <a class="phone-call" href={phone} aria-label={callLabel}>
-      <Phone size={20} strokeWidth={1.9} aria-hidden="true" />
+      <Icon name="phone" size={20} strokeWidth={1.9} />
       <span class="phone-number">{resource.phone}</span>
       <span class="phone-verb">{t(lang, 'actions.call')}</span>
     </a>
   ) : (
     <p class="phone-missing">
-      <Phone size={19} strokeWidth={1.8} aria-hidden="true" />
+      <Icon name="phone" size={19} strokeWidth={1.8} />
       <span class="meta-label">{t(lang, 'ressources.labels.phone')}</span>
       <span class="unknown-value">{UNKNOWN}</span>
     </p>
@@ -115,7 +115,7 @@ const days = resource.hours.days.join(',');
 
   {!compact && website && (
     <a class="resource-website" href={website} rel="noopener noreferrer" target="_blank">
-      <ExternalLink size={17} strokeWidth={1.9} aria-hidden="true" />
+      <Icon name="external-link" size={17} strokeWidth={1.9} />
       <span>{t(lang, 'ressources.visitWebsite')}</span>
       <span class="visually-hidden">{t(lang, 'a11y.opensInNewTab')}</span>
     </a>

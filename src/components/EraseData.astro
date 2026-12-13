@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  strings: {
+    button: string;
+    title: string;
+    body: string;
+    confirm: string;
+    cancel: string;
+    done: string;
+    error: string;
+  };
+}
+
+const { strings } = Astro.props;
+---
+
+<div class="erase-data" data-erase data-done={strings.done} data-error={strings.error}>
+  <button type="button" class="btn btn-ghost" data-erase-open>
+    <Icon name="trash-2" size={18} />
+    <span>{strings.button}</span>
+  </button>
+  <p class="erase-status" data-erase-status role="status" aria-live="polite"></p>
+
+  <dialog
+    class="dialog-popup"
+    data-erase-dialog
+    aria-labelledby="erase-all-title"
+    aria-describedby="erase-all-body"
+  >
+    <form method="dialog" class="dialog-form">
+      <h2 class="dialog-title" id="erase-all-title">{strings.title}</h2>
+      <p class="dialog-description" id="erase-all-body">{strings.body}</p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn btn-ghost">{strings.cancel}</button>
+        <button type="button" class="btn btn-urgent" data-erase-confirm>
+          {strings.confirm}
+        </button>
+      </div>
+    </form>
+  </dialog>
+</div>
+
+<script>
+  import { initEraseAll } from '../scripts/erase-all';
+  initEraseAll();
+</script>

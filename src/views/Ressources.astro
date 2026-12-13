@@ -1,5 +1,5 @@
 ---
-import { CircleAlert } from 'lucide-react';
+import Icon from '../components/Icon.astro';
 import AppLayout from '../layouts/AppLayout.astro';
 import EmergencyPanel from '../components/EmergencyPanel.astro';
 import PageIntro from '../components/PageIntro.astro';
@@ -42,7 +42,7 @@ const emptyRules = emptyCategories
     lead={t(lang, 'ressources.lead')}
   >
     <p class="content-notice">
-      <CircleAlert size={20} strokeWidth={1.9} aria-hidden="true" />
+      <Icon name="circle-alert" size={20} strokeWidth={1.9} />
       <span>{t(lang, 'ressources.noticeUnknown')}</span>
     </p>
     <EmergencyPanel lang={lang} class="resources-emergency" />

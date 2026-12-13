@@ -206,24 +206,6 @@ export function initReperage(): void {
     resultTitle.focus({ preventScroll: true });
     result.scrollIntoView({ block: 'start' });
 
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      void import('motion/react')
-        .then(({ animate, stagger }) => {
-          animate(
-            resultInner,
-            { opacity: [0, 1], y: [10, 0] },
-            { duration: 0.35, ease: 'easeOut' },
-          );
-          animate(
-            Array.from(cardsHost.children),
-            { opacity: [0, 1], y: [8, 0] },
-            { duration: 0.32, delay: stagger(0.06), ease: 'easeOut' },
-          );
-        })
-        .catch(() => {
-          // The result is already visible; motion is optional.
-        });
-    }
   };
 
   const finish = () => {

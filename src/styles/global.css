@@ -400,27 +400,25 @@
     color: var(--ink);
   }
 
-  .dialog-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 120;
-    background: rgba(23, 16, 29, 0.58);
-  }
-
   .dialog-popup {
-    position: fixed;
-    z-index: 121;
-    top: 50%;
-    left: 50%;
     width: min(92vw, 34rem);
     max-height: 85dvh;
+    margin: auto;
+    padding: 0;
     overflow: auto;
-    padding: 1.35rem;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-card);
     background: var(--surface-raised);
+    color: var(--ink);
     box-shadow: var(--elevation-2);
-    transform: translate(-50%, -50%);
+  }
+
+  .dialog-popup::backdrop {
+    background: rgba(23, 16, 29, 0.58);
+  }
+
+  .dialog-form {
+    padding: 1.35rem;
   }
 
   .dialog-title {
@@ -454,13 +452,15 @@
   }
 
   .check-box {
-    display: flex;
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     flex: none;
-    margin-top: 0.12rem;
+    margin-top: 0.14rem;
     padding: 0;
     border: 2px solid var(--line-strong);
     border-radius: 7px;
@@ -468,19 +468,19 @@
     color: var(--on-prune);
   }
 
-  .check-box[data-checked] {
+  .check-box:checked {
     border-color: var(--prune);
     background: var(--prune);
   }
 
-  .check-indicator {
-    display: none;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .check-box[data-checked] .check-indicator {
-    display: flex;
+  .check-box:checked::after {
+    content: '';
+    width: 11px;
+    height: 6px;
+    margin-top: -2px;
+    border-left: 2px solid var(--on-prune);
+    border-bottom: 2px solid var(--on-prune);
+    transform: rotate(-45deg);
   }
 
   @media (prefers-contrast: more) {
@@ -490,7 +490,6 @@
   }
 
   @media print {
-    .dialog-backdrop,
     .dialog-popup {
       display: none !important;
     }
@@ -500,14 +499,20 @@
       height: 15px;
       border: 1.5px solid #000 !important;
       background: #fff !important;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
     }
 
-    .check-box[data-checked] {
+    .check-box:checked {
       background: #000 !important;
     }
 
-    .check-indicator {
-      display: none !important;
+    .check-box:checked::after {
+      width: 7px;
+      height: 3px;
+      border-left-width: 1.5px;
+      border-bottom-width: 1.5px;
+      border-color: #fff;
     }
   }
 

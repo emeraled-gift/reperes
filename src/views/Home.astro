@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Check, Compass, HeartHandshake, Info, Phone, WifiOff, Wrench } from 'lucide-react';
+import Icon from '../components/Icon.astro';
 import AppLayout from '../layouts/AppLayout.astro';
 import WindowField from '../components/WindowField.astro';
 import { dict, pathFor, t } from '../lib/i18n';
@@ -15,19 +15,19 @@ const doorways = [
   {
     id: 'a',
     route: 'reperage',
-    Icon: Compass,
+    icon: 'compass' as const,
     ...copy.home.doorways.a,
   },
   {
     id: 'b',
     route: 'outils',
-    Icon: Wrench,
+    icon: 'wrench' as const,
     ...copy.home.doorways.b,
   },
   {
     id: 'c',
     route: 'apropos',
-    Icon: Info,
+    icon: 'info' as const,
     ...copy.home.doorways.c,
   },
 ];
@@ -43,7 +43,7 @@ const doorways = [
       <div class="hero-actions">
         <a class="btn btn-primary" href={pathFor(lang, 'reperage')}>
           <span>{t(lang, 'home.doorways.a.cta')}</span>
-          <ArrowRight size={19} strokeWidth={1.9} aria-hidden="true" />
+          <Icon name="arrow-right" size={19} strokeWidth={1.9} />
         </a>
         <a class="btn btn-ghost" href={pathFor(lang, 'ressources')}>
           {t(lang, 'actions.viewResources')}
@@ -51,7 +51,7 @@ const doorways = [
       </div>
       <p class="urgent-line">
         <a class="btn btn-urgent" href="tel:911">
-          <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+          <Icon name="phone" size={18} strokeWidth={1.9} />
           <span>{t(lang, 'emergency.line')}</span>
         </a>
       </p>
@@ -69,11 +69,11 @@ const doorways = [
       <p>{t(lang, 'home.doorways.lead')}</p>
     </div>
     <div class="doorway-grid">
-      {doorways.map(({ route, Icon, verb, title, line, cta }, index) => (
+      {doorways.map(({ route, icon, verb, title, line, cta }, index) => (
         <a class="card card-link doorway" href={pathFor(lang, route)}>
           <span class="doorway-top">
             <span class="doorway-icon" aria-hidden="true">
-              <Icon size={24} strokeWidth={1.7} />
+              <Icon name={icon} size={24} strokeWidth={1.7} />
             </span>
             <span class="doorway-index" aria-hidden="true">0{index + 1}</span>
           </span>
@@ -82,7 +82,7 @@ const doorways = [
           <p>{line}</p>
           <span class="doorway-cta">
             {cta}
-            <ArrowRight size={18} strokeWidth={1.9} aria-hidden="true" />
+            <Icon name="arrow-right" size={18} strokeWidth={1.9} />
           </span>
         </a>
       ))}
@@ -96,7 +96,7 @@ const doorways = [
       <p>{t(lang, 'home.why.body2')}</p>
       <a class="text-link" href={pathFor(lang, 'apropos')}>
         {t(lang, 'home.why.link')}
-        <ArrowRight size={17} strokeWidth={1.9} aria-hidden="true" />
+        <Icon name="arrow-right" size={17} strokeWidth={1.9} />
       </a>
     </div>
     <WindowField
@@ -104,13 +104,13 @@ const doorways = [
       cols={22}
       rows={2}
       lit={[2, 8, 15, 21, 30, 39, 41]}
-    />
+   />
     <div class="promise" aria-labelledby="promesse">
       <h2 id="promesse">{t(lang, 'home.promise.title')}</h2>
       <ul>
         {copy.home.promise.items.map((item) => (
           <li>
-            <Check size={20} strokeWidth={2} aria-hidden="true" />
+            <Icon name="check" size={20} strokeWidth={2} />
             <span>{item}</span>
           </li>
         ))}
@@ -121,7 +121,7 @@ const doorways = [
   <section class="offline page-shell" aria-labelledby="hors-ligne">
     <div class="offline-card card">
       <span class="offline-icon" aria-hidden="true">
-        <WifiOff size={26} strokeWidth={1.7} />
+        <Icon name="wifi-off" size={26} strokeWidth={1.7} />
       </span>
       <div>
         <h2 id="hors-ligne">{t(lang, 'home.offline.title')}</h2>
@@ -129,13 +129,13 @@ const doorways = [
       </div>
     </div>
     <div class="safety-note">
-      <HeartHandshake size={26} strokeWidth={1.6} aria-hidden="true" />
+      <Icon name="heart-handshake" size={26} strokeWidth={1.6} />
       <div>
         <h2>{t(lang, 'home.safety.title')}</h2>
         <p>{t(lang, 'home.safety.body')}</p>
       </div>
       <a class="btn btn-urgent" href="tel:911">
-        <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+        <Icon name="phone" size={18} strokeWidth={1.9} />
         <span>{t(lang, 'emergency.call')}</span>
       </a>
     </div>

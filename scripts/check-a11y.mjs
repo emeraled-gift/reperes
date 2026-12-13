@@ -26,6 +26,9 @@ const routes = [
 ];
 
 await withChrome(async (page) => {
+  await page.send('Page.addScriptToEvaluateOnNewDocument', {
+    source: "window.__cspViolations=[];addEventListener('securitypolicyviolation',(e)=>window.__cspViolations.push(e.violatedDirective+' '+e.blockedURI));",
+  });
   let failed = 0;
   for (const [route, lang] of routes) {
     await page.goto(`${base}${route}`, { width: 320, height: 800, theme: 'light', mobile: true });
@@ -62,6 +65,7 @@ await withChrome(async (page) => {
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth,
         active: document.activeElement?.tagName,
+        csp: window.__cspViolations ?? [],
       };
     })()`);
 
@@ -75,6 +79,7 @@ await withChrome(async (page) => {
     if (report.cookie) problems.push('cookie');
     if (report.external.length) problems.push(`external=${report.external.join(',')}`);
     if (report.scrollWidth > report.innerWidth + 1) problems.push(`overflow ${report.scrollWidth}>${report.innerWidth}`);
+    if (report.csp.length) problems.push(`csp=${report.csp.join(' | ')}`);
 
     if (problems.length) failed += 1;
     console.log(`${problems.length ? 'FAIL' : 'PASS'} ${route} — ${problems.join('; ') || 'ok'}`);

@@ -50,10 +50,10 @@ Versions exactes dans `package.json` :
 
 - Astro 7.5.1 (sortie statique)
 - Tailwind CSS 4.3.5, tokens CSS-first dans `src/styles/global.css`
-- Base UI `@base-ui/react` 1.9.0 — Dialog, Accordion, Checkbox, Tabs uniquement
-- React 19.3.1, uniquement sur les trois routes qui utilisent Base UI
-- Motion 15.0.2, chargé à la demande, deux usages
-- Lucide React 1.91.0, rendu côté serveur pour les pages Astro
+- Aucun framework d'interface : `<input type="checkbox">`, `<dialog>`, `<details>` et onglets radio + CSS
+- Petits modules TypeScript natifs (1–2 KB) pour le stockage, le focus et les liens profonds
+- Icônes Lucide recopiées localement en SVG (`src/lib/icon-paths.ts`), rendues au build
+- Animations CSS seulement, désactivées par `prefers-reduced-motion`
 - vite-plugin-pwa 2.0.0 pour le module d'enregistrement ; le service worker de
   production est généré par Workbox après le build (voir `DECISIONS.md`)
 - Polices Fraunces et DM Sans auto-hébergées (`public/fonts`), licence OFL
@@ -85,7 +85,7 @@ Tests de comportement (le serveur de test applique les vrais en-têtes CSP) :
 ```bash
 npm run build
 npm run serve:test                    # http://127.0.0.1:4333
-npm run test:e2e                      # 28 vérifications
+npm run test:e2e                      # 32 vérifications
 npm run check:a11y                    # 20 routes, 320 px, langue, h1, landmarks
 npm run check:overflow                # 20 routes, 320 px, débordement horizontal
 npm run test:offline                  # service worker, cache, navigation hors ligne
@@ -172,8 +172,8 @@ codé en dur est **911**.
 
 ## Accessibilité et vie privée
 
-- WCAG 2.2 AA visé ; Lighthouse 100 en accessibilité sur les cinq pages
-  auditées (mobile).
+- WCAG 2.2 AA visé ; Lighthouse 100 en performance, accessibilité et bonnes
+  pratiques sur les cinq pages auditées (mobile).
 - `npm run check` échoue si un couple de couleurs descend sous 4,5:1 (texte) ou
   3:1 (frontière fonctionnelle).
 - 17 px minimum pour le corps, cible tactile 48 px, mesure de lecture 62ch,

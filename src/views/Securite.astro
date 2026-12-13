@@ -1,10 +1,10 @@
 ---
-import { Info, ShieldCheck } from 'lucide-react';
+import Icon from '../components/Icon.astro';
 import AppLayout from '../layouts/AppLayout.astro';
 import EmergencyPanel from '../components/EmergencyPanel.astro';
 import PageIntro from '../components/PageIntro.astro';
-import SafetyPlan from '../components/SafetyPlan.tsx';
-import type { SafetySection, SafetyStrings } from '../components/SafetyPlan';
+import SafetyPlan from '../components/SafetyPlan.astro';
+import type { SafetySection, SafetyStrings } from '../lib/safety';
 import { dict, t } from '../lib/i18n';
 import type { Lang } from '../lib/i18n';
 
@@ -53,14 +53,14 @@ const strings: SafetyStrings = {
     lead={t(lang, 'securite.lead')}
   >
     <p class="plan-notice">
-      <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
+      <Icon name="shield-check" size={20} strokeWidth={1.8} />
       <span>{t(lang, 'securite.notice')}</span>
     </p>
     <EmergencyPanel lang={lang} class="security-emergency" />
 
     <noscript>
       <div class="noscript-panel" role="note">
-        <Info size={22} strokeWidth={1.8} aria-hidden="true" />
+        <Icon name="info" size={22} strokeWidth={1.8} />
         <div>
           <p class="noscript-title">{t(lang, 'securite.noscriptTitle')}</p>
           <p>{t(lang, 'securite.noscriptBody')}</p>
@@ -71,7 +71,7 @@ const strings: SafetyStrings = {
   </PageIntro>
 
   <section class="page-shell plan-shell" aria-label={t(lang, 'securite.title')}>
-    <SafetyPlan client:load sections={sections} strings={strings} />
+    <SafetyPlan sections={sections} strings={strings} />
   </section>
 </AppLayout>
 

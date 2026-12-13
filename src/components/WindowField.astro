@@ -28,7 +28,7 @@ const cells = Array.from({ length: total }, (_, index) => index);
     <span
       class:list={['window', litSet.has(index) && 'window--lit']}
       style={litSet.has(index) ? `--delay:${-((index % 9) * 4.4)}s` : undefined}
-    />
+   />
   ))}
 </div>
 
