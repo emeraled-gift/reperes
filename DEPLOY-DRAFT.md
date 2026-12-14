@@ -11,7 +11,7 @@ le compte personnel de l'opérateur est interdit : son nom, son courriel ou son
 domaine personnel ne doivent apparaître ni dans le projet, ni dans le
 déploiement.
 
-## Les trois commandes, avec un compte neutre seulement
+## Déployer
 
 À exécuter depuis la racine du dépôt, après `npx wrangler login` avec un compte
 Cloudflare créé pour l'alias neutre (aucun nom personnel, aucun domaine
@@ -20,11 +20,9 @@ personnel dans l'adresse) :
 ```bash
 PUBLIC_DRAFT=true PUBLIC_SITE_URL="https://reperes-apercu.pages.dev" npm run build
 npx wrangler pages deploy dist --project-name reperes-apercu
-npx wrangler pages project delete reperes-apercu
 ```
 
-La troisième commande est celle de la suppression, à garder pour la fin
-(voir plus bas). Pour vérifier l'identité avant les deux premières :
+Pour vérifier l'identité avant ces deux commandes :
 
 ```bash
 npx wrangler whoami
@@ -66,7 +64,10 @@ npm run preview -- --port 4322
 npm run pdf
 ```
 
-## Supprimer l'aperçu après 30 jours
+## Supprimer plus tard
+
+Ne jamais coller les trois commandes à la suite : la troisième supprime
+l'aperçu. Garder celle-ci pour la fin, après la relecture interne.
 
 Depuis la racine du dépôt, avec le même compte neutre :
 

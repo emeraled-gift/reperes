@@ -37,6 +37,7 @@ export interface Resource {
   hours: Hours;
   languages: string[];
   cost: string;
+  costSource?: string;
   neighbourhood: Text;
   verifiedOn: string;
   verifiedBy?: VerifiedBy;
@@ -258,9 +259,23 @@ function validateResources(value: unknown): Resource[] {
       );
     }
 
-    const languages = readStringArray(raw.langues, name, `${path}.langues`);
-    if (languages.length === 0) {
-      fail(name, `${path}.langues`, 'ajoutez au moins une langue ou [[À VÉRIFIER]].');
+    let languages: string[] = [];
+    if (raw.langues !== undefined && raw.langues !== null) {
+      languages = readStringArray(raw.langues, name, `${path}.langues`);
+      if (languages.length === 0) {
+        fail(name, `${path}.langues`, 'ajoutez au moins une langue, ou omettre le champ.');
+      }
+    }
+
+    const cost = readString(raw.cout, name, `${path}.cout`, { optional: true });
+    const costSource = readString(raw.source_cout, name, `${path}.source_cout`, {
+      optional: true,
+    });
+    if (costSource && !/^https:\/\//.test(costSource)) {
+      fail(name, `${path}.source_cout`, 'doit être une adresse https:// officielle.');
+    }
+    if (costSource && !cost) {
+      fail(name, `${path}.source_cout`, 'ne s’utilise pas sans le champ cout.');
     }
 
     const notes = readString(raw.notes, name, `${path}.notes`, { optional: true });
@@ -283,7 +298,8 @@ function validateResources(value: unknown): Resource[] {
       website,
       hours: { days, from, to, ...(h24 ? { h24: true } : {}) },
       languages,
-      cost: readString(raw.cout, name, `${path}.cout`),
+      cost,
+      ...(costSource ? { costSource } : {}),
       neighbourhood: bilingual(
         readString(raw.quartier, name, `${path}.quartier`),
         readString(raw.quartier_en, name, `${path}.quartier_en`, { optional: true }),

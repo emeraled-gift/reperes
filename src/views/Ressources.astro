@@ -18,15 +18,9 @@ const count = resources.length;
 const countLabel = count === 1
   ? t(lang, 'ressources.countOne')
   : tf(lang, 'ressources.countMany', { count });
-const emptyCategories = CATEGORIES.filter(
-  (category) => !resources.some((resource) => resource.category === category),
+const presentCategories = CATEGORIES.filter((category) =>
+  resources.some((resource) => resource.category === category),
 );
-const emptyRules = emptyCategories
-  .map(
-    (category) =>
-      `.catalogue:has(input[value='${category}']:checked) .empty-state[data-empty-for='${category}']{display:block}`,
-  )
-  .join('');
 ---
 
 <AppLayout
@@ -60,7 +54,7 @@ const emptyRules = emptyCategories
         <input type="radio" name="categorie" value="all" checked />
         <span>{t(lang, 'ressources.filterAll')}</span>
       </label>
-      {CATEGORIES.map((category) => (
+      {presentCategories.map((category) => (
         <label class="filter-pill">
           <input type="radio" name="categorie" value={category} />
           <span>{copy.ressources.categories[category]}</span>
@@ -74,12 +68,6 @@ const emptyRules = emptyCategories
       ))}
     </div>
 
-    {emptyCategories.map((category) => (
-      <p class="empty-state" data-empty-for={category}>
-        {t(lang, 'ressources.empty')}
-      </p>
-    ))}
-
     <div class="list-footer">
       <p>{t(lang, 'ressources.emergency')}</p>
       <a class="text-link" href={pathFor(lang, 'securite')}>
@@ -87,8 +75,6 @@ const emptyRules = emptyCategories
       </a>
     </div>
   </section>
-
-  <style is:inline set:html={emptyRules}></style>
 </AppLayout>
 
 <style>
@@ -199,15 +185,6 @@ const emptyRules = emptyCategories
     gap: 0.9rem;
   }
 
-  .empty-state {
-    display: none;
-    margin-top: 0.5rem;
-    padding: 1rem;
-    border: 1px dashed var(--line-strong);
-    border-radius: var(--radius-card);
-    color: var(--ink-soft);
-  }
-
   .list-footer {
     display: flex;
     flex-wrap: wrap;
@@ -258,9 +235,6 @@ const emptyRules = emptyCategories
     .resource-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.5rem;
-    }
-    .empty-state {
-      display: none !important;
     }
   }
 </style>

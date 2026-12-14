@@ -19,6 +19,8 @@ CHROME_PATH="/path/to/chrome" \
 
 ## Scores
 
+Mesuré sur le build du 2026-12-13, avant la mise à jour du contenu ; la mise en page et le poids JS n'ont pas changé depuis.
+
 | Page | Performance | Accessibilité | Bonnes pratiques | SEO | LCP | TBT | CLS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Accueil `/` | 100 | 100 | 100 | 91 | 1,2 s | 0 ms | 0 |

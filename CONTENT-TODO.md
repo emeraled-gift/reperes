@@ -17,28 +17,28 @@ des pages officielles. C'est pourquoi chaque fiche porte
 
 | Fiche | Numéro | Ce que la source confirme | Source consultée |
 | --- | --- | --- | --- |
-| `urgence-911` | 911 | Le 911 est le numéro d'urgence | `quebec.ca/securite-situations-urgence/urgence-9-1-1` |
+| `urgence-911` | 911 | Le 911 est le numéro d'urgence ; coût non énoncé | `quebec.ca/securite-situations-urgence/urgence-9-1-1` |
 | `211-grand-montreal` | 211 | Numéro, 24 h/24, gratuit, interprète 200+ langues | `211qc.ca/a-propos/` |
-| `sos-violence-conjugale` | 1 800 363-9010 | Numéro, texto 438 601-1211, 24/7, liste de langues | `sosviolenceconjugale.ca/fr` |
+| `sos-violence-conjugale` | 1 800 363-9010 | Numéro, texto 438 601-1211, 24/7, gratuit, liste de langues | `sosviolenceconjugale.ca/fr` ; `quebec.ca/famille-et-soutien-aux-personnes/violences/violence-conjugale/aide-ressources` |
 | `info-sante-811` | 811 | Numéro, options 1 et 2, 24 h, gratuit, territoires exclus | `quebec.ca/sante/trouver-une-ressource/info-sante-811` |
-| `suicide-988` | 988 | Numéro, appel ou texto, 24/7/365, anglais et français | `988.ca` |
+| `suicide-988` | 988 | Numéro, appel ou texto, 24/7/365, anglais et français ; coût non énoncé | `988.ca` ; `canada.ca/en/public-health/news/2023/11/9-8-8-suicide-crisis-helpline.html` |
 
 Détail par fiche :
 
 ### `urgence-911`
 - [x] `tel` : 911
 - [x] `horaires.h24` : vrai (24 h sur 24)
-- [x] `cout` : gratuit
+- [x] `cout` omis : aucune page officielle ne l'énonce.
 - [x] `verifie_le` / `verifie_par` / `source`
-- [ ] `langues` : la page officielle ne précise pas les langues du service
-      téléphonique. Le marqueur reste ; **à confirmer par appel**.
-- [ ] `quartier` : « Québec » est le cadre de la page ; le 911 est local.
+- [x] Les langues du 911 ne sont pas publiées ; la fiche n'affiche pas ce champ.
+- [x] `quartier` : « Québec » est le cadre de la page ; le 911 est local.
 
 ### `211-grand-montreal`
 - [x] `tel` : 211
 - [x] `horaires.h24` : vrai
 - [x] `cout` : gratuit (« C'est gratuit, multilingue, confidentiel et
-      accessible 24 heures sur 24, 7 jours sur 7. »)
+      accessible 24 heures sur 24, 7 jours sur 7. »), avec
+      `source_cout: 211qc.ca/a-propos/`
 - [x] `langues` : français et anglais ; interprète en plus de 200 langues
       (dans `notes`)
 - [x] `lien` et `source`
@@ -52,16 +52,17 @@ Détail par fiche :
 - [x] `horaires.h24` : vrai (24/7)
 - [x] `langues` : français, anglais, espagnol, arabe, chinois, vietnamien,
       créole haïtien (parmi la liste affichée)
+- [x] `cout` : gratuit (« Aide bilingue, gratuite, anonyme et confidentielle »),
+      avec `source_cout: quebec.ca/…/violence-conjugale/aide-ressources`
 - [x] `lien` et `source`
 - [x] `verifie_le` / `verifie_par`
-- [ ] `cout` : la page ne l'écrit pas. « gratuit » vient de la vérification
-      documentée ; **à confirmer par appel**.
 
 ### `info-sante-811`
 - [x] `tel` : 811
 - [x] `description_courte` : option 1 Info-Santé, option 2 Info-Social
 - [x] `horaires.h24` : vrai (« 24 heures par jour, 365 jours par année »)
-- [x] `cout` : gratuit
+- [x] `cout` : gratuit (« service de consultation téléphonique gratuit et
+      confidentiel »), avec `source_cout: quebec.ca/…/info-sante-811`
 - [x] `langues` : français, anglais
 - [x] `notes` : toutes les régions sauf Terres-Cries-de-la-Baie-James et
       Nunavik
@@ -76,17 +77,13 @@ Détail par fiche :
 - [x] `langues` : français, anglais
 - [x] `lien` et `source`
 - [x] `verifie_le` / `verifie_par`
-- [ ] `cout` : la page ne l'écrit pas. « gratuit » vient de la vérification
-      documentée ; **à confirmer par appel**.
+- [x] `cout` omis : la page Canada.ca ne l'énonce pas.
 
 ## Ce qui reste à faire
 
 ### Appels à passer
-- [ ] 911 : langues du service téléphonique.
-- [ ] SOS violence conjugale : confirmer que le service est gratuit.
-- [ ] 9-8-8 : confirmer que le service est gratuit.
-- [ ] 911 : confirmer que l'appel est gratuit (y compris depuis un cellulaire
-      sans forfait).
+Aucun appel n'est nécessaire pour les cinq fiches ci-dessus. Le 911 et le
+9-8-8 n'affichent pas de coût, et les langues du 911 ne sont pas publiées.
 
 ### Quatre exemples retirés
 Les quatre fiches `exemple-*` sont maintenant dans
@@ -94,10 +91,10 @@ Les quatre fiches `exemple-*` sont maintenant dans
 le fichier n'est jamais chargé par le site et la porte de sortie l'ignore.
 
 ### Catégories encore vides
-Les filtres `droits`, `immigration` et `alimentation` s'affichent mais n'ont
-aucune ressource. `urgence`, `hebergement`, `violence` et `sante` ont au moins
-une fiche. Ajouter des ressources vérifiées ou assumer le message
-« Aucune ressource dans cette catégorie ».
+Les catégories `droits`, `immigration` et `alimentation` n'ont aucune
+ressource. Leurs filtres ne sont plus affichés : la liste est dérivée des
+catégories réellement présentes dans `ressources.yaml`. Ajouter une ressource
+vérifiée fera réapparaître son filtre.
 
 ## Groupe de soutien (`src/content/groupe.yaml`)
 

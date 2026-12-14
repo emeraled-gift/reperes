@@ -79,14 +79,18 @@ const days = resource.hours.days.join(',');
         {hours.time && <span class="meta-block">{hours.time}</span>}
       </dd>
     </div>
-    <div>
-      <dt>{t(lang, 'ressources.labels.languages')}</dt>
-      <dd>{isUnknown(languages) ? <span class="unknown-value">{UNKNOWN}</span> : languages}</dd>
-    </div>
-    <div>
-      <dt>{t(lang, 'ressources.labels.cost')}</dt>
-      <dd>{isUnknown(cost) ? <span class="unknown-value">{UNKNOWN}</span> : cost}</dd>
-    </div>
+    {resource.languages.length > 0 && (
+      <div>
+        <dt>{t(lang, 'ressources.labels.languages')}</dt>
+        <dd>{isUnknown(languages) ? <span class="unknown-value">{UNKNOWN}</span> : languages}</dd>
+      </div>
+    )}
+    {resource.cost && (
+      <div>
+        <dt>{t(lang, 'ressources.labels.cost')}</dt>
+        <dd>{isUnknown(cost) ? <span class="unknown-value">{UNKNOWN}</span> : cost}</dd>
+      </div>
+    )}
     {!compact && (
       <div>
         <dt>{t(lang, 'ressources.labels.neighbourhood')}</dt>

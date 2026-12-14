@@ -40,11 +40,12 @@ Champs importants :
 | `horaires.de` / `horaires.a` | Heure sur 24 h, ex. `13:30` |
 | `horaires.jours` | 1 = lundi … 7 = dimanche |
 | `horaires.h24` | `true` pour un service toujours ouvert (remplace `jours`/`de`/`a`) |
-| `cout` | `gratuit`, `payant`, ou une courte phrase |
+| `cout` | Facultatif : `gratuit` seulement si une page officielle l'énonce ; sinon omettre |
+| `source_cout` | Adresse `https://` qui énonce le coût, quand `cout` est présent |
 | `verifie_le` | Date `AAAA-MM-JJ` de la vérification |
 | `verifie_par` | `appel` (quelqu'un a téléphoné) ou `source-officielle` |
 | `source` | Adresse `https://` lue, si `verifie_par` vaut `source-officielle` |
-| `langues` | `fr`, `en`, `es`, etc. |
+| `langues` | Facultatif : `fr`, `en`, `es`, etc. ; omettre = aucune ligne |
 
 Catégories permises : `urgence`, `hebergement`, `droits`, `violence`, `sante`,
 `immigration`, `alimentation`.

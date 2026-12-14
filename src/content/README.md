@@ -40,8 +40,9 @@ pas lu par la porte de sortie. Ne le modifiez pas pour changer le site.
     jours: [1, 2, 3, 4, 5]    # 1 = lundi, 7 = dimanche
     de: "13:30"               # ou [[À VÉRIFIER]]
     a: "16:30"
-  langues: ["fr", "en"]
-  cout: "gratuit"             # ou "payant", ou [[À VÉRIFIER]]
+  langues: ["fr", "en"]       # facultatif : omettre = aucune ligne de langues
+  cout: "gratuit"             # facultatif : omettre = aucune ligne de coût
+  source_cout: "https://..."  # seulement si une page officielle énonce le coût
   quartier: "Nom du quartier"
   verifie_le: "2026-12-14"    # AAAA-MM-JJ : date de la vérification
   verifie_par: "source-officielle"   # ou "appel"
@@ -61,6 +62,17 @@ traverse minuit. Écrivez seulement :
 
 La fiche affiche « Tous les jours » et « 24 h », et le tri « ouvert
 maintenant » le considère toujours ouvert.
+
+### Coût
+
+N'écrivez « gratuit » que si une page officielle l'énonce, et ajoutez alors
+`source_cout` avec cette adresse. Sinon, omettez `cout` : la fiche n'affiche
+aucune ligne de coût. Ne jamais inventer un coût pour remplir la fiche.
+
+### Langues
+
+`langues` peut être omis : la fiche n'affiche alors aucune ligne de langues.
+C'est le cas du 911, dont les langues ne sont pas publiées.
 
 ### Numéro vérifié par téléphone ou par site officiel
 
