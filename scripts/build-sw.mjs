@@ -30,8 +30,14 @@ const { count, size, warnings } = await generateSW({
   clientsClaim: false,
   offlineGoogleAnalytics: false,
   mode: 'production',
+  // The generated map embeds absolute tool paths (including the OS user name).
+  // The repo and any preview must not publish that, so no map is emitted.
+  sourcemap: false,
   maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
 });
+
+const staleMap = path.join(dist, 'sw.js.map');
+if (fs.existsSync(staleMap)) fs.rmSync(staleMap);
 
 for (const warning of warnings) {
   console.warn(`build-sw warning: ${warning}`);

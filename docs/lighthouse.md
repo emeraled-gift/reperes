@@ -10,7 +10,7 @@ Commande :
 ```bash
 npm run build
 npm run serve:test      # http://127.0.0.1:4333
-CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe" \
+CHROME_PATH="/path/to/chrome" \
   npx lighthouse http://127.0.0.1:4333/ \
   --output=json --output-path=docs/lighthouse-home.json \
   --chrome-flags="--headless=new --no-sandbox --disable-gpu" \
@@ -27,7 +27,8 @@ CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe" \
 | Plan de sécurité `/securite/` | 100 | 100 | 100 | 91 | 1,4 s | 0 ms | 0 |
 | Boîte à outils `/outils/` | 100 | 100 | 100 | 91 | 1,2 s | 10 ms | 0 |
 
-Rapports JSON : `docs/lighthouse-*.json`.
+Les rapports JSON bruts ne sont pas versionnés : ils contiennent l'URL auditée
+et des chemins locaux. Les scores ci-dessus sont la trace conservée.
 
 ### Pourquoi le SEO est à 91 sous CSP
 
@@ -41,9 +42,8 @@ Fetch of robots.txt failed: Protocol error: CSP violation
 
 Le fichier `robots.txt` est valide et accessible aux crawlers, qui le lisent
 hors du contexte CSP d'une page. Le même build servi sans en-têtes CSP obtient
-**100** en SEO (`docs/lighthouse-home-no-csp.json`). La CSP n'a pas été
-relâchée pour faire plaisir à l'outil : `connect-src 'none'` est une exigence
-du produit.
+**100** en SEO lors du même audit. La CSP n'a pas été relâchée pour faire
+plaisir à l'outil : `connect-src 'none'` est une exigence du produit.
 
 Le build contient un seul script exécutable inline : le garde de sortie de
 129 octets qui doit s'exécuter avant le premier rendu. Son SHA-256 est injecté

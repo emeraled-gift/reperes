@@ -11,90 +11,115 @@
 #    lien téléphonique.
 # 5. Pour ajouter une ressource, copiez un bloc complet et changez son id
 #    (lettres minuscules, chiffres et tirets seulement).
-# 6. « verifie_le » s'écrit AAAA-MM-JJ (exemple : 2026-12-13).
-# 7. Les catégories permises sont : urgence, hebergement, droits, violence,
+# 6. « verifie_le » s'écrit AAAA-MM-JJ et indique la date de la vérification.
+# 7. « verifie_par » vaut « appel » (quelqu'un a téléphoné) ou
+#    « source-officielle » (le numéro a été lu sur un site officiel).
+#    Avec « source-officielle », « source » contient l'adresse https:// lue.
+#    Ne jamais écrire « appel » si personne n'a appelé.
+# 8. Les catégories permises sont : urgence, hebergement, droits, violence,
 #    sante, immigration, alimentation.
-# 8. Les horaires sont sur 24 h. « jours » va de 1 (lundi) à 7 (dimanche).
-# 9. Les champs « _en » sont facultatifs. Sans eux, la version anglaise
+# 9. Les horaires sont sur 24 h. « jours » va de 1 (lundi) à 7 (dimanche).
+#    Pour un service toujours ouvert, écrivez seulement « h24: true ».
+# 10. « lien » peut être omis : la fiche n'affichera alors aucun lien de site.
+# 11. Les champs « _en » sont facultatifs. Sans eux, la version anglaise
 #    affiche le texte français.
 # =============================================================================
 
-- id: exemple-urgence
-  nom: "[[À VÉRIFIER]]"
-  nom_en: "[[À VÉRIFIER]]"
+- id: urgence-911
+  nom: "9-1-1 — Urgence"
+  nom_en: "9-1-1 — Emergency"
   categorie: urgence
-  description_courte: "[[À VÉRIFIER]]"
-  description_courte_en: "[[À VÉRIFIER]]"
-  tel: "[[À VÉRIFIER]]"
-  lien: "[[À VÉRIFIER]]"
+  description_courte: "Le numéro à composer en cas d’urgence."
+  description_courte_en: "The number to call in an emergency."
+  tel: "911"
   horaires:
-    jours: [1, 2, 3, 4, 5, 6, 7]
-    de: "[[À VÉRIFIER]]"
-    a: "[[À VÉRIFIER]]"
+    h24: true
   langues: ["[[À VÉRIFIER]]"]
-  cout: "[[À VÉRIFIER]]"
-  quartier: "[[À VÉRIFIER]]"
-  quartier_en: "[[À VÉRIFIER]]"
-  verifie_le: "[[À VÉRIFIER]]"
-  notes: "[[À VÉRIFIER]]"
-  notes_en: "[[À VÉRIFIER]]"
+  cout: "gratuit"
+  quartier: "Québec"
+  quartier_en: "Quebec"
+  verifie_le: "2026-12-14"
+  verifie_par: "source-officielle"
+  source: "https://www.quebec.ca/securite-situations-urgence/urgence-9-1-1"
+  notes: "Ne composez le 9-1-1 que pour une urgence."
+  notes_en: "Only call 9-1-1 for an emergency."
 
-- id: exemple-hebergement
-  nom: "[[À VÉRIFIER]]"
-  nom_en: "[[À VÉRIFIER]]"
+- id: 211-grand-montreal
+  nom: "211 Grand Montréal"
+  nom_en: "211 Grand Montréal"
   categorie: hebergement
-  description_courte: "[[À VÉRIFIER]]"
-  description_courte_en: "[[À VÉRIFIER]]"
-  tel: "[[À VÉRIFIER]]"
-  lien: "[[À VÉRIFIER]]"
+  description_courte: "Référence vers les services communautaires et sociaux, dont l’hébergement."
+  description_courte_en: "Referral to community and social services, including shelter."
+  tel: "211"
+  lien: "https://www.211qc.ca/"
   horaires:
-    jours: [1, 2, 3, 4, 5]
-    de: "[[À VÉRIFIER]]"
-    a: "[[À VÉRIFIER]]"
-  langues: ["[[À VÉRIFIER]]"]
-  cout: "[[À VÉRIFIER]]"
-  quartier: "[[À VÉRIFIER]]"
-  quartier_en: "[[À VÉRIFIER]]"
-  verifie_le: "[[À VÉRIFIER]]"
-  notes: "[[À VÉRIFIER]]"
-  notes_en: "[[À VÉRIFIER]]"
+    h24: true
+  langues: ["fr", "en"]
+  cout: "gratuit"
+  quartier: "Grand Montréal"
+  quartier_en: "Greater Montréal"
+  verifie_le: "2026-12-14"
+  verifie_par: "source-officielle"
+  source: "https://www.211qc.ca/a-propos/"
+  notes: "Service d’interprète disponible en plus de 200 langues."
+  notes_en: "Interpreter service available in more than 200 languages."
 
-- id: exemple-droits
-  nom: "[[À VÉRIFIER]]"
-  nom_en: "[[À VÉRIFIER]]"
-  categorie: droits
-  description_courte: "[[À VÉRIFIER]]"
-  description_courte_en: "[[À VÉRIFIER]]"
-  tel: "[[À VÉRIFIER]]"
-  lien: "[[À VÉRIFIER]]"
-  horaires:
-    jours: [1, 2, 3, 4, 5]
-    de: "[[À VÉRIFIER]]"
-    a: "[[À VÉRIFIER]]"
-  langues: ["[[À VÉRIFIER]]"]
-  cout: "[[À VÉRIFIER]]"
-  quartier: "[[À VÉRIFIER]]"
-  quartier_en: "[[À VÉRIFIER]]"
-  verifie_le: "[[À VÉRIFIER]]"
-  notes: "[[À VÉRIFIER]]"
-  notes_en: "[[À VÉRIFIER]]"
-
-- id: exemple-violence
-  nom: "[[À VÉRIFIER]]"
-  nom_en: "[[À VÉRIFIER]]"
+- id: sos-violence-conjugale
+  nom: "SOS violence conjugale"
+  nom_en: "SOS violence conjugale"
   categorie: violence
-  description_courte: "[[À VÉRIFIER]]"
-  description_courte_en: "[[À VÉRIFIER]]"
-  tel: "[[À VÉRIFIER]]"
-  lien: "[[À VÉRIFIER]]"
+  description_courte: "Ligne téléphonique et texto pour la violence conjugale."
+  description_courte_en: "Phone and text line for conjugal violence."
+  tel: "1 800 363-9010"
+  lien: "https://sosviolenceconjugale.ca/fr"
   horaires:
-    jours: [1, 2, 3, 4, 5, 6, 7]
-    de: "[[À VÉRIFIER]]"
-    a: "[[À VÉRIFIER]]"
-  langues: ["[[À VÉRIFIER]]"]
-  cout: "[[À VÉRIFIER]]"
-  quartier: "[[À VÉRIFIER]]"
-  quartier_en: "[[À VÉRIFIER]]"
-  verifie_le: "[[À VÉRIFIER]]"
-  notes: "[[À VÉRIFIER]]"
-  notes_en: "[[À VÉRIFIER]]"
+    h24: true
+  langues: ["fr", "en", "es", "ar", "zh", "vi", "ht"]
+  cout: "gratuit"
+  quartier: "Québec"
+  quartier_en: "Quebec"
+  verifie_le: "2026-12-14"
+  verifie_par: "source-officielle"
+  source: "https://sosviolenceconjugale.ca/fr"
+  notes: "Texto : 438 601-1211."
+  notes_en: "Text: 438 601-1211."
+
+- id: info-sante-811
+  nom: "Info-Santé 811"
+  nom_en: "Info-Santé 811"
+  categorie: sante
+  description_courte: "Conseils en santé (option 1) et conseils psychosociaux (option 2)."
+  description_courte_en: "Health advice (option 1) and psychosocial advice (option 2)."
+  tel: "811"
+  lien: "https://www.quebec.ca/sante/trouver-une-ressource/info-sante-811"
+  horaires:
+    h24: true
+  langues: ["fr", "en"]
+  cout: "gratuit"
+  quartier: "Québec"
+  quartier_en: "Quebec"
+  verifie_le: "2026-12-14"
+  verifie_par: "source-officielle"
+  source: "https://www.quebec.ca/sante/trouver-une-ressource/info-sante-811"
+  notes: "Offert dans toutes les régions du Québec, sauf les Terres-Cries-de-la-Baie-James et le Nunavik."
+  notes_en: "Available in all regions of Quebec except the Cree territory of James Bay and Nunavik."
+
+- id: suicide-988
+  nom: "9-8-8 — Ligne d’aide en cas de crise suicidaire"
+  nom_en: "9-8-8 — Suicide Crisis Helpline"
+  categorie: urgence
+  description_courte: "Ligne d’aide par appel ou texto pour les personnes en crise suicidaire."
+  description_courte_en: "Call or text line for people in a suicide crisis."
+  tel: "988"
+  lien: "https://988.ca"
+  horaires:
+    h24: true
+  langues: ["fr", "en"]
+  cout: "gratuit"
+  quartier: "Canada"
+  quartier_en: "Canada"
+  verifie_le: "2026-12-14"
+  verifie_par: "source-officielle"
+  source: "https://988.ca"
+  notes: "Appel ou texto. Si votre sécurité est en danger, composez le 9-1-1."
+  notes_en: "Call or text. If your safety is at risk, call 9-1-1."

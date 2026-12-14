@@ -37,6 +37,7 @@ for (const file of walk(dist)) {
 const hashList = [...hashes].map((hash) => `'sha256-${hash}'`).join(' ');
 const source = fs.readFileSync(headersFile, 'utf8');
 const lines = source.split(/\r?\n/);
+const draft = process.env.PUBLIC_DRAFT === 'true';
 let replaced = 0;
 
 for (let index = 0; index < lines.length; index += 1) {
@@ -45,6 +46,10 @@ for (let index = 0; index < lines.length; index += 1) {
     /script-src\s+'self'(?:\s+'sha256-[^']+')*/,
     `script-src 'self'${hashList ? ` ${hashList}` : ''}`,
   );
+  // Draft builds are never indexable, on any response.
+  if (draft) {
+    lines.splice(index + 1, 0, '  X-Robots-Tag: noindex, nofollow');
+  }
   replaced += 1;
   break;
 }
@@ -55,6 +60,12 @@ if (!replaced) {
 }
 
 fs.writeFileSync(headersFile, lines.join('\n'));
+
+if (draft) {
+  fs.writeFileSync(path.join(dist, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  console.log('build-headers: draft build — X-Robots-Tag and robots.txt set to noindex.');
+}
+
 console.log(
   `build-headers: ${inlineExecutable} inline script instance(s), ${hashes.size} hash(es) added to CSP.`,
 );

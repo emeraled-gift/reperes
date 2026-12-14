@@ -8,6 +8,9 @@ export function hoursLabel(
   lang: Lang,
   hours: Hours,
 ): { days: string; time: string | null } {
+  if (hours.h24) {
+    return { days: t(lang, 'ressources.everyDay'), time: t(lang, 'ressources.h24') };
+  }
   if (!hours.days.length || isUnknown(hours.from) || isUnknown(hours.to)) {
     return { days: UNKNOWN, time: null };
   }
@@ -47,14 +50,21 @@ export function languagesLabel(lang: Lang, languages: string[]): string {
     .join(', ');
 }
 
-export function verifiedLabel(lang: Lang, value: string): string {
+export function verifiedLabel(lang: Lang, value: string, verifiedBy?: string): string {
   if (isUnknown(value)) return UNKNOWN;
   const parsed = new Date(`${value}T12:00:00Z`);
   if (Number.isNaN(parsed.getTime())) return UNKNOWN;
-  return new Intl.DateTimeFormat(lang === 'fr' ? 'fr-CA' : 'en-CA', {
+  const date = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-CA' : 'en-CA', {
     dateStyle: 'long',
     timeZone: 'UTC',
   }).format(parsed);
+  if (verifiedBy === 'appel') {
+    return tf(lang, 'ressources.verifiedByCall', { date });
+  }
+  if (verifiedBy === 'source-officielle') {
+    return tf(lang, 'ressources.verifiedBySource', { date });
+  }
+  return date;
 }
 
 export function timeRange(lang: Lang, from: string, to: string): string {

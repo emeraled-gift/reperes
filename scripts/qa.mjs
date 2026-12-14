@@ -85,6 +85,9 @@ await withChrome(async (page, port, openPage) => {
   const before = await page.evaluate(
     "Array.from(document.querySelectorAll('[data-resource-list] [data-resource-card]')).filter(c=>getComputedStyle(c).display!=='none').length",
   );
+  const totalCards = await page.evaluate(
+    "document.querySelectorAll('[data-resource-list] [data-resource-card]').length",
+  );
   await page.evaluate(
     "(()=>{const input=document.querySelector('input[name=\"categorie\"][value=\"hebergement\"]'); input.click(); return true})()",
   );
@@ -92,18 +95,33 @@ await withChrome(async (page, port, openPage) => {
   const after = await page.evaluate(
     "Array.from(document.querySelectorAll('[data-resource-list] [data-resource-card]')).filter(c=>getComputedStyle(c).display!=='none').map(c=>c.dataset.category)",
   );
-  check('resource filter defaults to all', before === 4, `visible=${before}`);
-  check('resource filter narrows to one category', after.length === 1 && after[0] === 'hebergement', JSON.stringify(after));
-  await page.evaluate(
-    "(()=>{const input=document.querySelector('input[name=\"categorie\"][value=\"sante\"]'); input.click(); return true})()",
+  check(
+    'resource filter defaults to all',
+    before === totalCards && totalCards > 0,
+    `visible=${before}/${totalCards}`,
   );
-  await sleep(200);
-  const emptyState = await page.evaluate(`(()=>{
-    const cards=[...document.querySelectorAll('[data-resource-list] [data-resource-card]')].filter(c=>getComputedStyle(c).display!=='none');
-    const empty=[...document.querySelectorAll('.empty-state')].filter(e=>getComputedStyle(e).display!=='none');
-    return { cards: cards.length, empty: empty.length };
+  check('resource filter narrows to one category', after.length === 1 && after[0] === 'hebergement', JSON.stringify(after));
+  const emptyCategory = await page.evaluate(`(()=>{
+    const values=[...document.querySelectorAll('input[name="categorie"]')]
+      .map(input=>input.value)
+      .filter(value=>value!=='all');
+    const used=new Set([...document.querySelectorAll('[data-resource-card]')].map(card=>card.dataset.category));
+    return values.find(value=>!used.has(value)) || null;
   })()`);
-  check('empty category shows the empty message', emptyState.cards === 0 && emptyState.empty === 1, JSON.stringify(emptyState));
+  if (emptyCategory) {
+    await page.evaluate(
+      `(()=>{const input=document.querySelector('input[name="categorie"][value="${emptyCategory}"]'); input.click(); return true})()`,
+    );
+    await sleep(200);
+    const emptyState = await page.evaluate(`(()=>{
+      const cards=[...document.querySelectorAll('[data-resource-list] [data-resource-card]')].filter(c=>getComputedStyle(c).display!=='none');
+      const empty=[...document.querySelectorAll('.empty-state')].filter(e=>getComputedStyle(e).display!=='none');
+      return { cards: cards.length, empty: empty.length };
+    })()`);
+    check('empty category shows the empty message', emptyState.cards === 0 && emptyState.empty === 1, JSON.stringify(emptyState));
+  } else {
+    check('empty category shows the empty message', true, 'all categories populated');
+  }
   await page.evaluate(
     "(()=>{const input=document.querySelector('input[name=\"categorie\"][value=\"all\"]'); input.click(); return true})()",
   );

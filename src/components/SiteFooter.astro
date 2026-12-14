@@ -10,6 +10,8 @@ interface Props {
 
 const { lang, route } = Astro.props;
 const year = new Date().getFullYear();
+const draft = import.meta.env.PUBLIC_DRAFT === 'true';
+const buildDate = new Date().toISOString().slice(0, 10);
 ---
 
 <footer class="site-footer no-print">
@@ -50,6 +52,7 @@ const year = new Date().getFullYear();
     <div class="footer-bottom">
       <p>{t(lang, 'footer.made')}</p>
       <p>© {year} {t(lang, 'meta.siteName')} · {t(lang, 'footer.license')}</p>
+      {draft && <p class="footer-draft">Aperçu interne — ne pas diffuser — {buildDate}</p>}
     </div>
   </div>
 </footer>
@@ -146,6 +149,14 @@ const year = new Date().getFullYear();
     border-top: 1px solid var(--line);
     color: var(--ink-soft);
     font-size: 0.875rem;
+  }
+
+  .footer-draft {
+    flex-basis: 100%;
+    padding-top: 0.35rem;
+    border-top: 1px dashed var(--line-strong);
+    color: var(--ink);
+    font-weight: 600;
   }
 
   @media (min-width: 768px) {

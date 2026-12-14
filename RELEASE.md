@@ -11,10 +11,13 @@ Pour chaque fiche de `src/content/ressources.yaml` :
 - appeler le numéro indiqué ;
 - confirmer les horaires, les langues, le coût et le quartier ;
 - remplacer chaque `[[À VÉRIFIER]]` par l'information confirmée ;
-- mettre `verifie_le` à la date de l'appel (`AAAA-MM-JJ`).
+- mettre `verifie_le` à la date de la vérification (`AAAA-MM-JJ`) ;
+- mettre `verifie_par` à `appel` seulement si quelqu'un a téléphoné, sinon à
+  `source-officielle` avec l'adresse `https://` lue dans `source`.
 
-Ne jamais inventer un numéro, une adresse, un horaire ou un chiffre. Le seul
-numéro autorisé est **911**.
+Ne jamais inventer un numéro, une adresse, un horaire ou un chiffre. `911` est
+le seul numéro codé en dur dans l'interface ; les autres sont dans
+`ressources.yaml` avec leur source.
 
 ## 2. Vérifier le groupe de soutien
 
@@ -26,7 +29,8 @@ Dans `src/content/groupe.yaml` :
 
 ## 3. Vérifier les documents imprimables
 
-- Confirmer les trois numéros des cartes autres que le 911.
+- Vérifier que les numéros des cartes (211, 1 800 363-9010, 811) correspondent
+  toujours à `src/content/ressources.yaml`.
 - Confirmer l'adresse du site imprimée au verso.
 - Définir `PUBLIC_SITE_URL` (sans barre oblique finale).
 - Régénérer le QR et les PDF :
@@ -83,7 +87,7 @@ PUBLIC_SITE_URL="https://votre-domaine.example" npm run check:release
 Cette commande échoue :
 
 - s'il reste un `[[À VÉRIFIER]]` dans `src/content/` (fichiers de données),
-  `src/i18n/` ou les trois numéros des cartes imprimables ;
+  `src/i18n/` ou les numéros des cartes imprimables ;
 - si `PUBLIC_SITE_URL` est vide ou vaut encore `https://reperes.example`.
 
 Elle affiche le fichier, la ligne et le champ de chaque problème. Ne pas
@@ -111,13 +115,18 @@ et l'exception étroite du service worker. Ne pas relâcher `connect-src 'none'`
   de marqueur.
 - Archiver la date de vérification des ressources dans le registre du centre.
 
-## Mode brouillon (interne seulement)
+## Mode brouillon (aperçu interne seulement)
 
-Pour une relecture interne, on peut construire un brouillon avec un bandeau :
+Un build `PUBLIC_DRAFT=true` ajoute un bandeau « Brouillon », une ligne de pied
+de page datée, `X-Robots-Tag: noindex, nofollow` sur toutes les réponses et un
+`robots.txt` qui interdit tout. Il sert à une relecture interne, jamais à une
+mise en ligne publique.
 
 ```bash
-PUBLIC_DRAFT=true npm run build
+PUBLIC_DRAFT=true PUBLIC_SITE_URL="https://apercu.example" npm run build
 ```
 
-Le bandeau « Brouillon » est absent des builds sans cette variable. Ne jamais
-déployer un build `PUBLIC_DRAFT=true`.
+Le bandeau, l'en-tête `X-Robots-Tag` et le `robots.txt` fermé sont absents d'un
+build normal. Un aperçu déployé doit être supprimé après la relecture : les PDF
+et le QR encodent l'adresse temporaire et doivent être régénérés avec l'adresse
+finale.

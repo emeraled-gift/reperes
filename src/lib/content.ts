@@ -21,6 +21,10 @@ export const CATEGORIES = [
 
 export type Category = (typeof CATEGORIES)[number];
 
+export const VERIFIED_BY = ['appel', 'source-officielle'] as const;
+
+export type VerifiedBy = (typeof VERIFIED_BY)[number];
+
 export type Text = { fr: string; en: string };
 
 export interface Resource {
@@ -35,6 +39,8 @@ export interface Resource {
   cost: string;
   neighbourhood: Text;
   verifiedOn: string;
+  verifiedBy?: VerifiedBy;
+  source?: string;
   notes?: Text;
 }
 
@@ -175,22 +181,41 @@ function validateResources(value: unknown): Resource[] {
     }
 
     const hoursRaw = readRecord(raw.horaires, name, `${path}.horaires`);
-    if (!Array.isArray(hoursRaw.jours)) {
-      fail(name, `${path}.horaires.jours`, 'doit être une liste de jours entre 1 et 7.');
-    }
-    const days = hoursRaw.jours.map((day, dayIndex) => {
-      if (typeof day !== 'number' || day < 1 || day > 7 || !Number.isInteger(day)) {
-        fail(name, `${path}.horaires.jours[${dayIndex}]`, 'doit être un nombre de 1 (lundi) à 7 (dimanche).');
+    let h24 = false;
+    if (hoursRaw.h24 !== undefined) {
+      if (typeof hoursRaw.h24 !== 'boolean') {
+        fail(name, `${path}.horaires.h24`, 'doit être true ou false.');
       }
-      return day;
-    });
-    const from = readString(hoursRaw.de, name, `${path}.horaires.de`);
-    const to = readString(hoursRaw.a, name, `${path}.horaires.a`);
-    if (!isUnknown(from) && !isClockTime(from)) {
-      fail(name, `${path}.horaires.de`, 'doit être une heure sur 24 h, par exemple "13:30".');
+      h24 = hoursRaw.h24;
     }
-    if (!isUnknown(to) && !isClockTime(to)) {
-      fail(name, `${path}.horaires.a`, 'doit être une heure sur 24 h, par exemple "16:30".');
+
+    let days: number[];
+    let from: string;
+    let to: string;
+
+    if (h24) {
+      // Always open: no midnight-spanning de/a pair is needed.
+      days = [1, 2, 3, 4, 5, 6, 7];
+      from = '';
+      to = '';
+    } else {
+      if (!Array.isArray(hoursRaw.jours)) {
+        fail(name, `${path}.horaires.jours`, 'doit être une liste de jours entre 1 et 7.');
+      }
+      days = hoursRaw.jours.map((day, dayIndex) => {
+        if (typeof day !== 'number' || day < 1 || day > 7 || !Number.isInteger(day)) {
+          fail(name, `${path}.horaires.jours[${dayIndex}]`, 'doit être un nombre de 1 (lundi) à 7 (dimanche).');
+        }
+        return day;
+      });
+      from = readString(hoursRaw.de, name, `${path}.horaires.de`);
+      to = readString(hoursRaw.a, name, `${path}.horaires.a`);
+      if (!isUnknown(from) && !isClockTime(from)) {
+        fail(name, `${path}.horaires.de`, 'doit être une heure sur 24 h, par exemple "13:30".');
+      }
+      if (!isUnknown(to) && !isClockTime(to)) {
+        fail(name, `${path}.horaires.a`, 'doit être une heure sur 24 h, par exemple "16:30".');
+      }
     }
 
     const phone = readString(raw.tel, name, `${path}.tel`);
@@ -198,7 +223,7 @@ function validateResources(value: unknown): Resource[] {
       fail(name, `${path}.tel`, 'doit contenir un numéro, ou exactement [[À VÉRIFIER]].');
     }
 
-    const website = readString(raw.lien, name, `${path}.lien`);
+    const website = readString(raw.lien, name, `${path}.lien`, { optional: true });
     if (!isUnknown(website) && !/^https?:\/\//.test(website)) {
       fail(name, `${path}.lien`, 'doit commencer par https:// ou http://, ou être [[À VÉRIFIER]].');
     }
@@ -206,6 +231,31 @@ function validateResources(value: unknown): Resource[] {
     const verifiedOn = readString(raw.verifie_le, name, `${path}.verifie_le`);
     if (!isUnknown(verifiedOn) && !isIsoDate(verifiedOn)) {
       fail(name, `${path}.verifie_le`, 'doit s’écrire AAAA-MM-JJ, par exemple 2026-12-13.');
+    }
+
+    const verifiedByRaw = readString(raw.verifie_par, name, `${path}.verifie_par`, { optional: true });
+    if (verifiedByRaw && !(VERIFIED_BY as readonly string[]).includes(verifiedByRaw)) {
+      fail(
+        name,
+        `${path}.verifie_par`,
+        `valeur inconnue « ${verifiedByRaw} ». Valeurs permises : ${VERIFIED_BY.join(', ')}.`,
+      );
+    }
+    const verifiedBy = (verifiedByRaw || undefined) as VerifiedBy | undefined;
+
+    const source = readString(raw.source, name, `${path}.source`, { optional: true });
+    if (source && !/^https:\/\//.test(source)) {
+      fail(name, `${path}.source`, 'doit être une adresse https:// officielle.');
+    }
+    if (verifiedBy === 'source-officielle' && !source) {
+      fail(name, `${path}.source`, 'obligatoire quand verifie_par vaut "source-officielle".');
+    }
+    if (source && verifiedBy !== 'source-officielle') {
+      fail(
+        name,
+        `${path}.verifie_par`,
+        'doit valoir "source-officielle" quand le champ source est utilisé.',
+      );
     }
 
     const languages = readStringArray(raw.langues, name, `${path}.langues`);
@@ -231,7 +281,7 @@ function validateResources(value: unknown): Resource[] {
       ),
       phone,
       website,
-      hours: { days, from, to },
+      hours: { days, from, to, ...(h24 ? { h24: true } : {}) },
       languages,
       cost: readString(raw.cout, name, `${path}.cout`),
       neighbourhood: bilingual(
@@ -239,6 +289,8 @@ function validateResources(value: unknown): Resource[] {
         readString(raw.quartier_en, name, `${path}.quartier_en`, { optional: true }),
       ),
       verifiedOn,
+      ...(verifiedBy ? { verifiedBy } : {}),
+      ...(source ? { source } : {}),
       ...(notes ? { notes: bilingual(notes, notesEn) } : {}),
     } satisfies Resource;
   });

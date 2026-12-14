@@ -8,6 +8,10 @@ directement dans l'éditeur web de GitHub, sans installer quoi que ce soit.
 - `groupe.yaml` : les dates, le lieu et l'accessibilité du groupe de soutien.
 - `ateliers.yaml` : le déroulement de l'atelier de 90 minutes.
 
+Le sous-dossier `exemples/` contient `ressources.exemple.yaml`. C'est de la
+documentation seulement : ce fichier n'est jamais chargé par le site et n'est
+pas lu par la porte de sortie. Ne le modifiez pas pour changer le site.
+
 ## Étapes
 
 1. Sur GitHub, ouvrez le fichier.
@@ -31,7 +35,7 @@ directement dans l'éditeur web de GitHub, sans installer quoi que ce soit.
   description_courte: "Une phrase simple."
   description_courte_en: "One plain sentence."   # facultatif
   tel: "[[À VÉRIFIER]]"       # remplacer par le vrai numéro vérifié
-  lien: "https://..."         # ou [[À VÉRIFIER]]
+  lien: "https://..."         # facultatif : omettre = aucun lien affiché
   horaires:
     jours: [1, 2, 3, 4, 5]    # 1 = lundi, 7 = dimanche
     de: "13:30"               # ou [[À VÉRIFIER]]
@@ -39,12 +43,40 @@ directement dans l'éditeur web de GitHub, sans installer quoi que ce soit.
   langues: ["fr", "en"]
   cout: "gratuit"             # ou "payant", ou [[À VÉRIFIER]]
   quartier: "Nom du quartier"
-  verifie_le: "2026-12-13"    # AAAA-MM-JJ
+  verifie_le: "2026-12-14"    # AAAA-MM-JJ : date de la vérification
+  verifie_par: "source-officielle"   # ou "appel"
+  source: "https://..."       # obligatoire avec "source-officielle"
   notes: "Information utile."
 ```
 
-Ne jamais inventer un numéro, une adresse, un horaire ou un chiffre. Le seul
-numéro autorisé est **911**.
+### Toujours ouvert
+
+Pour un service offert 24 heures sur 24, n'inventez pas une plage `de`/`a` qui
+traverse minuit. Écrivez seulement :
+
+```yaml
+  horaires:
+    h24: true
+```
+
+La fiche affiche « Tous les jours » et « 24 h », et le tri « ouvert
+maintenant » le considère toujours ouvert.
+
+### Numéro vérifié par téléphone ou par site officiel
+
+`verifie_par` décrit comment le numéro a été confirmé :
+
+- `"appel"` : une personne a téléphoné. La fiche affiche
+  « Vérifié par appel le {date} ».
+- `"source-officielle"` : le numéro a été lu sur un site officiel. La fiche
+  affiche « Numéro officiel — source consultée le {date} ».
+
+Avec `source-officielle`, `source` doit contenir l'adresse **https://** lue.
+N'écrivez jamais `appel` si personne n'a appelé.
+
+Ne jamais inventer un numéro, une adresse, un horaire ou un chiffre. `911`
+reste le seul numéro codé en dur dans l'interface ; les autres numéros vivent
+dans `ressources.yaml` avec leur source.
 
 ## Pour ajouter une langue à une ressource
 
@@ -71,8 +103,9 @@ Le bouton « Ajouter à mon calendrier » reste désactivé tant que la date est
 ## Après la modification
 
 - Relisez les textes français et anglais.
-- Vérifiez le numéro en appelant le service.
-- Mettez `verifie_le` à la date du jour.
+- Vérifiez le numéro à la source, puis mettez `verifie_le` à la date du jour.
+- Dites si la vérification s'est faite par appel ou sur un site officiel
+  (`verifie_par`).
 - Demandez à une personne qui développe de lancer `npm run check` et
   `npm run build`.
 

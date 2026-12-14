@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
+  "author": "Repères contributors",
   "description": "Repères — Itinérance cachée, CDN–NDG",
   "packageManager": "npm@12.2.2",
   "engines": {

@@ -25,7 +25,7 @@ const phone = telHref(resource.phone);
 const website = safeWebsite(resource.website);
 const cost = costLabel(lang, resource.cost);
 const languages = languagesLabel(lang, resource.languages);
-const verified = verifiedLabel(lang, resource.verifiedOn);
+const verified = verifiedLabel(lang, resource.verifiedOn, resource.verifiedBy);
 const callLabel = tf(lang, 'ressources.callNumber', { number: resource.phone });
 const days = resource.hours.days.join(',');
 ---
@@ -38,6 +38,7 @@ const days = resource.hours.days.join(',');
   data-days={days}
   data-from={resource.hours.from}
   data-to={resource.hours.to}
+  data-h24={resource.hours.h24 ? 'true' : undefined}
 >
   <div class="resource-top">
     <span class="category-chip">{category}</span>

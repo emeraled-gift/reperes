@@ -4,6 +4,8 @@ export interface Hours {
   days: number[];
   from: string;
   to: string;
+  /** Always open, with no midnight-spanning de/a pair. */
+  h24?: boolean;
 }
 
 export function clockMinutes(value: string): number | null {
@@ -17,6 +19,7 @@ export function clockMinutes(value: string): number | null {
  * Handles services that close after midnight and uses the device clock.
  */
 export function openState(hours: Hours, now = new Date()): boolean | null {
+  if (hours.h24) return true;
   if (!hours.days.length) return null;
   const from = clockMinutes(hours.from);
   const to = clockMinutes(hours.to);

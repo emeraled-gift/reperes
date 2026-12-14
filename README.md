@@ -8,9 +8,10 @@ hors ligne après une première visite.
 Le projet est un cadeau non sollicité, sous licence MIT. Les textes de contenu
 sont en français québécois, avec une version anglaise.
 
-> **État du contenu :** les fiches de ressources et les coordonnées du groupe
-> contiennent volontairement le marqueur `[[À VÉRIFIER]]`. Rien n'a été inventé.
-> Voir [CONTENT-TODO.md](CONTENT-TODO.md) avant toute mise en ligne.
+> **État du contenu :** les cinq numéros d'urgence et de référence sont
+> sourcés (voir [CONTENT-TODO.md](CONTENT-TODO.md)). Les coordonnées du centre,
+> les dates du groupe et quelques textes gardent volontairement le marqueur
+> `[[À VÉRIFIER]]`. Rien n'a été inventé.
 
 ## Pour qui
 
@@ -165,7 +166,8 @@ Guide pas à pas : [GUIDE-ADMIN.md](GUIDE-ADMIN.md).
 Liste des valeurs à confirmer : [CONTENT-TODO.md](CONTENT-TODO.md).
 
 Toute valeur inconnue doit rester exactement `[[À VÉRIFIER]]`. Le seul numéro
-codé en dur est **911**.
+codé en dur dans l'interface est **911** ; les numéros des fiches viennent de
+`src/content/ressources.yaml`, avec leur source.
 
 ## PWA et hors ligne
 

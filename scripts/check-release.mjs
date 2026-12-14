@@ -8,8 +8,9 @@
  *   the print-card numbers in src/pages/print/cartes.astro;
  * - PUBLIC_SITE_URL is unset or is still the reserved example domain.
  *
- * Documentation files under src/content (README.md) and YAML comments are
- * intentionally excluded: they show the marker as an instruction, not a value.
+ * Documentation files under src/content (README.md), YAML comments and
+ * src/content/exemples/ are intentionally excluded: they show the marker as
+ * an instruction or as a sample, not as a live value.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,11 +19,14 @@ const ROOT = process.cwd();
 const MARKER = '[[À VÉRIFIER]]';
 const CONTENT_EXTENSIONS = new Set(['.yaml', '.yml', '.json']);
 const EXTRA_FILES = ['src/pages/print/cartes.astro'];
+const EXCLUDED_DIRS = new Set([path.join(ROOT, 'src', 'content', 'exemples')]);
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) return walk(full);
+    if (entry.isDirectory()) {
+      return EXCLUDED_DIRS.has(full) ? [] : walk(full);
+    }
     return CONTENT_EXTENSIONS.has(path.extname(entry.name)) ? [full] : [];
   });
 }

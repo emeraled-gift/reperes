@@ -4,79 +4,100 @@ Aucune information de ce dépôt n'invente un numéro, une adresse, un horaire o
 une statistique. Tout ce qui n'est pas confirmé porte le marqueur exact
 `[[À VÉRIFIER]]`. Ce fichier est la liste de travail avant une mise en ligne.
 
-Le seul numéro codé en dur est **911**.
+Dernière mise à jour : **2026-12-14**.
 
-## Règles
+`911` reste le seul numéro codé en dur dans l'interface. Les cinq numéros de
+ressources vivent dans `src/content/ressources.yaml`, chacun avec sa source.
 
-- Vérifier chaque information à la source (appel, site officiel, document du
-  centre), puis remplacer le marqueur.
-- Ne jamais publier une ressource dont le téléphone ou les horaires restent
-  `[[À VÉRIFIER]]` sans le signaler clairement.
-- Mettre `verifie_le` à la date de la vérification (`AAAA-MM-JJ`).
-- Après les changements : rechercher `[[À VÉRIFIER]]`, régénérer les PDF, lancer
-  `npm run check` puis `npm run build`.
+## Ce qui a été vérifié le 2026-12-14
 
-## Ressources (`src/content/ressources.yaml`)
+**Aucun appel n'a été effectué ce jour-là.** Les cinq numéros ont été lus sur
+des pages officielles. C'est pourquoi chaque fiche porte
+`verifie_par: "source-officielle"` et non `"appel"`.
 
-Les quatre entrées actuelles sont des exemples. Les remplacer par de vraies
-ressources, avec des `id` stables.
+| Fiche | Numéro | Ce que la source confirme | Source consultée |
+| --- | --- | --- | --- |
+| `urgence-911` | 911 | Le 911 est le numéro d'urgence | `quebec.ca/securite-situations-urgence/urgence-9-1-1` |
+| `211-grand-montreal` | 211 | Numéro, 24 h/24, gratuit, interprète 200+ langues | `211qc.ca/a-propos/` |
+| `sos-violence-conjugale` | 1 800 363-9010 | Numéro, texto 438 601-1211, 24/7, liste de langues | `sosviolenceconjugale.ca/fr` |
+| `info-sante-811` | 811 | Numéro, options 1 et 2, 24 h, gratuit, territoires exclus | `quebec.ca/sante/trouver-une-ressource/info-sante-811` |
+| `suicide-988` | 988 | Numéro, appel ou texto, 24/7/365, anglais et français | `988.ca` |
 
-### `exemple-urgence` — catégorie `urgence`
-- [ ] `nom` / `nom_en`
-- [ ] `description_courte` / `description_courte_en`
-- [ ] `tel` (aucun lien `tel:` n'est créé tant que le marqueur est présent)
-- [ ] `lien` (https seulement) ou laisser `[[À VÉRIFIER]]`
-- [ ] `horaires.de` et `horaires.a`
-- [ ] `horaires.jours` (1 = lundi … 7 = dimanche)
-- [ ] `langues`
-- [ ] `cout`
-- [ ] `quartier` / `quartier_en`
-- [ ] `verifie_le`
-- [ ] `notes` / `notes_en`
+Détail par fiche :
 
-### `exemple-hebergement` — catégorie `hebergement`
-- [ ] `nom` / `nom_en`
-- [ ] `description_courte` / `description_courte_en`
-- [ ] `tel`
-- [ ] `lien`
-- [ ] `horaires.de` et `horaires.a`
-- [ ] `horaires.jours`
-- [ ] `langues`
-- [ ] `cout`
-- [ ] `quartier` / `quartier_en`
-- [ ] `verifie_le`
-- [ ] `notes` / `notes_en`
+### `urgence-911`
+- [x] `tel` : 911
+- [x] `horaires.h24` : vrai (24 h sur 24)
+- [x] `cout` : gratuit
+- [x] `verifie_le` / `verifie_par` / `source`
+- [ ] `langues` : la page officielle ne précise pas les langues du service
+      téléphonique. Le marqueur reste ; **à confirmer par appel**.
+- [ ] `quartier` : « Québec » est le cadre de la page ; le 911 est local.
 
-### `exemple-droits` — catégorie `droits`
-- [ ] `nom` / `nom_en`
-- [ ] `description_courte` / `description_courte_en`
-- [ ] `tel`
-- [ ] `lien`
-- [ ] `horaires.de` et `horaires.a`
-- [ ] `horaires.jours`
-- [ ] `langues`
-- [ ] `cout`
-- [ ] `quartier` / `quartier_en`
-- [ ] `verifie_le`
-- [ ] `notes` / `notes_en`
+### `211-grand-montreal`
+- [x] `tel` : 211
+- [x] `horaires.h24` : vrai
+- [x] `cout` : gratuit (« C'est gratuit, multilingue, confidentiel et
+      accessible 24 heures sur 24, 7 jours sur 7. »)
+- [x] `langues` : français et anglais ; interprète en plus de 200 langues
+      (dans `notes`)
+- [x] `lien` et `source`
+- [x] `verifie_le` / `verifie_par`
+- Note : le site se présente comme « 211 — Grand Montréal Gatineau ». La fiche
+      garde le nom court « 211 Grand Montréal ».
 
-### `exemple-violence` — catégorie `violence`
-- [ ] `nom` / `nom_en`
-- [ ] `description_courte` / `description_courte_en`
-- [ ] `tel`
-- [ ] `lien`
-- [ ] `horaires.de` et `horaires.a`
-- [ ] `horaires.jours`
-- [ ] `langues`
-- [ ] `cout`
-- [ ] `quartier` / `quartier_en`
-- [ ] `verifie_le`
-- [ ] `notes` / `notes_en`
+### `sos-violence-conjugale`
+- [x] `tel` : 1 800 363-9010
+- [x] `notes` : texto 438 601-1211
+- [x] `horaires.h24` : vrai (24/7)
+- [x] `langues` : français, anglais, espagnol, arabe, chinois, vietnamien,
+      créole haïtien (parmi la liste affichée)
+- [x] `lien` et `source`
+- [x] `verifie_le` / `verifie_par`
+- [ ] `cout` : la page ne l'écrit pas. « gratuit » vient de la vérification
+      documentée ; **à confirmer par appel**.
+
+### `info-sante-811`
+- [x] `tel` : 811
+- [x] `description_courte` : option 1 Info-Santé, option 2 Info-Social
+- [x] `horaires.h24` : vrai (« 24 heures par jour, 365 jours par année »)
+- [x] `cout` : gratuit
+- [x] `langues` : français, anglais
+- [x] `notes` : toutes les régions sauf Terres-Cries-de-la-Baie-James et
+      Nunavik
+- [x] `lien` et `source`
+- [x] `verifie_le` / `verifie_par`
+
+### `suicide-988`
+- [x] `tel` : 988
+- [x] `description_courte` : appel ou texto
+- [x] `horaires.h24` : vrai (24/7/365)
+- [x] `notes` : si la sécurité est en danger, composer le 9-1-1
+- [x] `langues` : français, anglais
+- [x] `lien` et `source`
+- [x] `verifie_le` / `verifie_par`
+- [ ] `cout` : la page ne l'écrit pas. « gratuit » vient de la vérification
+      documentée ; **à confirmer par appel**.
+
+## Ce qui reste à faire
+
+### Appels à passer
+- [ ] 911 : langues du service téléphonique.
+- [ ] SOS violence conjugale : confirmer que le service est gratuit.
+- [ ] 9-8-8 : confirmer que le service est gratuit.
+- [ ] 911 : confirmer que l'appel est gratuit (y compris depuis un cellulaire
+      sans forfait).
+
+### Quatre exemples retirés
+Les quatre fiches `exemple-*` sont maintenant dans
+`src/content/exemples/ressources.exemple.yaml`. C'est de la documentation :
+le fichier n'est jamais chargé par le site et la porte de sortie l'ignore.
 
 ### Catégories encore vides
-Les filtres `sante`, `immigration` et `alimentation` s'affichent mais n'ont
-aucune ressource. Ajouter au moins une ressource vérifiée par catégorie, ou
-assumer le message « Aucune ressource dans cette catégorie ».
+Les filtres `droits`, `immigration` et `alimentation` s'affichent mais n'ont
+aucune ressource. `urgence`, `hebergement`, `violence` et `sante` ont au moins
+une fiche. Ajouter des ressources vérifiées ou assumer le message
+« Aucune ressource dans cette catégorie ».
 
 ## Groupe de soutien (`src/content/groupe.yaml`)
 
@@ -105,9 +126,9 @@ assumer le message « Aucune ressource dans cette catégorie ».
 - [ ] `apropos.contactBody` : coordonnées du centre (téléphone, courriel,
       adresse, heures). Ne pas inventer.
 - [ ] `print.urlLabel` : adresse du site à imprimer sur les cartes.
-- [ ] Les trois numéros des cartes autres que 911 :
-      hébergement, violence, santé. Ils restent `[[À VÉRIFIER]]` dans
-      `src/pages/print/cartes.astro` et sur les cartes.
+- [x] Les trois numéros des cartes autres que 911 : 211, 1 800 363-9010 et 811
+      sont maintenant dans `src/pages/print/cartes.astro`. Il n'y a pas de
+      cinquième emplacement ; le 9-8-8 n'y figure donc pas.
 - [ ] Relire `ateliers.yaml` : le contenu ne contient pas de chiffres inventés,
       mais les noms d'organismes et les références doivent être ajoutés ou
       retirés selon le centre.

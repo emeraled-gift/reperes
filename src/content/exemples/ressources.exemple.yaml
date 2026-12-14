@@ -1,0 +1,90 @@
+# =============================================================================
+# EXEMPLE DE DOCUMENTATION — CE FICHIER N'EST JAMAIS CHARGÉ PAR LE SITE.
+#
+# Il montre la forme d'une fiche et l'usage du marqueur [[À VÉRIFIER]].
+# Le site ne lit que src/content/ressources.yaml.
+# La porte de sortie (npm run check:release) ignore ce dossier.
+#
+# Pour créer une vraie fiche, copiez un bloc dans ressources.yaml et changez
+# son id. Ne recopiez pas ces valeurs : ce sont des exemples, pas des données.
+# =============================================================================
+
+- id: exemple-urgence
+  nom: "[[À VÉRIFIER]]"
+  nom_en: "[[À VÉRIFIER]]"
+  categorie: urgence
+  description_courte: "[[À VÉRIFIER]]"
+  description_courte_en: "[[À VÉRIFIER]]"
+  tel: "[[À VÉRIFIER]]"
+  lien: "[[À VÉRIFIER]]"
+  horaires:
+    jours: [1, 2, 3, 4, 5, 6, 7]
+    de: "[[À VÉRIFIER]]"
+    a: "[[À VÉRIFIER]]"
+  langues: ["[[À VÉRIFIER]]"]
+  cout: "[[À VÉRIFIER]]"
+  quartier: "[[À VÉRIFIER]]"
+  quartier_en: "[[À VÉRIFIER]]"
+  verifie_le: "[[À VÉRIFIER]]"
+  notes: "[[À VÉRIFIER]]"
+  notes_en: "[[À VÉRIFIER]]"
+
+- id: exemple-hebergement
+  nom: "[[À VÉRIFIER]]"
+  nom_en: "[[À VÉRIFIER]]"
+  categorie: hebergement
+  description_courte: "[[À VÉRIFIER]]"
+  description_courte_en: "[[À VÉRIFIER]]"
+  tel: "[[À VÉRIFIER]]"
+  lien: "[[À VÉRIFIER]]"
+  horaires:
+    jours: [1, 2, 3, 4, 5]
+    de: "[[À VÉRIFIER]]"
+    a: "[[À VÉRIFIER]]"
+  langues: ["[[À VÉRIFIER]]"]
+  cout: "[[À VÉRIFIER]]"
+  quartier: "[[À VÉRIFIER]]"
+  quartier_en: "[[À VÉRIFIER]]"
+  verifie_le: "[[À VÉRIFIER]]"
+  notes: "[[À VÉRIFIER]]"
+  notes_en: "[[À VÉRIFIER]]"
+
+- id: exemple-droits
+  nom: "[[À VÉRIFIER]]"
+  nom_en: "[[À VÉRIFIER]]"
+  categorie: droits
+  description_courte: "[[À VÉRIFIER]]"
+  description_courte_en: "[[À VÉRIFIER]]"
+  tel: "[[À VÉRIFIER]]"
+  lien: "[[À VÉRIFIER]]"
+  horaires:
+    jours: [1, 2, 3, 4, 5]
+    de: "[[À VÉRIFIER]]"
+    a: "[[À VÉRIFIER]]"
+  langues: ["[[À VÉRIFIER]]"]
+  cout: "[[À VÉRIFIER]]"
+  quartier: "[[À VÉRIFIER]]"
+  quartier_en: "[[À VÉRIFIER]]"
+  verifie_le: "[[À VÉRIFIER]]"
+  notes: "[[À VÉRIFIER]]"
+  notes_en: "[[À VÉRIFIER]]"
+
+- id: exemple-violence
+  nom: "[[À VÉRIFIER]]"
+  nom_en: "[[À VÉRIFIER]]"
+  categorie: violence
+  description_courte: "[[À VÉRIFIER]]"
+  description_courte_en: "[[À VÉRIFIER]]"
+  tel: "[[À VÉRIFIER]]"
+  lien: "[[À VÉRIFIER]]"
+  horaires:
+    jours: [1, 2, 3, 4, 5, 6, 7]
+    de: "[[À VÉRIFIER]]"
+    a: "[[À VÉRIFIER]]"
+  langues: ["[[À VÉRIFIER]]"]
+  cout: "[[À VÉRIFIER]]"
+  quartier: "[[À VÉRIFIER]]"
+  quartier_en: "[[À VÉRIFIER]]"
+  verifie_le: "[[À VÉRIFIER]]"
+  notes: "[[À VÉRIFIER]]"
+  notes_en: "[[À VÉRIFIER]]"

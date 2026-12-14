@@ -377,6 +377,9 @@
     "everyDay": "Every day",
     "hoursFormat": "From {from} to {to}",
     "hoursDaysFormat": "{days}, from {from} to {to}",
+    "h24": "24 hours",
+    "verifiedByCall": "Verified by phone call on {date}",
+    "verifiedBySource": "Official number — source checked on {date}",
     "labels": {
       "hours": "Hours",
       "languages": "Languages",

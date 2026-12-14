@@ -14,7 +14,8 @@ chiffre. Tant qu'une information n'est pas confirmée, laissez exactement :
 ```
 
 Le site affiche ce marqueur et ne crée pas de lien téléphonique avec un
-placeholder. Le seul numéro autorisé est **911**.
+placeholder. Le seul numéro codé en dur dans l'interface est **911** ; les
+numéros des fiches viennent de `ressources.yaml`, avec leur source.
 
 ## 1. Modifier ou ajouter une ressource
 
@@ -35,11 +36,14 @@ Champs importants :
 | `nom` | Le nom exact du service |
 | `description_courte` | Une phrase simple, sans sigle |
 | `tel` | Le numéro tel qu'il doit être composé |
-| `lien` | Une adresse `https://...` seulement |
+| `lien` | Facultatif : une adresse `https://...` ou rien |
 | `horaires.de` / `horaires.a` | Heure sur 24 h, ex. `13:30` |
 | `horaires.jours` | 1 = lundi … 7 = dimanche |
+| `horaires.h24` | `true` pour un service toujours ouvert (remplace `jours`/`de`/`a`) |
 | `cout` | `gratuit`, `payant`, ou une courte phrase |
-| `verifie_le` | Date `AAAA-MM-JJ` de la dernière vérification |
+| `verifie_le` | Date `AAAA-MM-JJ` de la vérification |
+| `verifie_par` | `appel` (quelqu'un a téléphoné) ou `source-officielle` |
+| `source` | Adresse `https://` lue, si `verifie_par` vaut `source-officielle` |
 | `langues` | `fr`, `en`, `es`, etc. |
 
 Catégories permises : `urgence`, `hebergement`, `droits`, `violence`, `sante`,
@@ -123,8 +127,9 @@ Le site reste installable ; c'est simplement l'invitation qui est absente.
 
 1. Cherchez `[[À VÉRIFIER]]` dans le dépôt : il ne doit plus en rester dans les
    fiches que vous publiez.
-2. Vérifiez chaque numéro en appelant le service.
-3. Mettez `verifie_le` à la date du jour.
+2. Vérifiez chaque numéro à la source (appel ou site officiel).
+3. Mettez `verifie_le` à la date du jour et `verifie_par` selon la méthode
+   réellement utilisée. N'écrivez jamais `appel` si personne n'a appelé.
 4. Demandez à une personne de relire les textes en français et en anglais.
 5. Faites lancer `npm run check` et `npm run build` par une personne qui
    développe.

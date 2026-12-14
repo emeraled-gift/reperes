@@ -18,7 +18,8 @@ export function initResourceSort(): void {
       .filter((value) => Number.isInteger(value) && value >= 1 && value <= 7);
     const from = card.dataset.from ?? '';
     const to = card.dataset.to ?? '';
-    const state = openState({ days, from, to });
+    const h24 = card.dataset.h24 === 'true';
+    const state = openState({ days, from, to, h24 });
     if (state !== null) known += 1;
     if (state === true) {
       card.dataset.open = 'true';
